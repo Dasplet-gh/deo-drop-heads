@@ -10,10 +10,15 @@ public final class DeoDropHeadsPlugin extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
 
-        HeadManager heads = new HeadManager(getConfig(), getLogger());
-        getServer().getPluginManager().registerEvents(new HeadListener(heads), this);
-        Objects.requireNonNull(getCommand("gethead")).setExecutor(new GetHeadCommand(heads));
+        ConfigManager configManager = new ConfigManager(getConfig(), getLogger()::warning);
+        configManager.checkDuplicateKeys(getDataFolder().toPath().resolve("config.yml"));
+        HeadFactory headFactory = new HeadFactory(configManager);
+        HeadListener headListener = new HeadListener(headFactory, configManager);
+        GetHeadCommand getHeadCommand = new GetHeadCommand(headFactory, configManager);
 
-        getLogger().info(heads.text("message_on_enable"));
+        getServer().getPluginManager().registerEvents(headListener, this);
+        Objects.requireNonNull(getCommand("gethead")).setExecutor(getHeadCommand);
+
+        getLogger().info(configManager.startupMessage());
     }
 }

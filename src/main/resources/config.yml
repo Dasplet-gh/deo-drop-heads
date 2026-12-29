@@ -1,29 +1,25 @@
+# СТРУКТУРА КОНФИГА \==================================================================================================\
+
+# Разделы:
+# СООБЩЕНИЯ — ответы команды /gethead, уведомления о трофеях и сообщение об убийстве кошки.
+# ВЕРОЯТНОСТИ — базовые шансы выпадения, где каждый шанс соответствует мобу или определённому количеству вариантов моба.
+# ГОЛОВЫ — пары <tag>_head_name и <tag>_head_texture, для каждой головы, содержащие название и текстуру соответственно.
+
+# В /gethead указывайте тег определённой головы. Например, для белой овцы команда — /gethead white_sheep.
+# При этом у овец всех цветов общий шанс sheep_head_drop_chance.
+
 # СООБЩЕНИЯ \==========================================================================================================\
-
-# Успешный запуск плагина в консоли
-message_on_enable: "Плагин успешно загрузил все данные!"
-
-# Пропущенный параметр конфига, {key} — его ключ
-message_missing_key: "В config.yml отсутствует {key}. Используется значение по умолчанию."
-# Отсутствующая разновидность головы, {tag} — её тег
-message_missing_variant: "Не найден вариант головы в config.yml: {tag}"
-# Ошибка шанса или множителя, {key} — ключ параметра
-message_invalid_number: "Недопустимое значение {key} в config.yml"
-# Неизвестный ванильный предмет, {key} — ключ текстуры
-message_unknown_material: "Неизвестный предмет в config.yml: {key}"
-# Ошибка кодировки текстуры, {key} — ключ текстуры
-message_invalid_base64: "Ошибка Base64 в config.yml: {key}"
-# Пустое или отсутствующее значение, {key} — ключ параметра
-message_missing_value: "Отсутствует значение в config.yml: {key}"
 
 # Вызов /gethead не от имени игрока
 message_not_player: "§cТолько игрок может использовать команду!"
 # Вызов /gethead игроком без прав оператора
 message_not_permission: "§cУ вас нет прав на использование этой команды!"
 # Вызов /gethead без тега
-message_gethead_usage: "§6Укажите тег головы.\nИспользуйте: /gethead <head_tag>"
+message_gethead_missing_tag: "§6Укажите тег головы.\nИспользуйте: /gethead <tag>"
 # Вызов /gethead с неизвестным тегом
-message_gethead_missing_head: "§6Голова с таким тегом не найдена.\nИспользуйте: /gethead <head_tag>"
+message_gethead_missing_head: "§6Голова с таким тегом не найдена.\nИспользуйте: /gethead <tag>"
+# В инвентаре нет места для запрошенной головы
+message_gethead_inventory_full: "§cВ инвентаре нет места для головы."
 
 # Заголовок при выпадении обычной головы
 message_drop_head_title_header: "§6Добыт Трофей"
@@ -34,59 +30,47 @@ message_rare_drop_head_title_header: "§5⏴ Добыт Редкий Трофе�
 # Текст перед названием редкой головы в подзаголовке
 message_rare_drop_head_text_prefix: "§l§8Голова"
 
-# Показывать игроку сообщение при убийстве кошки
+# Сообщать всем игрокам об убийстве кошки
 cat_kill_message_enabled: true
 # Сообщение об убийстве кошки, {player} — ник игрока
 message_cat_kill: "§5* {player} §5зверски убивает кошку и понижает свою репутацию"
 
 # ВЕРОЯТНОСТИ \========================================================================================================\
 
+# Шансы указаны в долях единицы (0.01 = 1%).
+
+# Доля от исходного шанса, добавляемая за каждый уровень «Добычи».
 looting_multiplier: 0.2
 
-# Игрок  -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-
+# Игрок
 player_head_drop_chance: 0.05
 
-# Боссы  -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-
+# Боссы
 ender_dragon_head_drop_chance: 0.04
+# У визера выпадает максимум одна голова. При сумме шансов выше 100% сохраняется их соотношение.
 wither_head_drop_chance: 0.04
 rare_wither_head_drop_chance: 0.001
-
-# Мобы -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
 # Classic
 pig_head_drop_chance: 0.006
 sheep_head_drop_chance: 0.006
 jeb_sheep_head_drop_chance: 0.01
 spider_head_drop_chance: 0.005
-skeleton_head_drop_chance: 0.0045
-zombie_head_drop_chance: 0.0045
 creeper_head_drop_chance: 0.0045
 powered_creeper_head_drop_chance: 0.03
+skeleton_head_drop_chance: 0.0045
+zombie_head_drop_chance: 0.0045
+
 # Alpha
-cow_head_drop_chance: 0.006
 chicken_head_drop_chance: 0.006
+cow_head_drop_chance: 0.006
 ghast_head_drop_chance: 0.009
 slime_head_drop_chance: 0.005
+
 # Beta
 squid_head_drop_chance: 0.0075
-# v1.0.0
-red_mooshroom_head_drop_chance: 0.008
-brown_mooshroom_head_drop_chance: 0.012
-snow_golem_head_drop_chance: 0.007
-snowman_head_drop_chance: 0.008
-blaze_head_drop_chance: 0.006
-magma_cube_head_drop_chance: 0.006
-villager_head_drop_chance: 0.01
-# v1.2.1
-ocelot_head_drop_chance: 0.01
-cat_head_drop_chance: 0.01
-iron_golem_head_drop_chance: 0.008
-# v1.4.2
-bat_head_drop_chance: 0.01
-witch_head_drop_chance: 0.008
-zombie_villager_head_drop_chance: 0.02
+cave_spider_head_drop_chance: 0.006
+enderman_head_drop_chance: 0.0045
 pale_wolf_head_drop_chance: 0.007
 chestnut_wolf_head_drop_chance: 0.0075
 woods_wolf_head_drop_chance: 0.007
@@ -96,44 +80,69 @@ spotted_wolf_head_drop_chance: 0.006
 rusty_wolf_head_drop_chance: 0.0075
 snowy_wolf_head_drop_chance: 0.01
 black_wolf_head_drop_chance: 0.0075
+silverfish_head_drop_chance: 0.007
+
+# v1.0.0
+red_mooshroom_head_drop_chance: 0.008
+brown_mooshroom_head_drop_chance: 0.012
+snow_golem_head_drop_chance: 0.007
+snowman_head_drop_chance: 0.008
+villager_head_drop_chance: 0.01
+blaze_head_drop_chance: 0.006
+magma_cube_head_drop_chance: 0.006
+
+# v1.2.1
+cat_head_drop_chance: 0.01
+ocelot_head_drop_chance: 0.01
+iron_golem_head_drop_chance: 0.008
+
+# v1.4.2
+bat_head_drop_chance: 0.01
+witch_head_drop_chance: 0.008
+zombie_villager_head_drop_chance: 0.02
+
 # v1.6.1
+donkey_head_drop_chance: 0.0075
 horse_head_drop_chance: 0.0065
+mule_head_drop_chance: 0.009
 skeleton_horse_head_drop_chance: 0.01
 zombie_horse_head_drop_chance: 0.04
-donkey_head_drop_chance: 0.0075
-mule_head_drop_chance: 0.009
+
 # v1.8
-enderman_head_drop_chance: 0.0045
-endermite_head_drop_chance: 0.015
 rabbit_head_drop_chance: 0.007
 toast_rabbit_head_drop_chance: 0.015
 killer_bunny_head_drop_chance: 0.05
-cave_spider_head_drop_chance: 0.006
-guardian_head_drop_chance: 0.007
 elder_guardian_head_drop_chance: 0.03
-silverfish_head_drop_chance: 0.007
+endermite_head_drop_chance: 0.015
+guardian_head_drop_chance: 0.007
+
 # v1.9
 shulker_head_drop_chance: 0.007
+
 # v1.10
 polar_bear_head_drop_chance: 0.009
 husk_head_drop_chance: 0.0075
 stray_head_drop_chance: 0.0075
+
 # v1.11
 llama_head_drop_chance: 0.007
 evoker_head_drop_chance: 0.008
 vex_head_drop_chance: 0.006
 vindicator_head_drop_chance: 0.007
+
 # v1.12
 parrot_head_drop_chance: 0.008
+
 # v1.13
 cod_head_drop_chance: 0.007
+pufferfish_head_drop_chance: 0.0085
 salmon_head_drop_chance: 0.0075
 tropical_fish_head_drop_chance: 0.006
-pufferfish_head_drop_chance: 0.0085
 turtle_head_drop_chance: 0.007
 dolphin_head_drop_chance: 0.008
 drowned_head_drop_chance: 0.006
 phantom_head_drop_chance: 0.006
+
 # v1.14
 fox_head_drop_chance: 0.008
 wandering_trader_head_drop_chance: 0.02
@@ -142,21 +151,25 @@ panda_head_drop_chance: 0.008
 brown_panda_head_drop_chance: 0.08
 pillager_head_drop_chance: 0.006
 ravager_head_drop_chance: 0.02
+
 # v1.15
 bee_head_drop_chance: 0.007
 pollinated_bee_head_drop_chance: 0.0085
+
 # v1.16
 strider_head_drop_chance: 0.009
+piglin_head_drop_chance: 0.0065
 zombified_piglin_head_drop_chance: 0.0045
 hoglin_head_drop_chance: 0.008
 zoglin_head_drop_chance: 0.02
-piglin_head_drop_chance: 0.0065
+
 # v1.16.2
 piglin_brute_head_drop_chance: 0.009
+
 # v1.17
-glow_squid_head_drop_chance: 0.009
 axolotl_head_drop_chance: 0.009
 blue_axolotl_head_drop_chance: 0.12
+glow_squid_head_drop_chance: 0.009
 goat_head_drop_chance: 0.007
 goat_left_head_drop_chance: 0.01
 goat_right_head_drop_chance: 0.01
@@ -165,920 +178,1100 @@ screaming_goat_head_drop_chance: 0.06
 screaming_goat_left_head_drop_chance: 0.08
 screaming_goat_right_head_drop_chance: 0.08
 screaming_goat_none_head_drop_chance: 0.12
+
 # v1.19
-tadpole_head_drop_chance: 0.009
-frog_head_drop_chance: 0.0075
 allay_head_drop_chance: 0.015
+frog_head_drop_chance: 0.0075
+tadpole_head_drop_chance: 0.009
 warden_head_drop_chance: 0.04
+
 # v1.20
 camel_head_drop_chance: 0.009
 sniffer_head_drop_chance: 0.018
+
 # v1.20.5
 armadillo_head_drop_chance: 0.008
+
 # v1.21
-breeze_head_drop_chance: 0.01
 bogged_head_drop_chance: 0.0075
+breeze_head_drop_chance: 0.01
+
 # v1.21.6
 happy_ghast_head_drop_chance: 0.02
 ghastling_head_drop_chance: 0.015
 
-# ИМЕНА ГОЛОВ \========================================================================================================\
+# ГОЛОВЫ \=============================================================================================================\
 
+# В скобках указан общий тег шанса для всей группы. Например, (cat) означает cat_head_drop_chance.
+# Без скобок у каждой головы свой шанс с тем же тегом. Исключения подписаны отдельно.
+# В <tag>_head_texture укажите код Base64 со скином или ID предмета из реестра сервера (namespace:item).
+# Например, minecraft:zombie_head. Предмет выдаётся без переименования, <tag>_head_name используется в уведомлении.
+
+# Начало названия головы с собственной текстурой
 head_name_starts: Голова
 
-# Боссы  -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+# Боссы -=-=-=-=-
 
+# Дракон
 ender_dragon_head_name: дракона
-wither_head_name: визера
-rare_wither_head_name: неуязвимого визера
-
-# Мобы -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-
-# Свиньи - 3
-temperate_pig_head_name: свиньи
-cold_pig_head_name: снежной свиньи
-warm_pig_head_name: тропической свиньи
-# ----------
-# Овцы - 17
-jeb_sheep_head_name: овцы jeb_
-white_sheep_head_name: белой овцы
-orange_sheep_head_name: оранжевой овцы
-magenta_sheep_head_name: пурпурной овцы
-light_blue_sheep_head_name: голубой овцы
-yellow_sheep_head_name: жёлтой овцы
-lime_sheep_head_name: лаймовой овцы
-pink_sheep_head_name: розовой овцы
-gray_sheep_head_name: серой овцы
-light_gray_sheep_head_name: светло-серой овцы
-cyan_sheep_head_name: бирюзовой овцы
-purple_sheep_head_name: фиолетовой овцы
-blue_sheep_head_name: синей овцы
-brown_sheep_head_name: коричневой овцы
-green_sheep_head_name: зелёной овцы
-red_sheep_head_name: красной овцы
-black_sheep_head_name: чёрной овцы
-# ---------
-spider_head_name: паука
-skeleton_head_name: скелета
-zombie_head_name: зомби
-creeper_head_name: крипера
-powered_creeper_head_name: заряженного крипера
-# Коровы - 3
-temperate_cow_head_name: коровы
-cold_cow_head_name: снежной коровы
-warm_cow_head_name: тропической коровы
-# ----------
-# Курицы - 3
-temperate_chicken_head_name: курицы
-cold_chicken_head_name: снежной курицы
-warm_chicken_head_name: тропической курицы
-# ----------
-ghast_head_name: гаста
-slime_head_name: слизня
-zombie_pigman_head_name: зомби-свиночеловека
-squid_head_name: спрута
-red_mooshroom_head_name: красной грибной коровы
-brown_mooshroom_head_name: коричневой грибной коровы
-snow_golem_head_name: снежного голема
-snowman_head_name: снеговика
-blaze_head_name: всполоха
-magma_cube_head_name: магмового куба
-ocelot_head_name: оцелота
-# Кошки - 11
-tabby_cat_head_name: полосатой кошки
-black_cat_head_name: чёрно-белой кошки
-red_cat_head_name: рыжей кошки
-siamese_cat_head_name: сиамской кошки
-british_shorthair_cat_head_name: британской короткошёрстной кошки
-calico_cat_head_name: ситцевой кошки
-persian_cat_head_name: персидской кошки
-ragdoll_cat_head_name: кошки рэгдолл
-white_cat_head_name: белой кошки
-jellie_cat_head_name: кошки джелли
-all_black_cat_head_name: чёрной кошки
-# ----------
-iron_golem_head_name: железного голема
-bat_head_name: летучей мыши
-witch_head_name: ведьмы
-# Волки - 9
-pale_wolf_head_name: бледного волка
-chestnut_wolf_head_name: каштанового волка
-woods_wolf_head_name: лесного волка
-ashen_wolf_head_name: пепельного волка
-striped_wolf_head_name: полосатого волка
-spotted_wolf_head_name: пятнистого волка
-rusty_wolf_head_name: рыжего волка
-snowy_wolf_head_name: снежного волка
-black_wolf_head_name: чёрного волка
-# ----------
-wither_skeleton_head_name: визер-скелета
-# Лошади - 35
-white_none_horse_head_name: белой лошади
-creamy_none_horse_head_name: буланой лошади
-chestnut_none_horse_head_name: игреневой лошади
-brown_none_horse_head_name: светло-гнедой лошади
-black_none_horse_head_name: вороной лошади
-gray_none_horse_head_name: сивой лошади
-dark_brown_none_horse_head_name: темно-гнедой лошади
-white_white_horse_head_name: белой лошади с чулками и звездой на морде
-creamy_white_horse_head_name: буланой лошади с чулками и звездой на морде
-chestnut_white_horse_head_name: игреневой лошади с чулками и звездой на морде
-brown_white_horse_head_name: светло-гнедой лошади с чулками и звездой на морде
-black_white_horse_head_name: вороной лошади с чулками и звездой на морде
-gray_white_horse_head_name: сивой лошади с чулками и звездой на морде
-dark_brown_white_horse_head_name: темно-гнедой лошади с чулками и звездой на морде
-white_whitefield_horse_head_name: белой пегой лошади
-creamy_whitefield_horse_head_name: буланой пегой лошади
-chestnut_whitefield_horse_head_name: игреневой пегой лошади
-brown_whitefield_horse_head_name: светло-гнедой пегой лошади
-black_whitefield_horse_head_name: вороной пегой лошади
-gray_whitefield_horse_head_name: сивой пегой лошади
-dark_brown_whitefield_horse_head_name: темно-гнедой пегой лошади
-white_white_dots_horse_head_name: белой лошади с белыми пятнами
-creamy_white_dots_horse_head_name: буланой лошади с белыми пятнами
-chestnut_white_dots_horse_head_name: игреневой лошади с белыми пятнами
-brown_white_dots_horse_head_name: светло-гнедой лошади с белыми пятнами
-black_white_dots_horse_head_name: вороной лошади с белыми пятнами
-gray_white_dots_horse_head_name: сивой лошади с белыми пятнами
-dark_brown_white_dots_horse_head_name: темно-гнедой лошади с белыми пятнами
-white_black_dots_horse_head_name: белой лошади с тёмной спиной
-creamy_black_dots_horse_head_name: буланой лошади с тёмной спиной
-chestnut_black_dots_horse_head_name: игреневой лошади с тёмной спиной
-brown_black_dots_horse_head_name: светло-гнедой лошади с тёмной спиной
-black_black_dots_horse_head_name: вороной лошади с тёмной спиной
-gray_black_dots_horse_head_name: сивой лошади с тёмной спиной
-dark_brown_black_dots_horse_head_name: темно-гнедой лошади с тёмной спиной
-# -----------
-skeleton_horse_head_name: лошади-скелета
-zombie_horse_head_name: лошади-зомби
-donkey_head_name: осла
-mule_head_name: мула
-enderman_head_name: эндермена
-endermite_head_name: эндермита
-# Кролики - 8
-toast_rabbit_head_name: кролика Toast
-brown_rabbit_head_name: коричневого кролика
-white_rabbit_head_name: белого кролика
-black_rabbit_head_name: чёрного кролика
-black_and_white_rabbit_head_name: чёрно-белого кролика
-gold_rabbit_head_name: золотистого кролика
-salt_and_pepper_rabbit_head_name: бело-коричневого кролика
-killer_bunny_head_name: кролика-убийцы
-# -----------
-cave_spider_head_name: пещерного паука
-guardian_head_name: стража
-elder_guardian_head_name: древнего стража
-silverfish_head_name: чешуйницы
-shulker_head_name: шалкера
-polar_bear_head_name: белого медведя
-husk_head_name: кадавра
-stray_head_name: зимогора
-# Ламы - 4
-white_llama_head_name: белой ламы
-gray_llama_head_name: серой ламы
-creamy_llama_head_name: кремовой ламы
-brown_llama_head_name: коричневой ламы
-# --------
-evoker_head_name: заклинателя
-vex_head_name: вредины
-vindicator_head_name: поборника
-# Попугаи - 5
-red_parrot_head_name: красного попугая
-blue_parrot_head_name: тёмно-синего попугая
-gray_parrot_head_name: серого попугая
-cyan_parrot_head_name: голубого попугая
-green_parrot_head_name: салатового попугая
-# -----------
-cod_head_name: трески
-salmon_head_name: лосося
-tropical_fish_head_name: тропической рыбы
-pufferfish_head_name: иглобрюха
-turtle_head_name: черепахи
-dolphin_head_name: дельфина
-drowned_head_name: утопленника
-phantom_head_name: фантома
-red_fox_head_name: лисицы
-snow_fox_head_name: песца
-wandering_trader_head_name: странствующего торговца
-# Ламы странствующего торговца - 4
-white_trader_llama_head_name: белой ламы странствующего торговца
-gray_trader_llama_head_name: серой ламы странствующего торговца
-creamy_trader_llama_head_name: кремовой ламы странствующего торговца
-brown_trader_llama_head_name: коричневой ламы странствующего торговца
-# --------------------------------
-# Панды - 7
-normal_panda_head_name: панды
-aggressive_panda_head_name: агрессивной панды
-lazy_panda_head_name: ленивой панды
-worried_panda_head_name: беспокойной панды
-playful_panda_head_name: игривой панды
-weak_panda_head_name: больной панды
-brown_panda_head_name: коричневой панды
-# ---------
-pillager_head_name: разбойника
-ravager_head_name: разорителя
-bee_head_name: пчелы
-pollinated_bee_head_name: пчелы с пыльцой
-strider_head_name: лавомерки
-zombified_piglin_head_name: зомбифицированного пиглина
-hoglin_head_name: хоглина
-zoglin_head_name: зоглина
-piglin_head_name: пиглина
-glow_squid_head_name: светящегося спрута
-# Аксолотли - 5
-lucy_axolotl_head_name: аксолотля лейкиста
-wild_axolotl_head_name: дикого аксолотля
-gold_axolotl_head_name: золотого аксолотля
-cyan_axolotl_head_name: голубого аксолотля
-blue_axolotl_head_name: синего аксолотля
-# -------------
-# Козы - 8
-goat_head_name: козы
-goat_left_head_name: козы без правого рога
-goat_right_head_name: козы без левого рога
-goat_none_head_name: козы без рогов
-screaming_goat_head_name: кричащей козы
-screaming_goat_left_head_name: кричащей козы без правого рога
-screaming_goat_right_head_name: кричащей козы без левого рога
-screaming_goat_none_head_name: кричащей козы без рогов
-# --------
-tadpole_head_name: головастика
-# Лягушки - 3
-temperate_frog_head_name: лягушки
-cold_frog_head_name: снежной лягушки
-warm_frog_head_name: тропической лягушки
-# -----------
-allay_head_name: тихони
-warden_head_name: хранителя
-camel_head_name: верблюда
-sniffer_head_name: нюхача
-armadillo_head_name: броненосца
-breeze_head_name: вихря
-bogged_head_name: болотника
-happy_ghast_head_name: счастливого гаста
-ghastling_head_name: гастёнка
-
-# Крестьянин -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-
-plains_none_villager_head_name: крестьянина
-desert_none_villager_head_name: пустынного крестьянина
-jungle_none_villager_head_name: джунглевого крестьянина
-savanna_none_villager_head_name: саваннового крестьянина
-snow_none_villager_head_name: снежного крестьянина
-swamp_none_villager_head_name: болотного крестьянина
-taiga_none_villager_head_name: таёжного крестьянина
-plains_nitwit_villager_head_name: нищего крестьянина
-desert_nitwit_villager_head_name: пустынного нищего крестьянина
-jungle_nitwit_villager_head_name: джунглевого нищего крестьянина
-savanna_nitwit_villager_head_name: саваннового нищего крестьянина
-snow_nitwit_villager_head_name: снежного нищего крестьянина
-swamp_nitwit_villager_head_name: болотного нищего крестьянина
-taiga_nitwit_villager_head_name: таёжного нищего крестьянина
-plains_armorer_villager_head_name: крестьянина бронника
-desert_armorer_villager_head_name: пустынного крестьянина бронника
-jungle_armorer_villager_head_name: джунглевого крестьянина бронника
-savanna_armorer_villager_head_name: саваннового крестьянина бронника
-snow_armorer_villager_head_name: снежного крестьянина бронника
-swamp_armorer_villager_head_name: болотного крестьянина бронника
-taiga_armorer_villager_head_name: таёжного крестьянина бронника
-plains_butcher_villager_head_name: крестьянина мясника
-desert_butcher_villager_head_name: пустынного крестьянина мясника
-jungle_butcher_villager_head_name: джунглевого крестьянина мясника
-savanna_butcher_villager_head_name: саваннового крестьянина мясника
-snow_butcher_villager_head_name: снежного крестьянина мясника
-swamp_butcher_villager_head_name: болотного крестьянина мясника
-taiga_butcher_villager_head_name: таёжного крестьянина мясника
-plains_cartographer_villager_head_name: крестьянина картографа
-desert_cartographer_villager_head_name: пустынного крестьянина картографа
-jungle_cartographer_villager_head_name: джунглевого крестьянина картографа
-savanna_cartographer_villager_head_name: саваннового крестьянина картографа
-snow_cartographer_villager_head_name: снежного крестьянина картографа
-swamp_cartographer_villager_head_name: болотного крестьянина картографа
-taiga_cartographer_villager_head_name: таёжного крестьянина картографа
-plains_cleric_villager_head_name: крестьянина священника
-desert_cleric_villager_head_name: пустынного крестьянина священника
-jungle_cleric_villager_head_name: джунглевого крестьянина священника
-savanna_cleric_villager_head_name: саваннового крестьянина священника
-snow_cleric_villager_head_name: снежного крестьянина священника
-swamp_cleric_villager_head_name: болотного крестьянина священника
-taiga_cleric_villager_head_name: таёжного крестьянина священника
-plains_farmer_villager_head_name: крестьянина фермера
-desert_farmer_villager_head_name: пустынного крестьянина фермера
-jungle_farmer_villager_head_name: джунглевого крестьянина фермера
-savanna_farmer_villager_head_name: саваннового крестьянина фермера
-snow_farmer_villager_head_name: снежного крестьянина фермера
-swamp_farmer_villager_head_name: болотного крестьянина фермера
-taiga_farmer_villager_head_name: таёжного крестьянина фермера
-plains_fisherman_villager_head_name: крестьянина рыбака
-desert_fisherman_villager_head_name: пустынного крестьянина рыбака
-jungle_fisherman_villager_head_name: джунглевого крестьянина рыбака
-savanna_fisherman_villager_head_name: саваннового крестьянина рыбака
-snow_fisherman_villager_head_name: снежного крестьянина рыбака
-swamp_fisherman_villager_head_name: болотного крестьянина рыбака
-taiga_fisherman_villager_head_name: таёжного крестьянина рыбака
-plains_fletcher_villager_head_name: крестьянина лучника
-desert_fletcher_villager_head_name: пустынного крестьянина лучника
-jungle_fletcher_villager_head_name: джунглевого крестьянина лучника
-savanna_fletcher_villager_head_name: саваннового крестьянина лучника
-snow_fletcher_villager_head_name: снежного крестьянина лучника
-swamp_fletcher_villager_head_name: болотного крестьянина лучника
-taiga_fletcher_villager_head_name: таёжного крестьянина лучника
-plains_leatherworker_villager_head_name: крестьянина кожевника
-desert_leatherworker_villager_head_name: пустынного крестьянина кожевника
-jungle_leatherworker_villager_head_name: джунглевого крестьянина кожевника
-savanna_leatherworker_villager_head_name: саваннового крестьянина кожевника
-snow_leatherworker_villager_head_name: снежного крестьянина кожевника
-swamp_leatherworker_villager_head_name: болотного крестьянина кожевника
-taiga_leatherworker_villager_head_name: таёжного крестьянина кожевника
-plains_librarian_villager_head_name: крестьянина библиотекаря
-desert_librarian_villager_head_name: пустынного крестьянина библиотекаря
-jungle_librarian_villager_head_name: джунглевого крестьянина библиотекаря
-savanna_librarian_villager_head_name: саваннового крестьянина библиотекаря
-snow_librarian_villager_head_name: снежного крестьянина библиотекаря
-swamp_librarian_villager_head_name: болотного крестьянина библиотекаря
-taiga_librarian_villager_head_name: таёжного крестьянина библиотекаря
-plains_mason_villager_head_name: крестьянина каменщика
-desert_mason_villager_head_name: пустынного крестьянина каменщика
-jungle_mason_villager_head_name: джунглевого крестьянина каменщика
-savanna_mason_villager_head_name: саваннового крестьянина каменщика
-snow_mason_villager_head_name: снежного крестьянина каменщика
-swamp_mason_villager_head_name: болотного крестьянина каменщика
-taiga_mason_villager_head_name: таёжного крестьянина каменщика
-plains_shepherd_villager_head_name: крестьянина пастуха
-desert_shepherd_villager_head_name: пустынного крестьянина пастуха
-jungle_shepherd_villager_head_name: джунглевого крестьянина пастуха
-savanna_shepherd_villager_head_name: саваннового крестьянина пастуха
-snow_shepherd_villager_head_name: снежного крестьянина пастуха
-swamp_shepherd_villager_head_name: болотного крестьянина пастуха
-taiga_shepherd_villager_head_name: таёжного крестьянина пастуха
-plains_toolsmith_villager_head_name: крестьянина инструментальщика
-desert_toolsmith_villager_head_name: пустынного крестьянина инструментальщика
-jungle_toolsmith_villager_head_name: джунглевого крестьянина инструментальщика
-savanna_toolsmith_villager_head_name: саваннового крестьянина инструментальщика
-snow_toolsmith_villager_head_name: снежного крестьянина инструментальщика
-swamp_toolsmith_villager_head_name: болотного крестьянина инструментальщика
-taiga_toolsmith_villager_head_name: таёжного крестьянина инструментальщика
-plains_weaponsmith_villager_head_name: крестьянина оружейника
-desert_weaponsmith_villager_head_name: пустынного крестьянина оружейника
-jungle_weaponsmith_villager_head_name: джунглевого крестьянина оружейника
-savanna_weaponsmith_villager_head_name: саваннового крестьянина оружейника
-snow_weaponsmith_villager_head_name: снежного крестьянина оружейника
-swamp_weaponsmith_villager_head_name: болотного крестьянина оружейника
-taiga_weaponsmith_villager_head_name: таёжного крестьянина оружейника
-
-# Крестьянин-зомби -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-
-plains_none_zombie_villager_head_name: крестьянина-зомби
-desert_none_zombie_villager_head_name: пустынного крестьянина-зомби
-jungle_none_zombie_villager_head_name: джунглевого крестьянина-зомби
-savanna_none_zombie_villager_head_name: саваннового крестьянина-зомби
-snow_none_zombie_villager_head_name: снежного крестьянина-зомби
-swamp_none_zombie_villager_head_name: болотного крестьянина-зомби
-taiga_none_zombie_villager_head_name: таёжного крестьянина-зомби
-plains_nitwit_zombie_villager_head_name: нищего крестьянина-зомби
-desert_nitwit_zombie_villager_head_name: пустынного нищего крестьянина-зомби
-jungle_nitwit_zombie_villager_head_name: джунглевого нищего крестьянина-зомби
-savanna_nitwit_zombie_villager_head_name: саваннового нищего крестьянина-зомби
-snow_nitwit_zombie_villager_head_name: снежного нищего крестьянина-зомби
-swamp_nitwit_zombie_villager_head_name: болотного нищего крестьянина-зомби
-taiga_nitwit_zombie_villager_head_name: таёжного нищего крестьянина-зомби
-plains_armorer_zombie_villager_head_name: крестьянина-зомби бронника
-desert_armorer_zombie_villager_head_name: пустынного крестьянина-зомби бронника
-jungle_armorer_zombie_villager_head_name: джунглевого крестьянина-зомби бронника
-savanna_armorer_zombie_villager_head_name: саваннового крестьянина-зомби бронника
-snow_armorer_zombie_villager_head_name: снежного крестьянина-зомби бронника
-swamp_armorer_zombie_villager_head_name: болотного крестьянина-зомби бронника
-taiga_armorer_zombie_villager_head_name: таёжного крестьянина-зомби бронника
-plains_butcher_zombie_villager_head_name: крестьянина-зомби мясника
-desert_butcher_zombie_villager_head_name: пустынного крестьянина-зомби мясника
-jungle_butcher_zombie_villager_head_name: джунглевого крестьянина-зомби мясника
-savanna_butcher_zombie_villager_head_name: саваннового крестьянина-зомби мясника
-snow_butcher_zombie_villager_head_name: снежного крестьянина-зомби мясника
-swamp_butcher_zombie_villager_head_name: болотного крестьянина-зомби мясника
-taiga_butcher_zombie_villager_head_name: таёжного крестьянина-зомби мясника
-plains_cartographer_zombie_villager_head_name: крестьянина-зомби картографа
-desert_cartographer_zombie_villager_head_name: пустынного крестьянина-зомби картографа
-jungle_cartographer_zombie_villager_head_name: джунглевого крестьянина-зомби картографа
-savanna_cartographer_zombie_villager_head_name: саваннового крестьянина-зомби картографа
-snow_cartographer_zombie_villager_head_name: снежного крестьянина-зомби картографа
-swamp_cartographer_zombie_villager_head_name: болотного крестьянина-зомби картографа
-taiga_cartographer_zombie_villager_head_name: таёжного крестьянина-зомби картографа
-plains_cleric_zombie_villager_head_name: крестьянина-зомби священника
-desert_cleric_zombie_villager_head_name: пустынного крестьянина-зомби священника
-jungle_cleric_zombie_villager_head_name: джунглевого крестьянина-зомби священника
-savanna_cleric_zombie_villager_head_name: саваннового крестьянина-зомби священника
-snow_cleric_zombie_villager_head_name: снежного крестьянина-зомби священника
-swamp_cleric_zombie_villager_head_name: болотного крестьянина-зомби священника
-taiga_cleric_zombie_villager_head_name: таёжного крестьянина-зомби священника
-plains_farmer_zombie_villager_head_name: крестьянина-зомби фермера
-desert_farmer_zombie_villager_head_name: пустынного крестьянина-зомби фермера
-jungle_farmer_zombie_villager_head_name: джунглевого крестьянина-зомби фермера
-savanna_farmer_zombie_villager_head_name: саваннового крестьянина-зомби фермера
-snow_farmer_zombie_villager_head_name: снежного крестьянина-зомби фермера
-swamp_farmer_zombie_villager_head_name: болотного крестьянина-зомби фермера
-taiga_farmer_zombie_villager_head_name: таёжного крестьянина-зомби фермера
-plains_fisherman_zombie_villager_head_name: крестьянина-зомби рыбака
-desert_fisherman_zombie_villager_head_name: пустынного крестьянина-зомби рыбака
-jungle_fisherman_zombie_villager_head_name: джунглевого крестьянина-зомби рыбака
-savanna_fisherman_zombie_villager_head_name: саваннового крестьянина-зомби рыбака
-snow_fisherman_zombie_villager_head_name: снежного крестьянина-зомби рыбака
-swamp_fisherman_zombie_villager_head_name: болотного крестьянина-зомби рыбака
-taiga_fisherman_zombie_villager_head_name: таёжного крестьянина-зомби рыбака
-plains_fletcher_zombie_villager_head_name: крестьянина-зомби лучника
-desert_fletcher_zombie_villager_head_name: пустынного крестьянина-зомби лучника
-jungle_fletcher_zombie_villager_head_name: джунглевого крестьянина-зомби лучника
-savanna_fletcher_zombie_villager_head_name: саваннового крестьянина-зомби лучника
-snow_fletcher_zombie_villager_head_name: снежного крестьянина-зомби лучника
-swamp_fletcher_zombie_villager_head_name: болотного крестьянина-зомби лучника
-taiga_fletcher_zombie_villager_head_name: таёжного крестьянина-зомби лучника
-plains_leatherworker_zombie_villager_head_name: крестьянина-зомби кожевника
-desert_leatherworker_zombie_villager_head_name: пустынного крестьянина-зомби кожевника
-jungle_leatherworker_zombie_villager_head_name: джунглевого крестьянина-зомби кожевника
-savanna_leatherworker_zombie_villager_head_name: саваннового крестьянина-зомби кожевника
-snow_leatherworker_zombie_villager_head_name: снежного крестьянина-зомби кожевника
-swamp_leatherworker_zombie_villager_head_name: болотного крестьянина-зомби кожевника
-taiga_leatherworker_zombie_villager_head_name: таёжного крестьянина-зомби кожевника
-plains_librarian_zombie_villager_head_name: крестьянина-зомби библиотекаря
-desert_librarian_zombie_villager_head_name: пустынного крестьянина-зомби библиотекаря
-jungle_librarian_zombie_villager_head_name: джунглевого крестьянина-зомби библиотекаря
-savanna_librarian_zombie_villager_head_name: саваннового крестьянина-зомби библиотекаря
-snow_librarian_zombie_villager_head_name: снежного крестьянина-зомби библиотекаря
-swamp_librarian_zombie_villager_head_name: болотного крестьянина-зомби библиотекаря
-taiga_librarian_zombie_villager_head_name: таёжного крестьянина-зомби библиотекаря
-plains_mason_zombie_villager_head_name: крестьянина-зомби каменщика
-desert_mason_zombie_villager_head_name: пустынного крестьянина-зомби каменщика
-jungle_mason_zombie_villager_head_name: джунглевого крестьянина-зомби каменщика
-savanna_mason_zombie_villager_head_name: саваннового крестьянина-зомби каменщика
-snow_mason_zombie_villager_head_name: снежного крестьянина-зомби каменщика
-swamp_mason_zombie_villager_head_name: болотного крестьянина-зомби каменщика
-taiga_mason_zombie_villager_head_name: таёжного крестьянина-зомби каменщика
-plains_shepherd_zombie_villager_head_name: крестьянина-зомби пастуха
-desert_shepherd_zombie_villager_head_name: пустынного крестьянина-зомби пастуха
-jungle_shepherd_zombie_villager_head_name: джунглевого крестьянина-зомби пастуха
-savanna_shepherd_zombie_villager_head_name: саваннового крестьянина-зомби пастуха
-snow_shepherd_zombie_villager_head_name: снежного крестьянина-зомби пастуха
-swamp_shepherd_zombie_villager_head_name: болотного крестьянина-зомби пастуха
-taiga_shepherd_zombie_villager_head_name: таёжного крестьянина-зомби пастуха
-plains_toolsmith_zombie_villager_head_name: крестьянина-зомби инструментальщика
-desert_toolsmith_zombie_villager_head_name: пустынного крестьянина-зомби инструментальщика
-jungle_toolsmith_zombie_villager_head_name: джунглевого крестьянина-зомби инструментальщика
-savanna_toolsmith_zombie_villager_head_name: саваннового крестьянина-зомби инструментальщика
-snow_toolsmith_zombie_villager_head_name: снежного крестьянина-зомби инструментальщика
-swamp_toolsmith_zombie_villager_head_name: болотного крестьянина-зомби инструментальщика
-taiga_toolsmith_zombie_villager_head_name: таёжного крестьянина-зомби инструментальщика
-plains_weaponsmith_zombie_villager_head_name: крестьянина-зомби оружейника
-desert_weaponsmith_zombie_villager_head_name: пустынного крестьянина-зомби оружейника
-jungle_weaponsmith_zombie_villager_head_name: джунглевого крестьянина-зомби оружейника
-savanna_weaponsmith_zombie_villager_head_name: саваннового крестьянина-зомби оружейника
-snow_weaponsmith_zombie_villager_head_name: снежного крестьянина-зомби оружейника
-swamp_weaponsmith_zombie_villager_head_name: болотного крестьянина-зомби оружейника
-taiga_weaponsmith_zombie_villager_head_name: таёжного крестьянина-зомби оружейника
-
-# ТЕКСТУРЫ \===========================================================================================================\
-
-# Боссы  -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-
 ender_dragon_head_texture: minecraft:dragon_head
+
+# Визер
+wither_head_name: визера
 wither_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWUyODBjZWZlOTQ2OTExZWE5MGU4N2RlZDFiM2UxODMzMGM2M2EyM2FmNTEyOWRmY2ZlOWE4ZTE2NjU4ODA0MSJ9fX0=
+
+# Неуязвимый визер — редкий трофей
+rare_wither_head_name: неуязвимого визера
 rare_wither_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTQzNTE2NGMwNWNlYTI5OWEzZjAxNmJiYmVkMDU3MDZlYmI3MjBkYWM5MTJjZTQzNTFjMjI5NjYyNmFlY2Q5YSJ9fX0=
 
-# Мобы -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+# Classic
 
-# Свиньи - 3
+# Свиньи - 3 (pig)
+temperate_pig_head_name: свиньи
 temperate_pig_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmVlODUxNDg5MmYzZDc4YTMyZTg0NTZmY2JiOGM2MDgxZTIxYjI0NmQ4MmYzOThiZDk2OWZlYzE5ZDNjMjdiMyJ9fX0=
-cold_pig_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmExOGQ0MDQzY2Q2YzkwMzg2Njc4ODkxNGZkNTM0MzE1MjgxYWY5ZjI1OWUzNDgzN2UzZTE3NWU1NDVjMmVkZSJ9fX0=
+warm_pig_head_name: тропической свиньи
 warm_pig_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2JlYmExYTJkNTZlODRmOGU1MWZlZDY2NTlmMmNiN2MxNGZlZDQzODU5YWY1ODQ3Mzc4OTdiZjcwYzAzOTQ3NSJ9fX0=
-# ----------
-# Овцы - 17
-jeb_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDE4MjU3OCwKICAicHJvZmlsZUlkIiA6ICIxMTM1Njg1ZTk3ZGE0ZjYyYTliNDQ3MzA0NGFiZjQ0MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNYXJpb1dsZXMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI5OWQ2ZWU5NjYwY2RjOTQxNTRlNTZjYzNiMmIxNTgxY2M1Mzk4NDRlZTFmYTcwNTQzNmY0MmJlNTdlNWNjYSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
+cold_pig_head_name: снежной свиньи
+cold_pig_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmExOGQ0MDQzY2Q2YzkwMzg2Njc4ODkxNGZkNTM0MzE1MjgxYWY5ZjI1OWUzNDgzN2UzZTE3NWU1NDVjMmVkZSJ9fX0=
+
+# Овцы - 16 (sheep)
+white_sheep_head_name: белой овцы
 white_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDIzMjMwMSwKICAicHJvZmlsZUlkIiA6ICI4MWU4ZWU1MTE1ZmE0NzU5OTU1YTAzMThkNTNhNjViYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJDb25zaWRlclRoYXQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzEyZWMzOTZmNWVhNDViMWViMTUzZjUwMDNlZDU3MzMwZDkzNTU5ZGU2N2JmMDU0OTQzOTkwZGExYWM1MDFkYSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
-orange_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDI4MDE4MiwKICAicHJvZmlsZUlkIiA6ICI0N2U2MjJjNmE1OWU0NmNhOWU3OGNjYzE1ZDliNzhhZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJBbnRpbGFmTVgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWVjZWU3ZjU1ZTIwZGZiNmY1NmY2YWY2MTI3NmRiMzJkZmFhNDFmODk5YmVhY2FlM2IwNmE3MTY5NmIzM2VmZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
-magenta_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDMxMTk5NCwKICAicHJvZmlsZUlkIiA6ICI5NjFlZjYzYTE0ZDQ0ZjdhODM1ZGFiMTRlMmFmNmUwOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ1UGlwZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jOTcxNmRkMDBkNjJjM2M3YjJlODE1NTlmYWMzYjhmNGNmN2M5ZjYzMzU1NmM4OGE1OTQ3YzZiZTg3ZDk4ODI3IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
-light_blue_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDM1MzI4NSwKICAicHJvZmlsZUlkIiA6ICI5ZjJiY2M1M2U4YzM0OTY4YTc5Yzc0NTExYWQ2NmQyYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJLYWJveWlvIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzhhMzU0YTlkYjRhZGM2OTNkYzBiZjA5NTNjYWJlZjM2NjhjOWQwYmRkNmE0MGFkZDI2Njg4MTk2OTA5OTkzYjciLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
-yellow_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDM3NjU5NCwKICAicHJvZmlsZUlkIiA6ICJiOTc3ODUwYWMxMGE0Mjk4YmRiNWNhYjBhODA0NmM4YSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTb3JheER1YmJlciIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iZDAwYjJiNzQzYTE5ZDBjYmI4NDVlZWViYmEyMWVhNjIxNTdkMWU4YmMzOWQ1NzJiODc4ODRlMTNhMjhlNGM0IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
-lime_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDQwMzA3MSwKICAicHJvZmlsZUlkIiA6ICJhZWNkODIxZTQyYzE0ZDJlOThmNTA1OTg1MWI5OWMzNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJSb2RyaVgyMDc1IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzliNGQzN2U0ZjIwYmY1MzFiNzA0MzE1MGQ0ZTBlY2I3N2FhZWY2MzU3ODU1OWQxNmJmMDgxNjcyNWFjY2M3ZGYiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
-pink_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDQyNTM2NCwKICAicHJvZmlsZUlkIiA6ICIxMGUzZmY0NDQ4NDA0MjM4OWY3ZmNjZGY5MzYwYzA0ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNb2R5QXBhdCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS85MjdlMTIzMzcxM2YxYzlkMjdhZGFkNjlmOTU4MzI3Mzc5ZmJiMTlmNWZhMjZkZTZkNDdmMTNmYjEyZmU5NTE5IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
-gray_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDQ1NDMxMSwKICAicHJvZmlsZUlkIiA6ICJmZDlhMmNhNGNhMWM0YTkwYWEyODkyNThkYmM3MmFiNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJJRnJhbmtvWCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS81NDAyNTM1MmZhNTU2NTdmZjEzM2E2NzQ2MzhmMDcxZjI0NmY2ODllMzAyMTE4Y2JiMDFjYmZjZWFmYjc0ZjYwIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
-light_gray_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDQ2Njg0NywKICAicHJvZmlsZUlkIiA6ICJkYzA5MjA4MTM2ZDg0Y2Y5OWIwMzFmMGI1NzM4OTdmNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJLRUlUSF8wMzAyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzMzOWMwN2ViNTNjMDFmMzZlY2RkMDA3ZWMyNzMyYWJiMjZmNWZlZDFhMjU2ZmYyMmJmMWE3OTYzOGZlZGZjNjAiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
-cyan_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDUwMzgwMywKICAicHJvZmlsZUlkIiA6ICJiNTQ1ZDcxNDJkZmM0MWVlYjBjMDcwOTkwOTI4NTE0MyIsCiAgInByb2ZpbGVOYW1lIiA6ICJraXdpNDgxMiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mN2I0ZjYyMDVkOWQ3YjMyNGU3M2Q2ODk2NzRjYTliOWM0ZDUxMzYwZGI0Mjk5ODEwNWU3NDhiNTQwNjRiOWFiIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
-purple_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTE2Nzk1MzE3NiwKICAicHJvZmlsZUlkIiA6ICIwNWU0OTczZTk5ZDk0NGY2YjczNjY3ZTEzMzdiY2IzOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaW5lX1NraW4iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjk5NTE2M2UwYjdhMjQ5ZTJmZmMyN2MzNzc1NzYxM2UyYWQ1NjVhMWE0OWFkMmI5ZjMwYWYzZmEwYTcwNjRjMCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
-blue_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDU0NDIzNSwKICAicHJvZmlsZUlkIiA6ICJkYjZiYWRlN2NjMzI0MjM4YjU3OTQ4NzMxNTBkNjA1MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJRdWFudHVtQmxvY2tlciIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS85MjdkOTk4NGJkODcyZDExNjMwNWYzYmY0OGU2ZDAzZmViNWUyOTExYjU3NzcyNWU5NjdiYWZjMGEzYzliNTMiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
-brown_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDU3NDU3MywKICAicHJvZmlsZUlkIiA6ICJhNzdkNmQ2YmFjOWE0NzY3YTFhNzU1NjYxOTllYmY5MiIsCiAgInByb2ZpbGVOYW1lIiA6ICIwOEJFRDUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTc5ZWRlZDI5ZDgzYWU0ODhiZjlkMzE1MjY0NzgzZmUwYjdlNzJhNGEwNmIzMzA1MWE2MjM0NWM2YjM1M2M1MiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
-green_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDYwMjE4OCwKICAicHJvZmlsZUlkIiA6ICIyZDUxZmI0ZmJjM2Y0MjJjOTMyYzIzMDg5NGU2YmM1MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJGR0ZTX3N0dWRpbyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84Y2ZjOTA3YTczNzI2Y2NjNTIyMTNmYjE4Y2I2ZThiMWZmMWVlMTExNzRlOTE0MmNhNTA4OGU0OWZmOWRlNzgiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
+red_sheep_head_name: красной овцы
 red_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDYzOTY4MSwKICAicHJvZmlsZUlkIiA6ICJiMzMwZWE4OWE3MTY0OWZjYTMwZmI5ZjU5MTQ5ZjNjMCIsCiAgInByb2ZpbGVOYW1lIiA6ICJUQUxLX0FMT1RfIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzE0YWY5ZTZkOWZhOGU2MWVmNTViZjJjNjg5YmUxYjNiZmRlOTQyMjcwN2VlMzYwZWU0ZjAzODljZWMzN2QyMTQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
+orange_sheep_head_name: оранжевой овцы
+orange_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDI4MDE4MiwKICAicHJvZmlsZUlkIiA6ICI0N2U2MjJjNmE1OWU0NmNhOWU3OGNjYzE1ZDliNzhhZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJBbnRpbGFmTVgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWVjZWU3ZjU1ZTIwZGZiNmY1NmY2YWY2MTI3NmRiMzJkZmFhNDFmODk5YmVhY2FlM2IwNmE3MTY5NmIzM2VmZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
+yellow_sheep_head_name: жёлтой овцы
+yellow_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDM3NjU5NCwKICAicHJvZmlsZUlkIiA6ICJiOTc3ODUwYWMxMGE0Mjk4YmRiNWNhYjBhODA0NmM4YSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTb3JheER1YmJlciIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iZDAwYjJiNzQzYTE5ZDBjYmI4NDVlZWViYmEyMWVhNjIxNTdkMWU4YmMzOWQ1NzJiODc4ODRlMTNhMjhlNGM0IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
+lime_sheep_head_name: лаймовой овцы
+lime_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDQwMzA3MSwKICAicHJvZmlsZUlkIiA6ICJhZWNkODIxZTQyYzE0ZDJlOThmNTA1OTg1MWI5OWMzNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJSb2RyaVgyMDc1IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzliNGQzN2U0ZjIwYmY1MzFiNzA0MzE1MGQ0ZTBlY2I3N2FhZWY2MzU3ODU1OWQxNmJmMDgxNjcyNWFjY2M3ZGYiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
+green_sheep_head_name: зелёной овцы
+green_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDYwMjE4OCwKICAicHJvZmlsZUlkIiA6ICIyZDUxZmI0ZmJjM2Y0MjJjOTMyYzIzMDg5NGU2YmM1MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJGR0ZTX3N0dWRpbyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84Y2ZjOTA3YTczNzI2Y2NjNTIyMTNmYjE4Y2I2ZThiMWZmMWVlMTExNzRlOTE0MmNhNTA4OGU0OWZmOWRlNzgiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
+cyan_sheep_head_name: бирюзовой овцы
+cyan_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDUwMzgwMywKICAicHJvZmlsZUlkIiA6ICJiNTQ1ZDcxNDJkZmM0MWVlYjBjMDcwOTkwOTI4NTE0MyIsCiAgInByb2ZpbGVOYW1lIiA6ICJraXdpNDgxMiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mN2I0ZjYyMDVkOWQ3YjMyNGU3M2Q2ODk2NzRjYTliOWM0ZDUxMzYwZGI0Mjk5ODEwNWU3NDhiNTQwNjRiOWFiIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
+light_blue_sheep_head_name: голубой овцы
+light_blue_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDM1MzI4NSwKICAicHJvZmlsZUlkIiA6ICI5ZjJiY2M1M2U4YzM0OTY4YTc5Yzc0NTExYWQ2NmQyYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJLYWJveWlvIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzhhMzU0YTlkYjRhZGM2OTNkYzBiZjA5NTNjYWJlZjM2NjhjOWQwYmRkNmE0MGFkZDI2Njg4MTk2OTA5OTkzYjciLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
+blue_sheep_head_name: синей овцы
+blue_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDU0NDIzNSwKICAicHJvZmlsZUlkIiA6ICJkYjZiYWRlN2NjMzI0MjM4YjU3OTQ4NzMxNTBkNjA1MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJRdWFudHVtQmxvY2tlciIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS85MjdkOTk4NGJkODcyZDExNjMwNWYzYmY0OGU2ZDAzZmViNWUyOTExYjU3NzcyNWU5NjdiYWZjMGEzYzliNTMiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
+purple_sheep_head_name: фиолетовой овцы
+purple_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTE2Nzk1MzE3NiwKICAicHJvZmlsZUlkIiA6ICIwNWU0OTczZTk5ZDk0NGY2YjczNjY3ZTEzMzdiY2IzOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaW5lX1NraW4iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjk5NTE2M2UwYjdhMjQ5ZTJmZmMyN2MzNzc1NzYxM2UyYWQ1NjVhMWE0OWFkMmI5ZjMwYWYzZmEwYTcwNjRjMCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
+magenta_sheep_head_name: пурпурной овцы
+magenta_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDMxMTk5NCwKICAicHJvZmlsZUlkIiA6ICI5NjFlZjYzYTE0ZDQ0ZjdhODM1ZGFiMTRlMmFmNmUwOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ1UGlwZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jOTcxNmRkMDBkNjJjM2M3YjJlODE1NTlmYWMzYjhmNGNmN2M5ZjYzMzU1NmM4OGE1OTQ3YzZiZTg3ZDk4ODI3IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
+pink_sheep_head_name: розовой овцы
+pink_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDQyNTM2NCwKICAicHJvZmlsZUlkIiA6ICIxMGUzZmY0NDQ4NDA0MjM4OWY3ZmNjZGY5MzYwYzA0ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNb2R5QXBhdCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS85MjdlMTIzMzcxM2YxYzlkMjdhZGFkNjlmOTU4MzI3Mzc5ZmJiMTlmNWZhMjZkZTZkNDdmMTNmYjEyZmU5NTE5IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
+brown_sheep_head_name: коричневой овцы
+brown_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDU3NDU3MywKICAicHJvZmlsZUlkIiA6ICJhNzdkNmQ2YmFjOWE0NzY3YTFhNzU1NjYxOTllYmY5MiIsCiAgInByb2ZpbGVOYW1lIiA6ICIwOEJFRDUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTc5ZWRlZDI5ZDgzYWU0ODhiZjlkMzE1MjY0NzgzZmUwYjdlNzJhNGEwNmIzMzA1MWE2MjM0NWM2YjM1M2M1MiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
+light_gray_sheep_head_name: светло-серой овцы
+light_gray_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDQ2Njg0NywKICAicHJvZmlsZUlkIiA6ICJkYzA5MjA4MTM2ZDg0Y2Y5OWIwMzFmMGI1NzM4OTdmNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJLRUlUSF8wMzAyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzMzOWMwN2ViNTNjMDFmMzZlY2RkMDA3ZWMyNzMyYWJiMjZmNWZlZDFhMjU2ZmYyMmJmMWE3OTYzOGZlZGZjNjAiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
+gray_sheep_head_name: серой овцы
+gray_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDQ1NDMxMSwKICAicHJvZmlsZUlkIiA6ICJmZDlhMmNhNGNhMWM0YTkwYWEyODkyNThkYmM3MmFiNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJJRnJhbmtvWCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS81NDAyNTM1MmZhNTU2NTdmZjEzM2E2NzQ2MzhmMDcxZjI0NmY2ODllMzAyMTE4Y2JiMDFjYmZjZWFmYjc0ZjYwIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=
+black_sheep_head_name: чёрной овцы
 black_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDY2MTc1OCwKICAicHJvZmlsZUlkIiA6ICIyZmI1ZGJhYTY2NTA0OGEyYjZhYzU5YWE2Nzk5MDYzNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJkcmFnbG9uZXIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTNjMGMxNmU5Njg3ZWNiYzJmNjI5NjkxY2NkNzQ5Y2M1MzBkNDkwNjA4MTQzYjZkOTRlNjMxY2QzYWFjMTciLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==
-# ---------
+
+# Овца jeb_
+jeb_sheep_head_name: овцы jeb_
+jeb_sheep_head_texture: ewogICJ0aW1lc3RhbXAiIDogMTc1NTI3MDE4MjU3OCwKICAicHJvZmlsZUlkIiA6ICIxMTM1Njg1ZTk3ZGE0ZjYyYTliNDQ3MzA0NGFiZjQ0MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNYXJpb1dsZXMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI5OWQ2ZWU5NjYwY2RjOTQxNTRlNTZjYzNiMmIxNTgxY2M1Mzk4NDRlZTFmYTcwNTQzNmY0MmJlNTdlNWNjYSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9
+
+# Паук
+spider_head_name: паука
 spider_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzY0MjhjOTBjNDQ3NGMzNWFhZWZkMzk5YWFmMzFkZGVhOGFmMTBhNmM4NGIyMDMwYTYwMDYwODFkOWEzOTg4MSJ9fX0=
-skeleton_head_texture: minecraft:skeleton_skull
-zombie_head_texture: minecraft:zombie_head
+
+# Криперы - 2
+creeper_head_name: крипера
 creeper_head_texture: minecraft:creeper_head
+powered_creeper_head_name: заряженного крипера
 powered_creeper_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDcxZjU5ZTNmOTVmZDBiOTlmOTY2MDYxYmQzN2VjNDFhYmRlNzQzMjE5MzBmZDQ0ZDUyODU0Y2I0MGQzZDEyMyJ9fX0=
-# Коровы - 3
-temperate_cow_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGY4Y2UzOTE1YTIxMTY4ZDgzOTQyMTQ1NTJjZGI1NjUyZTg1NWU5ZTM4MjAwMWQ1OTY5NzJmZTNjMDA5ZWE3ZCJ9fX0=
-cold_cow_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWQwNjg4ODVkMmRmYTNhMzA5MzYzYWYwYTg3ZGNhNmZiZjYyOWY3MTMwNzRmOTY4NjIxOWQ3YmE3YWY3MDA4ZCJ9fX0=
-warm_cow_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjNiMzM3NmZhZjI4MWMxNGJhNDcyZDJlN2Y2YjZkMDE2OWU0YmMyMzc0ODM1YTlmOGQwNzg4ZTA0ZDgxMzQzZCJ9fX0=
-# ----------
-# Курицы - 3
+
+# Скелет
+skeleton_head_name: скелета
+skeleton_head_texture: minecraft:skeleton_skull
+
+# Зомби
+zombie_head_name: зомби
+zombie_head_texture: minecraft:zombie_head
+
+# Alpha
+
+# Курицы - 3 (chicken)
+temperate_chicken_head_name: курицы
 temperate_chicken_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2FkM2RkMDA4M2ZhYTY5YTA2MmY5YWQ4MTQxOGY1YTU5NjE4MGJmMTU5MmU0YjhkMTMwM2IyMzBiNjRiYzc5ZSJ9fX0=
-cold_chicken_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTkxMWZjZDhiMjI2YTk4ZjhiNmQ2MDVmZjI3YTg4ZWQ5NzIzMGJiNzE2NzhlNGEwMDY2OTA5NWQ2OWQzZjJiNCJ9fX0=
+warm_chicken_head_name: тропической курицы
 warm_chicken_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNThjMjMxYmY0NjRmOWE2YzY3ODZhMjJhNGQxMTllYTVlNTA1NzYyNGM1YTM5MTQ3MGQzNWZhMmI2ZmZhNTE4MyJ9fX0=
-# ----------
-ghast_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjRhYjhhMjJlNzY4N2NjNGM3OGYzYjZmZjViMWViMDQ5MTdiNTFjZDNjZDdkYmNlMzYxNzExNjBiM2M3N2NlZCJ9fX0=
-slime_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2UwY2ZmZDRkMzIwNjA2YmNkZGFlNmU5OWRlNWMyNGU1NzQzOGM3OTFkN2QzZmNhMjc1MTRlNDU4MjI5N2VhOCJ9fX0=
+cold_chicken_head_name: снежной курицы
+cold_chicken_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTkxMWZjZDhiMjI2YTk4ZjhiNmQ2MDVmZjI3YTg4ZWQ5NzIzMGJiNzE2NzhlNGEwMDY2OTA5NWQ2OWQzZjJiNCJ9fX0=
+
+# Коровы - 3 (cow)
+temperate_cow_head_name: коровы
+temperate_cow_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGY4Y2UzOTE1YTIxMTY4ZDgzOTQyMTQ1NTJjZGI1NjUyZTg1NWU5ZTM4MjAwMWQ1OTY5NzJmZTNjMDA5ZWE3ZCJ9fX0=
+warm_cow_head_name: тропической коровы
+warm_cow_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjNiMzM3NmZhZjI4MWMxNGJhNDcyZDJlN2Y2YjZkMDE2OWU0YmMyMzc0ODM1YTlmOGQwNzg4ZTA0ZDgxMzQzZCJ9fX0=
+cold_cow_head_name: снежной коровы
+cold_cow_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWQwNjg4ODVkMmRmYTNhMzA5MzYzYWYwYTg3ZGNhNmZiZjYyOWY3MTMwNzRmOTY4NjIxOWQ3YmE3YWY3MDA4ZCJ9fX0=
+
+# Зомби-свиночеловек — только /gethead
+zombie_pigman_head_name: зомби-свиночеловека
 zombie_pigman_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTVmYjJkZjc1NGM5OGI3NDJkMzVlN2I4MWExZWVhYzlkMzdjNjlmYzhjZmVjZDNlOTFjNjc5ODM1MTZmIn19fQ==
+
+# Гаст
+ghast_head_name: гаста
+ghast_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjRhYjhhMjJlNzY4N2NjNGM3OGYzYjZmZjViMWViMDQ5MTdiNTFjZDNjZDdkYmNlMzYxNzExNjBiM2M3N2NlZCJ9fX0=
+
+# Слизень
+slime_head_name: слизня
+slime_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2UwY2ZmZDRkMzIwNjA2YmNkZGFlNmU5OWRlNWMyNGU1NzQzOGM3OTFkN2QzZmNhMjc1MTRlNDU4MjI5N2VhOCJ9fX0=
+
+# Beta
+
+# Спрут
+squid_head_name: спрута
 squid_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWRmZTgzMmE4NGViYTI3ODQ0NDkxN2FkNjFjZDFiZGUxNWRiYjM3NDIxMzE2MzZmNmEyOTcwODI5YzBiMDVjYiJ9fX0=
-red_mooshroom_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDNlNzVhMDFhMzk4YTMxZTJkMjgyYmJiZmQyYjYxNzJkMmFlNjdjZDgzODc2OTQ4NDg1Yjg1ODgxYTE1YWYyMyJ9fX0=
-brown_mooshroom_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTA1MWY1Y2Q1NTRkOTcyMDUwZGZjNTNjZWNkNWQ3NTMyNTQ4OTAwNGFkMDhiM2U1NDU3MmFjYWQ5NmIyNTM2MyJ9fX0=
-snow_golem_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTdlOTgzMWRhZjY4MWY4YzRjNDc3NWNiNDY1M2MzNGJlMjg5OGY4N2VmZDNiNTk4ZDU1NTUxOGYyZmFjNiJ9fX0=
-snowman_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZkZmQxZjc1MzhjMDQwMjU4YmU3YTkxNDQ2ZGE4OWVkODQ1Y2M1ZWY3MjhlYjVlNjkwNTQzMzc4ZmNmNCJ9fX0=
-blaze_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzEyYWQ2MTQ0M2M4NWM4N2ViOWU4ZDg3NGQ4Zjg3MWU5OWE3MzA5OWJiOTlhMjcxNjI1ODhkNGM1Mjg3MzEwZSJ9fX0=
-magma_cube_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGY3ODBiMmZiZmMyNjZiNmQ5N2E4MDIwYjI4MzczNTFkNGM5ZWVkYmJhYmFkMmE4MDQ1MjcyYzMzYzY5MDE1OSJ9fX0=
-ocelot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTY1N2NkNWMyOTg5ZmY5NzU3MGZlYzRkZGNkYzY5MjZhNjhhMzM5MzI1MGMxYmUxZjBiMTE0YTFkYjEifX19
-# Кошки - 11
-tabby_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGUyOGQzMGRiM2Y4YzNmZTUwY2E0ZjI2ZjMwNzVlMzZmMDAzYWU4MDI4MTM1YThjZDY5MmYyNGM5YTk4YWUxYiJ9fX0=
-black_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGZkMTBjOGU3NWY2NzM5OGM0NzU4N2QyNWZjMTQ2ZjMxMWMwNTNjYzVkMGFlYWI4NzkwYmNlMzZlZTg4ZjVmOCJ9fX0=
-red_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjExM2RiZDNjNmEwNzhhMTdiNGVkYjc4Y2UwN2Q4MzZjMzhkYWNlNTAyN2Q0YjBhODNmZDYwZTdjYTdhMGZjYiJ9fX0=
-siamese_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDViM2Y4Y2E0YjNhNTU1Y2NiM2QxOTQ0NDk4MDhiNGM5ZDc4MzMyNzE5NzgwMGQ0ZDY1OTc0Y2M2ODVhZjJlYSJ9fX0=
-british_shorthair_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTM4OWUwZDVkM2U4MWY4NGI1NzBlMjk3ODI0NGIzYTczZTVhMjJiY2RiNjg3NGI0NGVmNWQwZjY2Y2EyNGVlYyJ9fX0=
-calico_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzQwMDk3MjcxYmI2ODBmZTk4MWU4NTllOGJhOTNmZWEyOGI4MTNiMTA0MmJkMjc3ZWEzMzI5YmVjNDkzZWVmMyJ9fX0=
-persian_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmY0MGM3NDYyNjBlZjkxYzk2YjI3MTU5Nzk1ZTg3MTkxYWU3Y2UzZDVmNzY3YmY4Yzc0ZmFhZDk2ODlhZjI1ZCJ9fX0=
-ragdoll_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGM3YTQ1ZDI1ODg5ZTNmZGY3Nzk3Y2IyNThlMjZkNGU5NGY1YmMxM2VlZjAwNzk1ZGFmZWYyZTgzZTBhYjUxMSJ9fX0=
-white_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjFkMTVhYzk1NThlOThiODlhY2E4OWQzODE5NTAzZjFjNTI1NmMyMTk3ZGQzYzM0ZGY1YWFjNGQ3MmU3ZmJlZCJ9fX0=
-jellie_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTBkYjQxMzc2Y2E1N2RmMTBmY2IxNTM5ZTg2NjU0ZWVjZmQzNmQzZmU3NWU4MTc2ODg1ZTkzMTg1ZGYyODBhNSJ9fX0=
-all_black_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjJjMWU4MWZmMDNlODJhM2U3MWUwY2Q1ZmJlYzYwN2UxMTM2MTA4OWFhNDdmMjkwZDQ2YzhhMmMwNzQ2MGQ5MiJ9fX0=
-# ----------
-iron_golem_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODkwOTFkNzllYTBmNTllZjdlZjk0ZDdiYmE2ZTVmMTdmMmY3ZDQ1NzJjNDRmOTBmNzZjNDgxOWE3MTQifX19
-bat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmRlNzVhMmNjMWM5NTBlODJmNjJhYmUyMGQ0Mjc1NDM3OWRmYWQ2ZjVmZjU0NmU1OGYxYzA5MDYxODYyYmI5MiJ9fX0=
-witch_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDIwOGVlZWRmNDVkZTZhNDYyMzMxN2RmNzQyN2E5YjVmYWYxM2EyMzIzMDhlM2M5M2VkYWYzMGJjNTAwODBkNSJ9fX0=
-# Волки - 9
-pale_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM4M2YyNmY0MjAwMDRkYmQzZWYxNWFlMDUyMTM2MTg4N2UxZTRkN2ZjYzRmNGJmYjBmZTFmNTRiMTZlNzcxMSJ9fX0=
-chestnut_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzUxYTA3NDhiYTBmN2YwZGY0Y2RlM2Q5YjllZGNiMzVkYjIyNzNjZDQ1YjIxOTFhNWQyMzE1Y2Y4ZTc1NmNhZiJ9fX0=
-woods_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmU4YzJhNmUxMDRhM2U5ZDczOTczMjZmMDFiZjI1ODYyZjBhYWY5ZTM4MzBkNDlkYmI5YjRhNDMwNTM1ODQwNCJ9fX0=
-ashen_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDM5NzU0ZjBjZmY0MTk1NzhjZTk0YjVjODg2NjZkMjZkMDI3NWZmMmNjNzEzYjZlMzQ2MWI5MzViYWFjODQ0ZiJ9fX0=
-striped_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM0NmNmNDkyYWE1NTYxMjlmNzkxZTBiZWRjMDQ5NjQyNjNiNDk5NzYwYzk4OGFlMTc0MGZlMjc4Yzc2ZTEwYSJ9fX0=
-spotted_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2E4MjM1M2JjYzk1YTVhMDgxMjI3OTFlOTU3MmRlNzg1ZDlhZmRhZDZjZWJkYzUyMDUzMjQ2Yjk0YjZlODYxIn19fQ==
-rusty_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjcwNDc3N2NjNTM2Mzc1N2E4NjM3YTE3NjM4ZWRhODM0ODdiMDM2MTVjOTk5ZjEyYTJjZDY1MzU4YWZlNGEwOCJ9fX0=
-snowy_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDQ4NzdlNTJkOTM2MTI3OGEzNzM2ZmNhYWE1ZDcwZWIxNDc4NWMxYTk5NWJkYWJhNWRlOTFlZDg4NjQ1OWVhOCJ9fX0=
-black_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTgyZjY0NzMxNWE3OGM0ZTEwZTQwNTcxYTRiODI5OTZlZjllNmQzOGI1MjVmN2JhNzcwY2RmZThlZWVkYmFjNiJ9fX0=
-# ----------
-# Лошади - 35
-white_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
-creamy_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
-chestnut_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
-brown_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
-black_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
-gray_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
-dark_brown_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
-white_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
-creamy_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
-chestnut_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
-brown_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
-black_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
-gray_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
-dark_brown_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
-white_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
-creamy_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
-chestnut_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
-brown_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
-black_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
-gray_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
-dark_brown_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
-white_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
-creamy_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
-chestnut_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
-brown_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
-black_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
-gray_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
-dark_brown_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
-white_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
-creamy_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
-chestnut_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
-brown_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
-black_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
-gray_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
-dark_brown_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
-# -----------
-skeleton_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDhjODZhYWFiYWQ5NTE1MGYwOTIwNDUzMmRmMjQzYmE2MTRlNjdiNTgyZGMwMzllNzI5NmJhNWY0ZjdlNzU5YyJ9fX0=
-zombie_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjQ2OTM4ZDRmOTliOGEyMTMzOWU4N2U0M2E0NjFmZDg3NDVlNzY2YjQyNTNhMzU3MTkxYTdkZGI0NjMzNDRiMiJ9fX0=
-donkey_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2FjNzkwNzQwZGE2NTE2MmNkM2EwNmNmMWZhODY5NzkwZTcyNDE2MzA2NmQzNDlkYmQyNDM0OWFmYWNmYmNhYiJ9fX0=
-mule_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWFlMDQ1OTA2Y2ZjY2JjNjQ4N2JlZDRjOGQ1ZDg1ZTZkYWIyOWFhZDE0OWFjOTllYjY2ZjcyNDNjZTRmZmU3NiJ9fX0=
-enderman_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2E1OWJiMGE3YTMyOTY1YjNkOTBkOGVhZmE4OTlkMTgzNWY0MjQ1MDllYWRkNGU2YjcwOWFkYTUwYjljZiJ9fX0=
-endermite_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODRhYWZmYTRjMDllMmVhZmI4NWQzNTIyMTIyZGIwYWE0NTg3NGJlYTRlM2Y1ZTc1NjZiNGQxNjZjN2RmOCJ9fX0=
-# Кролики - 8
-toast_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDUxMzJmMjg4NjVjZTRkYzA2MDYzNjkzOTQ0NzQ0MGZmMDQzMzk3N2YzYjZjNzNhZGM2NzRkYjJmYjRkYjY5NiJ9fX0=
-brown_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzFkYjM4ZWYzYzFhMWQ1OWY3NzlhMGNkOWY5ZTYxNmRlMGNjOWFjYzc3MzRiOGZhY2MzNmZjNGVhNDBkMDIzNSJ9fX0=
-white_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTBkY2RkYzIzNjk3MmVkY2Q0OGU4MjViNmIwMDU0YjdiNmUxYTc4MWU2ZjEyYWUwNGMxNGEwNzgyN2NhOGRjYyJ9fX0=
-black_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTlhNjc1ZWRiM2NiYTBmMzQzNmFlOTQ3M2NmMDM1OTJiN2E0OWQzODgxMzU3OTA4NGQ2MzdlNzY1OTk5OWI4ZSJ9fX0=
-black_and_white_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzJmMzllMGE2MDMzODZjYTFlZTM2MjM2ZTBiNDkwYTE1NDdlNmUyYTg5OTExNjc0NTA5MDM3ZmI2ZjcxMTgxMCJ9fX0=
-gold_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmE2MzYxZmVhMjRiMTExZWQ3OGMxZmVmYzI5NTIxMmU4YTU5YjBjODhiNjU2MDYyNTI3YjE3YTJkNzQ4OWM4MSJ9fX0=
-salt_and_pepper_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2M0MzQ5ZmU5OTAyZGQ3NmMxMzYxZjhkNmExZjc5YmZmNmY0MzNmM2I3YjE4YTQ3MDU4ZjBhYTE2YjkwNTNmIn19fQ==
-killer_bunny_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWY5ODMzN2I4MjQyMjI5ZDk1ZGEyMzA5MDc1NTc4OTc3OGIxOGJmNWQwN2Q2MWY2MjBjZGJkYmJkMjlmYTYxNSJ9fX0=
-# -----------
+
+# Пещерный паук
+cave_spider_head_name: пещерного паука
 cave_spider_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWNjYzRhMzJkNDVkNzRlOGIxNGVmMWZmZDU1Y2Q1ZjM4MWEwNmQ0OTk5MDgxZDUyZWFlYTEyZTEzMjkzZTIwOSJ9fX0=
-guardian_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGZiNjc1Y2I1YTdlM2ZkMjVlMjlkYTgyNThmMjRmYzAyMGIzZmE5NTAzNjJiOGJjOGViMjUyZTU2ZTc0In19fQ==
-elder_guardian_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWM3OTc0ODJhMTRiZmNiODc3MjU3Y2IyY2ZmMWI2ZTZhOGI4NDEzMzM2ZmZiNGMyOWE2MTM5Mjc4YjQzNmIifX19
+
+# Эндермен
+enderman_head_name: эндермена
+enderman_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2E1OWJiMGE3YTMyOTY1YjNkOTBkOGVhZmE4OTlkMTgzNWY0MjQ1MDllYWRkNGU2YjcwOWFkYTUwYjljZiJ9fX0=
+
+# Волки - 9
+pale_wolf_head_name: бледного волка
+pale_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM4M2YyNmY0MjAwMDRkYmQzZWYxNWFlMDUyMTM2MTg4N2UxZTRkN2ZjYzRmNGJmYjBmZTFmNTRiMTZlNzcxMSJ9fX0=
+chestnut_wolf_head_name: каштанового волка
+chestnut_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzUxYTA3NDhiYTBmN2YwZGY0Y2RlM2Q5YjllZGNiMzVkYjIyNzNjZDQ1YjIxOTFhNWQyMzE1Y2Y4ZTc1NmNhZiJ9fX0=
+woods_wolf_head_name: лесного волка
+woods_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmU4YzJhNmUxMDRhM2U5ZDczOTczMjZmMDFiZjI1ODYyZjBhYWY5ZTM4MzBkNDlkYmI5YjRhNDMwNTM1ODQwNCJ9fX0=
+ashen_wolf_head_name: пепельного волка
+ashen_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDM5NzU0ZjBjZmY0MTk1NzhjZTk0YjVjODg2NjZkMjZkMDI3NWZmMmNjNzEzYjZlMzQ2MWI5MzViYWFjODQ0ZiJ9fX0=
+striped_wolf_head_name: полосатого волка
+striped_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM0NmNmNDkyYWE1NTYxMjlmNzkxZTBiZWRjMDQ5NjQyNjNiNDk5NzYwYzk4OGFlMTc0MGZlMjc4Yzc2ZTEwYSJ9fX0=
+spotted_wolf_head_name: пятнистого волка
+spotted_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2E4MjM1M2JjYzk1YTVhMDgxMjI3OTFlOTU3MmRlNzg1ZDlhZmRhZDZjZWJkYzUyMDUzMjQ2Yjk0YjZlODYxIn19fQ==
+rusty_wolf_head_name: рыжего волка
+rusty_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjcwNDc3N2NjNTM2Mzc1N2E4NjM3YTE3NjM4ZWRhODM0ODdiMDM2MTVjOTk5ZjEyYTJjZDY1MzU4YWZlNGEwOCJ9fX0=
+snowy_wolf_head_name: снежного волка
+snowy_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDQ4NzdlNTJkOTM2MTI3OGEzNzM2ZmNhYWE1ZDcwZWIxNDc4NWMxYTk5NWJkYWJhNWRlOTFlZDg4NjQ1OWVhOCJ9fX0=
+black_wolf_head_name: чёрного волка
+black_wolf_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTgyZjY0NzMxNWE3OGM0ZTEwZTQwNTcxYTRiODI5OTZlZjllNmQzOGI1MjVmN2JhNzcwY2RmZThlZWVkYmFjNiJ9fX0=
+
+# Чешуйница
+silverfish_head_name: чешуйницы
 silverfish_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGE5MWRhYjgzOTFhZjVmZGE1NGFjZDJjMGIxOGZiZDgxOWI4NjVlMWE4ZjFkNjIzODEzZmE3NjFlOTI0NTQwIn19fQ==
-shulker_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjhjOTY1N2QyMzc3NzNjMzU5NmUyYzc0M2M5NGE1YmUzODQ5ZWJjMjhlMWQ0NjY3YjdhY2NkOTNhNDhiMDRhYiJ9fX0=
-polar_bear_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2Q1ZDYwYTRkNzBlYzEzNmE2NTg1MDdjZTgyZTM0NDNjZGFhMzk1OGQ3ZmNhM2Q5Mzc2NTE3YzdkYjRlNjk1ZCJ9fX0=
-husk_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzMzODMxOGJjOTFhMzZjZDVhYjZhYTg4NWM5YTRlZTJiZGFjZGFhNWM2NmIyYTk5ZGZiMGE1NjA5ODNmMjQ4MCJ9fX0=
-stray_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ5M2ZiNDM1Yjk0ZTBmYzdjZmQxMDRjNzk2MmE5M2Q3ZWJjMjZkZjA2NGUxNTc4OTc3ZDRhZDI5ZGNkMmNmNCJ9fX0=
-# Ламы - 4
-white_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGU3MDNhYjAzMWVkNjY2MjJmMTI5NTdlZjU5YThiNWM4YTI2OWNlYmQxOGY5MzI2MjQ4YjY4YzNiYmUyMDE2MyJ9fX0=
-gray_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmQyZmZjZTlhMTc0ZmUxYzA4NGUyZDgyMDUyMTgyZDk0Zjk1ZWQ0MzZiNzVmZjdlYTdhNGU5NGQ5NGM3MmQ4YSJ9fX0=
-creamy_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFlMjVkZGMyZDI1MzljNTY1ZGZmMmFhNTAwNjAzM2YxNGNjMDYzNzlmZTI4YjA3MzFjN2JkYzY1YmEwZTAxNiJ9fX0=
-brown_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2Y4MzI0NjZkY2M3ZDVlNzcwMmNkZWU0Y2Q1NTVkYmQzOTYzN2QyMGFkZjkzNjdmYjAzY2ZkNjg4OGJhYWFlNyJ9fX0=
-# --------
-evoker_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzhhZWNkYTRkNjgyZjJiNjQxNjM1YjU3NmRiN2ViYjZjOGU1YjFhMzMxNzJkMjhmNmE4MWUzMjg3MjkzYzQ3NyJ9fX0=
-vex_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODY5YTdjNmYwYTczNThjNTk0YzI5ZDNkNDJjZjdiNjk2MzhlZjNiNWIzZWMxZjlkMzgxNTBjOGIyYmZmNzgxMyJ9fX0=
-vindicator_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTA0YjEwMzUwMWE0NWNiYmZmOWRhMzY4ZWY5ZTFkYjU1OTE2MTU1YTQ0Y2E4ODEyZjg3MWRmZDYxZGI1YWRlIn19fQ==
-# Попугаи - 5
-red_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWQxYTE2OGJjNzJjYjMxNGY3Yzg2ZmVlZjlkOWJjNzYxMjM2NTI0NGNlNjdmMGExMDRmY2UwNDIwMzQzMGMxZCJ9fX0=
-blue_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjBlMDNiMTBjMTVlZTU2MDE0MjM4NjdkZmI4YmNiY2JjOTE5Y2E5NmMwZWVhNjMwNzNlYzhlNzk1ZWFiZDA1ZiJ9fX0=
-gray_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTNjMzQ3MjJhYzY0NDk2YzliODRkMGM1NDAxOWRhYWU2MTg1ZDYwOTQ5OTAxMzNhZDY4MTBlZWEzZDI0MDY3YSJ9fX0=
-cyan_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM2NDcxZjIzNTQ3YjJkYmRmNjAzNDdlYTEyOGY4ZWIyYmFhNmE3OWIwNDAxNzI0ZjIzYmQ0ZTI1NjRhMmI2MSJ9fX0=
-green_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWZjOWEzYjlkNTg3OWMyMTUwOTg0ZGJmZTU4OGNjMmU2MWZiMWRlMWU2MGZkMmE0NjlmNjlkZDRiNmY2YTk5MyJ9fX0=
-# -----------
-cod_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzg5MmQ3ZGQ2YWFkZjM1Zjg2ZGEyN2ZiNjNkYTRlZGRhMjExZGY5NmQyODI5ZjY5MTQ2MmE0ZmIxY2FiMCJ9fX0=
-salmon_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGFlYjIxYTI1ZTQ2ODA2Y2U4NTM3ZmJkNjY2ODI4MWNmMTc2Y2VhZmU5NWFmOTBlOTRhNWZkODQ5MjQ4NzgifX19
-tropical_fish_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTc5ZTQ4ZDgxNGFhM2JjOTg0ZThhNmZkNGZiMTcwYmEwYmI0ODkzZjRiYmViZGU1ZmRmM2Y4Zjg3MWNiMjkyZiJ9fX0=
-pufferfish_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTcxNTI4NzZiYzNhOTZkZDJhMjI5OTI0NWVkYjNiZWVmNjQ3YzhhNTZhYzg4NTNhNjg3YzNlN2I1ZDhiYiJ9fX0=
-turtle_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMGE0MDUwZTdhYWNjNDUzOTIwMjY1OGZkYzMzOWRkMTgyZDdlMzIyZjlmYmNjNGQ1Zjk5YjU3MThhIn19fQ==
-dolphin_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGU5Njg4Yjk1MGQ4ODBiNTViN2FhMmNmY2Q3NmU1YTBmYTk0YWFjNmQxNmY3OGU4MzNmNzQ0M2VhMjlmZWQzIn19fQ==
-drowned_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNmN2NjZjYxZGJjM2Y5ZmU5YTYzMzNjZGUwYzBlMTQzOTllYjJlZWE3MWQzNGNmMjIzYjNhY2UyMjA1MSJ9fX0=
-phantom_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2U5NTE1M2VjMjMyODRiMjgzZjAwZDE5ZDI5NzU2ZjI0NDMxM2EwNjFiNzBhYzAzYjk3ZDIzNmVlNTdiZDk4MiJ9fX0=
-red_fox_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDg5NTRhNDJlNjllMDg4MWFlNmQyNGQ0MjgxNDU5YzE0NGEwZDVhOTY4YWVkMzVkNmQzZDczYTNjNjVkMjZhIn19fQ==
-snow_fox_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDE0MzYzNzdlYjRjNGI0ZTM5ZmIwZTFlZDg4OTlmYjYxZWUxODE0YTkxNjliOGQwODcyOWVmMDFkYzg1ZDFiYSJ9fX0=
-wandering_trader_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWYxMzc5YTgyMjkwZDdhYmUxZWZhYWJiYzcwNzEwZmYyZWMwMmRkMzRhZGUzODZiYzAwYzkzMGM0NjFjZjkzMiJ9fX0=
-# Ламы странствующего торговца - 4
-white_trader_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTVhZDZiNjljYzZiNDc2OWQzNTE2YTBjZTk4Yjk5YjJhNWQ0MDZmZWE0OTEyZGVjNTcwZWE0YTRmMmJjYzBmZiJ9fX0=
-gray_trader_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjBmZGZhNjBjNjI0ZmI2NjdjODMxM2IyZmIxZGFiNDBlMGFkMmU2ZTQ2OWI1NjdiZjU5NmFkMjYzOTIzMTljNSJ9fX0=
-creamy_trader_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTYzMDdmNDJmYzg4ZWJjMjExZTA0ZWEyYmI0ZDI0N2I3NDI4YjcxMWRmOWE0ZTBjNmQxYjkyMTU4OWU0NDNhMSJ9fX0=
-brown_trader_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWE0ZWVkODU2OTdjNzhmNDYyYzRlYjU2NTNiMDViNzY1NzZjMTE3OGY3MDRmM2M1Njc2ZjUwNWQ4ZjM5ODNiNCJ9fX0=
-# --------------------------------
-# Панды - 7
-normal_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE3OGU4ODBhY2UxYTYzMjJjNDkzMWU1MjY5MzYxM2EyZGViZjI1ZDI4ZDgxOTU4ODY1ZjQ3NDlmYTk0ZmI0MiJ9fX0=
-aggressive_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjUwMjkyMDMxY2JmZWFiYjI1ODRiYjU4YzU0ZmYyY2NhNmVhYjRlZWNhZmI2NmNjZTk3NTA1MzBlZDI4ODIxYiJ9fX0=
-lazy_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTNlNWQzN2E4NDBkNWJhMWRhZDgzMGFiOGE5OWRiYTFhZjFjZjgwMjNiZjRhMTBjZGEzNzg3NDRiOGUyMzA4OCJ9fX0=
-worried_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmQ2MmNjYWViNTY0M2UyYmZmOTdiNTNkOTlhMWYzYzQ1MDIwZTc2YjgxMmJlOWUzZmY5MmJhYThkZWY4ZGJmMSJ9fX0=
-playful_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTFmZWU1NjEwYTkxZjQxMDYyMTdjMGZmMTQ0YWRjMmI5OTA3ZWMzOWI1NmRkOWM2NmE4YzlmNjY1YTc5YWE5In19fQ==
-weak_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODMwZDdiOTcxOTJjZDkxOWU0MGJkMjNhMjQxN2E1OWU3OGJhYWUzMWUzMzM2OTdjYzYxZDNmOTU4OTE0OGU1ZCJ9fX0=
-brown_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAyOTM4Y2JjZmNhMjY2ZWE2YTRlMzhhNzQ5NmU5NzAzYTNmMTUwNDI2NjAwNmYzNWFiMzY1MWQxYzFhNTc5MSJ9fX0=
-# ---------
-pillager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmUzOWI0NmY4MWZkNmUxMjYxZTE0ODU4OGNkOWEzOWYxZjA5OWQzMDA1YTExODljN2JmN2IzZjc4MGNkMGU3NyJ9fX0=
-ravager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2QyMGJmNTJlYzM5MGEwNzk5Mjk5MTg0ZmM2NzhiZjg0Y2Y3MzJiYjFiZDc4ZmQxYzRiNDQxODU4ZjAyMzVhOCJ9fX0=
-bee_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTlhYzE2ZjI5NmI0NjFkMDVlYTA3ODVkNDc3MDMzZTUyNzM1OGI0ZjMwYzI2NmFhMDJmMDIwMTU3ZmZjYTczNiJ9fX0=
-pollinated_bee_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjcyN2QwYWIwM2Y1Y2QwMjJmODcwNWQzZjdmMTMzY2E0OTIwZWFlOGUxZTQ3YjUwNzQ0MzNhMTM3ZTY5MWU0ZSJ9fX0=
-strider_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDdlNGViMGZiNDg5ZDZmMjUwYzYwN2QyOGQ2NzJmMTI3ZWJhZWRlOGUwMDdmYTZjZDM0ZTJiYmMwYzJmYzMzYSJ9fX0=
-zombified_piglin_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2VhYmFlY2M1ZmFlNWE4YTQ5Yzg4NjNmZjQ4MzFhYWEyODQxOThmMWEyMzk4ODkwYzc2NWUwYThkZTE4ZGE4YyJ9fX0=
-hoglin_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWJiOWJjMGYwMWRiZDc2MmEwOGQ5ZTc3YzA4MDY5ZWQ3Yzk1MzY0YWEzMGNhMTA3MjIwODU2MWI3MzBlOGQ3NSJ9fX0=
-zoglin_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2M4YzdjNWQwNTU2Y2Q2NjI5NzE2ZTM5MTg4YjIxZTdjMDQ3NzQ3OWYyNDI1ODdiZjE5ZTBiYzc2YjMyMjU1MSJ9fX0=
-piglin_head_texture: minecraft:piglin_head
-glow_squid_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTczMjdlZTExODEyYjc2NGM3YWRlNzBiMjgyY2NlNGM1OGU2MzViMjAxNTI0NDA4MWQxNDkwNTQzZGE3MjgwZSJ9fX0=
-# Аксолотли - 5
-lucy_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWMxMzhmNDAxYzY3ZmMyZTFlMzg3ZDljOTBhOTY5MTc3MmVlNDg2ZThkZGJmMmVkMzc1ZmM4MzQ4NzQ2ZjkzNiJ9fX0=
-wild_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGQ3ZWZlMDIwMTJjZjMxYWUyNzA4ZTdkN2RmMDc5NzI2NTc1YzdlZTg1MDQzMjgxNzVmZTU0NDcwODE4N2RjZSJ9fX0=
-gold_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2Y4MGNjMTQ5MmU0NDY2OGNjY2RiNDAxNzhjM2E2Njg5ZThkZmMwZDIzNGU5ODU1M2ZiN2RlYmMyNmZjYWVhYyJ9fX0=
-cyan_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTFjMmQwYzNiOTZhZDQ1YjQ2NjM4OGUwMjhiMjQ3YWFmZTM2YjI2YjEyYzQxMWVjYjcyZTliNTBlYTIxZTUyYyJ9fX0=
-blue_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTljOTJlNWJmMzk0ZTY0NWVkN2Y4NDEyMmFlZmIyYjc2NzJlMmFjMDU2NzIyY2QxYmFkMjFmMWYxOTk2OWQzOSJ9fX0=
-# -------------
-# Козы - 8
-goat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY2MjMzNmQ4YWUwOTI0MDdlNThmN2NjODBkMjBmMjBlNzY1MDM1N2E0NTRjZTE2ZTMzMDc2MTlhMDExMDY0OCJ9fX0=
-goat_left_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTYxYjhhYjhkMmRhODFiMzBhMGEwNmRjNDA1M2EwMWM5Y2ZjMTk5MTJhZGQ2MTgzZDkwYWE1ZmMzOGRlZDMyYiJ9fX0=
-goat_right_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWY2MzQ4Mjk5YTU2MDM1MzIxMDIzMGIzMTNlODUzNGU5NWYyOTFkNDZhMjFjNTg1NjJiMTFhMTU4N2EzZjFhZSJ9fX0=
-goat_none_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWU3NDFiYzMwMzFiODNjMDc0YTRjN2I1NDQ5ZGI0M2U5YTIyMTkwMjQxYTlhNTc1NjRmODM3M2M2NTMyNjRlMCJ9fX0=
-screaming_goat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmZlMDAyOGQzOWM5Y2ViYTNjZTU0NTA0ZWU1MzJhNzg3YTExNTI3NjI1MTk0ZDgxZjgyNDE0NDYxOTc1Zjc0MCJ9fX0=
-screaming_goat_left_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNiYTgwOTNkMjI2ODhmM2I5ODE4NjVlMGZkMjk2OTIyYWQ1OTdiOWJmNWE1NWVmMjBhYzk0OTVkZDBmNjJlOCJ9fX0=
-screaming_goat_right_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjhkNWUyZjdkNzJjODg2ZWM1Mjg0MjU1ODk4YjlmOWZiNWE5N2Y2YzVlNzQwZWVhNWZiZWQ5ZGUzY2NlN2I2NiJ9fX0=
-screaming_goat_none_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTQ2MTI1NjYwZmYwNzUwYTU0ODdiNDc0NmE1ZmEyNWQ5MWFhMzhhZjYxNDdjYjYyNWQ4ZDZiNGZmZmUzZmM5NSJ9fX0=
-# --------
-tadpole_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjIzZWJmMjZiN2E0NDFlMTBhODZmYjVjMmE1ZjNiNTE5MjU4YTVjNWRkZGQ2YTFhNzU1NDlmNTE3MzMyODE1YiJ9fX0=
-# Лягушки - 3
-temperate_frog_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWYzZTI5ZGQ5NDdhMTc3ODk1ZjYxMjFkMjMzMWI2NWFjM2Y4OTZmZGE0YmRkMTE1MTQ5MWU0MGI4MDQ5NTJhNyJ9fX0=
-cold_frog_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjdiY2NjYzEyNWE0MTEwNDM0YTg1YzQwYWRhMDM5ZDA1MGYxNGVmN2RiMzRhMzQ0NDA2NzMxMGY4Y2U2OTYwNiJ9fX0=
-warm_frog_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWU5MzEyYjViMmJhYjlhZDUxZWE0YjZhNDA3ZDZkMzkwYmI1MDQzNDA4NzU3Yjk3NmE3NTU2ODk4YWM0M2RlMCJ9fX0=
-# -----------
-allay_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTUwMjk0YTE3NDczMTBmMTA0MTI0YzYzNzNjYzYzOWI3MTJiYWE1N2I3ZDkyNjI5N2I2NDUxODhiN2JiOWFiOSJ9fX0=
-warden_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzZmNzQzNjFmYjAwNDkwYTBhOThlZWI4MTQ1NDRlY2RkNzc1Y2I1NTYzM2RiYjExNGU2MGQyNzAwNGNiMTAyMCJ9fX0=
-camel_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmE0Yzk1YmZhMGI2MTcyMjI1NTM4OTE0MWI1MDVjZjFhMzhiYWQ5YjBlZjU0M2RlNjE5ZjBjYzkyMjFlZDk3NCJ9fX0=
-sniffer_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU1YTgzNDFjNDc4YTEzNDMwMjk4MWU2YTc3NThlYTRlY2ZkOGQ2MmEwZGY0MDY3ODk3ZTc1NTAyZjliMjVkZSJ9fX0=
-armadillo_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDA0ZDkxNjRlOGY3NmRjZGRlNWY4ZDEwZmY2N2RlYjJkNjU4YTYwMDhkMjNjNDRmYjJmODQ0ZTA4NTkxYzAxZCJ9fX0=
-breeze_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI3NTcyOGFmN2U2YTI5Yzg4MTI1YjY3NWEzOWQ4OGFlOTkxOWJiNjFmZGMyMDAzMzdmZWQ2YWIwYzQ5ZDY1YyJ9fX0=
-bogged_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTNiOTAwM2JhMmQwNTU2MmM3NTExOWI4YTYyMTg1YzY3MTMwZTkyODJmN2FjYmFjNGJjMjgyNGMyMWViOTVkOSJ9fX0=
-happy_ghast_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTFhMzZjYjkzZDAxNjc1YzQ2MjJkZDVjOGQ4NzIxMTA5MTFlYzEyYzM3MmU4OWFmYThiYTAzODYyODY3ZjZmYiJ9fX0=
-ghastling_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWZmNjAzYjRhZjIxZTMyYjU4NGM1NTgyM2JmNDUxN2ZhZDM4MWE0Nzg0MTdkMTEzYmM2MWFlMmM5ZWNiYTAyMCJ9fX0=
 
-# Жители -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+# v1.0.0
 
+# Грибные коровы - 2
+red_mooshroom_head_name: красной грибной коровы
+red_mooshroom_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDNlNzVhMDFhMzk4YTMxZTJkMjgyYmJiZmQyYjYxNzJkMmFlNjdjZDgzODc2OTQ4NDg1Yjg1ODgxYTE1YWYyMyJ9fX0=
+brown_mooshroom_head_name: коричневой грибной коровы
+brown_mooshroom_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTA1MWY1Y2Q1NTRkOTcyMDUwZGZjNTNjZWNkNWQ3NTMyNTQ4OTAwNGFkMDhiM2U1NDU3MmFjYWQ5NmIyNTM2MyJ9fX0=
+
+# Снежные големы - 2
+snow_golem_head_name: снежного голема
+snow_golem_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTdlOTgzMWRhZjY4MWY4YzRjNDc3NWNiNDY1M2MzNGJlMjg5OGY4N2VmZDNiNTk4ZDU1NTUxOGYyZmFjNiJ9fX0=
+snowman_head_name: снеговика
+snowman_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZkZmQxZjc1MzhjMDQwMjU4YmU3YTkxNDQ2ZGE4OWVkODQ1Y2M1ZWY3MjhlYjVlNjkwNTQzMzc4ZmNmNCJ9fX0=
+
+# Крестьяне - 105 (villager)
+plains_none_villager_head_name: крестьянина
 plains_none_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWUwZTk1OTFlMTFhYWVmNGMyYzUxZDlhYzY5NTE0ZTM0MDQ4NWRlZmNjMmMxMmMzOGNkMTIzODZjMmVjNmI3OCJ9fX0=
+desert_none_villager_head_name: пустынного крестьянина
 desert_none_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzg3Y2I1MzJmODViMzNiM2IxNDEwMjBhYTA1MWMzNWRjOGU5Y2MwYWUxM2VhMjU4ZjFkZmU1ZTA0NDVmM2JjYyJ9fX0=
+jungle_none_villager_head_name: джунглевого крестьянина
 jungle_none_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDRiMDYyYTlmODM5OWRjY2I2MjUxYTc0ZTYxODY0NzM0MmEzYzAyNDBjYTU2ZjM0NjE0ZDUyZjYwYTNmZWNlYyJ9fX0=
+savanna_none_villager_head_name: саваннового крестьянина
 savanna_none_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTIyNTY4MzU0ZjUzNWIwOTQwMzVjZWU4NjhhNGY3OTg1Nzg4YmQ1NzU1YjgwYzBkYzhkZmM0NDM5NjlmYWVhNyJ9fX0=
+snow_none_villager_head_name: снежного крестьянина
 snow_none_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjBjNjQxZTNkMzc2NGVkMWMxZjE5MDdjNDMzNGUyYjEzMDNlMjE1MmIxM2QxZWIwYzYwNTc2M2Y5N2ZiMjU4YSJ9fX0=
+swamp_none_villager_head_name: болотного крестьянина
 swamp_none_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTFkZjFmZDBmOTkzN2M2MzFjNmVjMjZlNGI0ZWM2MWRkNmJhMWRmYjJiYTA3OGY0NjM3OWQ5OTNlZTg4ZDczNSJ9fX0=
+taiga_none_villager_head_name: таёжного крестьянина
 taiga_none_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdkMjE0N2FjNDdhMWM5NTg4NTU3ZjkyZjgzMTA5MjYyYTkzZWNmMzIxNzBhYThiNjIwNTZlMTYyOWY3OTBhMiJ9fX0=
+
+plains_nitwit_villager_head_name: нищего крестьянина
 plains_nitwit_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzVlNzk5ZGJmYWY5ODI4N2RmYmFmY2U5NzA2MTJjOGYwNzUxNjg5NzdhYWNjMzA5ODlkMzRhNGE1ZmNkZjQyOSJ9fX0=
+desert_nitwit_villager_head_name: пустынного нищего крестьянина
 desert_nitwit_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTk4YTI4YWE1ODhjNDRmZjRjOTM0NDZhN2MyOWQ4M2VmYWMxZTVmYzhlOTBkMWQ2YzM4NmM0MTA1ZGNhOGY3NyJ9fX0=
+jungle_nitwit_villager_head_name: джунглевого нищего крестьянина
 jungle_nitwit_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTk4ODc5NWFlNTU2ODI5MTVjZTJjNzBmYmZiZTI0ZTQxNGU4ODJjNTBkNTJmMjI4MWQwNzA0ODhhYzE4MTE1In19fQ==
+savanna_nitwit_villager_head_name: саваннового нищего крестьянина
 savanna_nitwit_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGQ5ZWU1ZDhiNThmZGRkMjdiYzY3OWMwNTQ4ZjU1YmFhODQ1ZjlmMWRmNWU4OGM3YzViZGE2ZWI5ZGYyYjM5OSJ9fX0=
+snow_nitwit_villager_head_name: снежного нищего крестьянина
 snow_nitwit_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2NjMDIzNzJmNjI5MmExMzFhYTAzNWNlZjhlNTI0NzVlZmE5NjYzNTJlMDVjMmRiYTM3NGYxMzA5ZTU2OWRiYiJ9fX0=
+swamp_nitwit_villager_head_name: болотного нищего крестьянина
 swamp_nitwit_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjhjMGRkMDc5N2ZkMWVlOWYxODQ5ZDRhYzFlYmI4NzFhZjdmZTYxMGM5Y2E2MTY2MGNlMTEyYmU4NDJmNmI0MSJ9fX0=
+taiga_nitwit_villager_head_name: таёжного нищего крестьянина
 taiga_nitwit_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjc2NmIzNDY1NTBlZjJjZjJmNjZiYzU4ZGU5MzAyZjZkNWY5OWZkOGEzMjljNjI3MTM3ODk4OGIxYjkyMTA5NiJ9fX0=
+
+plains_armorer_villager_head_name: крестьянина бронника
 plains_armorer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjUyMmRiOTJmMTg4ZWJjNzcxM2NmMzViNGNiYWVkMWNmZTI2NDJhNTk4NmMzYmRlOTkzZjVjZmIzNzI3NjY0YyJ9fX0=
+desert_armorer_villager_head_name: пустынного крестьянина бронника
 desert_armorer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDBhM2U2Yzk2MWZiNGQ2ZWZjZjQ1NzY0NTVmY2QyN2JjNzg0MDEyNTZmZGYzOWIyNTQ4OGYzMTk4NGFmOTZiYSJ9fX0=
+jungle_armorer_villager_head_name: джунглевого крестьянина бронника
 jungle_armorer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWRhZDZjYThlYWU1MDViYWVhOGE0ZjJlY2ZmZTcxOWYzMTU1YTIyZDI4ZjgyZDgyZDUyODQ0MGYxYTc3YWExNCJ9fX0=
+savanna_armorer_villager_head_name: саваннового крестьянина бронника
 savanna_armorer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGI2Y2Q5YTlmYjRiMTNmNDlkMjViODJhMTQwNDBjMDQ1ZmY1N2FhOGMyNzljY2UyMGEyNTAzYjgxODRkOWI5YyJ9fX0=
+snow_armorer_villager_head_name: снежного крестьянина бронника
 snow_armorer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWRjYjIxMDkwY2Q3ZTk3MDY2YTFmMWRjYWU3NzhjZGEwMzJkZjhhZjk1Mzc2N2QyYTA0ZjRhNzhkY2ZjMjQ5NiJ9fX0=
+swamp_armorer_villager_head_name: болотного крестьянина бронника
 swamp_armorer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWE3YWJiMTI3YjY5MzM4YTgxYjg3YTE3YjY2NDIxNGVlOWZlMDQzN2M4YjU3N2EwZTM2NzRiMWM2ZDBmY2E3NyJ9fX0=
+taiga_armorer_villager_head_name: таёжного крестьянина бронника
 taiga_armorer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmZjOWZiZTE0MjJkNWIwZWRiZTA2NTBlNTExYjFkOWMyMjkxNDYwNzUyYjA2NmM0ZjcwMWMwMjk3YTYyMDFlOCJ9fX0=
+
+plains_butcher_villager_head_name: крестьянина мясника
 plains_butcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzY3NzRkMmRmNTE1ZWNlYWU5ZWVkMjkxYzFiNDBmOTRhZGY3MWRmMGFiODFjNzE5MTQwMmUxYTQ1YjNhMjA4NyJ9fX0=
+desert_butcher_villager_head_name: пустынного крестьянина мясника
 desert_butcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGE2YjcxMzZkYjkwNmEyYWY1NGZkNDQ2MDk0ZjVkNGQwNzRjNDYyNTY2NWJjZTU3MDZhZDYyMDhiOGIzODNmOSJ9fX0=
+jungle_butcher_villager_head_name: джунглевого крестьянина мясника
 jungle_butcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWE5ZTI0MjFjZGMwOWYyZWUyNzEwZTgwYmJlYTNmNjRmZjM1ZjcyOGNmZjhkZWZhOGQ4NzU0MGVmZTc5NjZkIn19fQ==
+savanna_butcher_villager_head_name: саваннового крестьянина мясника
 savanna_butcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzY2NzE1MTE1ZGU3NjZjOTQ5ZTg3MDBiNzY1MGM4OTk0ZmQzZWViOTdiZDE4MzZjMmUxNmI1ZDhkNTU1MWI1ZCJ9fX0=
+snow_butcher_villager_head_name: снежного крестьянина мясника
 snow_butcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2JiNWJmYTlhYzU0MTJlN2QxMTZmOWQ0MjRlMGZkM2ZhNDBlZWRjMmMzZTdjOTA2YzA1NWJiNWY0YzVjNTg3YSJ9fX0=
+swamp_butcher_villager_head_name: болотного крестьянина мясника
 swamp_butcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTM5MzM3MDQ0NGVlOTE1NTk1NjMwY2Q5MDBkMDY1YzAzY2M1YzYxZjdhOTFlZGQ4ZmVjMjRmMjA0YjNlZWI0ZiJ9fX0=
+taiga_butcher_villager_head_name: таёжного крестьянина мясника
 taiga_butcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjJlZmI1ZGQ4YTUwZDM3OGIzNmRiMDg4MDBmNTEzNzUwMDA4YmY3MTI0NmZhZWE0YjYzYzAwZDhiNzg4MzQ2MSJ9fX0=
+
+plains_cartographer_villager_head_name: крестьянина картографа
 plains_cartographer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTQyNDhkZDA2ODAzMDVhZDczYjIxNGU4YzZiMDAwOTRlMjdhNGRkZDgwMzQ2NzY5MjFmOTA1MTMwYjg1OGJkYiJ9fX0=
+desert_cartographer_villager_head_name: пустынного крестьянина картографа
 desert_cartographer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZmMjVlYTFjMzlhM2Q3MzU3OWU1MzMwZTA0YzJiMTczYmEyZmQ1YzBjYTM0NTJiZTVmZjFhYWUwODNmNjMyOCJ9fX0=
+jungle_cartographer_villager_head_name: джунглевого крестьянина картографа
 jungle_cartographer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzA4ODBjNDM2N2M0MTYyYTFkYmJiODhjZDg0ZTUyOTA2YjE4NjEyZjExODViZjZlZmU4MjQ0ZmVlMjkzOTc5OCJ9fX0=
+savanna_cartographer_villager_head_name: саваннового крестьянина картографа
 savanna_cartographer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjJmOTQ0MjIyZmY2OTNmZTA4OGJkNTQzYzhlZmRkMzI0NmVhYjZhMzQ5NzhhY2RlNzc0ZjdlMjk1ZGVlOWUxNiJ9fX0=
+snow_cartographer_villager_head_name: снежного крестьянина картографа
 snow_cartographer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDE0Mzg5NWIwNGNjZTdiM2FkOTU2NjIwYmI0OGQxYWFhYTZiYmRjYzEwYmIzYThjNGFhMGE1NTkzOWYwNTBiZSJ9fX0=
+swamp_cartographer_villager_head_name: болотного крестьянина картографа
 swamp_cartographer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmUwNDA5ODMzMjhkYTQyYjRlZGE5MzFiZGNlZmIzOWE4ODE2YjMyMDQ1ZGExZWQ5ZjMzNWU1MzhjMThmM2M0MSJ9fX0=
+taiga_cartographer_villager_head_name: таёжного крестьянина картографа
 taiga_cartographer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2UxZmI1MmI3YWU4MmJiMDkxYzU0YzMzYjdmYTZiODBjOGEwMjUwMzcyYjlkMWNiZDZmNzk2NTIyZjY0NzlkIn19fQ==
+
+plains_cleric_villager_head_name: крестьянина священника
 plains_cleric_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTg4NTZlYWFmYWQ5NmQ3NmZhM2I1ZWRkMGUzYjVmNDVlZTQ5YTMwNjczMDZhZDk0ZGY5YWIzYmQ1YjJkMTQyZCJ9fX0=
+desert_cleric_villager_head_name: пустынного крестьянина священника
 desert_cleric_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDI0YmE3NjBhNjFkZDI1NmM1MmIzMjUxMjlmNDYwMTZhZTg5MjIzMmEwZGVhMTcxNWY5OTdmN2M0ZDYyMmJlZiJ9fX0=
+jungle_cleric_villager_head_name: джунглевого крестьянина священника
 jungle_cleric_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODZlN2E5MGJiNTM5MDhjMTljY2Y3OTVlNmVhNWMxOWQwOTdiMTlmMWYxMTFmYzJmMzBhNjFlNjg5ZGE4YTRmZCJ9fX0=
+savanna_cleric_villager_head_name: саваннового крестьянина священника
 savanna_cleric_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDZjYzhmYTgzNzk2NjVmYmI4YzkyNGU0NTIzNWRhMWM5ODhjMWM1MjNhZjFiMjQ3OTc5NmQ0YTQ5YWYxYzVjOCJ9fX0=
+snow_cleric_villager_head_name: снежного крестьянина священника
 snow_cleric_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2UzZDM2MzVjZTQxMWFiZjFlNGYzNzNkMTYxZDA3YjhjNDdlMzU5YjZjNTZmNzRiNDEzY2I0OTRhYzc0NmUyZCJ9fX0=
+swamp_cleric_villager_head_name: болотного крестьянина священника
 swamp_cleric_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWE4ZTNlMjI0YTc2OGJiNTc3MWQ2ZTQ2NTNlNDhhNTRmZTZjZDA5NWZjMzk5ZDNlYzM5Yjk1YzI1NDRhZjA1NCJ9fX0=
+taiga_cleric_villager_head_name: таёжного крестьянина священника
 taiga_cleric_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJmYWQzYjBmYzhkMTlhN2RkYTY4MDg3Y2Y1YTVlNjg2NWNjOWZhZjJlNzllZGYxMGFmNGJmYTcwYTRkNGJkOSJ9fX0=
+
+plains_farmer_villager_head_name: крестьянина фермера
 plains_farmer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTVhMGIwN2UzNmVhZmRlY2YwNTljOGNiMTM0YTdiZjBhMTY3ZjkwMDk2NmYxMDk5MjUyZDkwMzI3NjQ2MWNjZSJ9fX0=
+desert_farmer_villager_head_name: пустынного крестьянина фермера
 desert_farmer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzU1ZDYxYTI0MDllYjBiNDliM2U4OGIyODg4NDY3ZjIwYTNiMDYyMTJhMTBlN2I2ZWZiOWNlM2JjMWEwZTIwZiJ9fX0=
+jungle_farmer_villager_head_name: джунглевого крестьянина фермера
 jungle_farmer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODdmMzM4YmNkOWZhYzBjNjY2ZjJhOTI1Y2YwN2Q5YjBmNWZhOWY1ZmQ5NDQzZjU5NTFjZTU0ZWM1YjAxNzYxMCJ9fX0=
+savanna_farmer_villager_head_name: саваннового крестьянина фермера
 savanna_farmer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzljOTRmYWE3YWM5YjA3NTJkYzdkYTczODZiNGQ4ZmMzNGUyOTE2ZGE1YjAxNzg5Mjc1YmJjYjdkZmNlN2ZjYiJ9fX0=
+snow_farmer_villager_head_name: снежного крестьянина фермера
 snow_farmer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmQ5NWFkM2YzN2JiMzIzNzg1ZjhkNjgxNjc2M2U1YTczOWUyODE0ZDYxMWE3YWI0YWZmZjk3NmY5MTcyOWZhZiJ9fX0=
+swamp_farmer_villager_head_name: болотного крестьянина фермера
 swamp_farmer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTJjZmM3ZWFkZTAxNmE5NjljMmIzYTg3ZTAxMGEwMmFjOTEwZGY2MGQzNzE0Zjc2MTg0YjJjMTdhNzAzMTAxZSJ9fX0=
+taiga_farmer_villager_head_name: таёжного крестьянина фермера
 taiga_farmer_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjA4YmRiNTNjNTVmZWYzMmEwNjU4ZTFjNzk2NjYxNGFmMGJmZjYwOTEyNDliOGZlM2I3N2EwMjc1ZGE4MmU0MyJ9fX0=
+
+plains_fisherman_villager_head_name: крестьянина рыбака
 plains_fisherman_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWMxNWU1ZmI1NmZhMTZiMDc0N2IxYmNiMDUzMzVmNTVkMWZhMzE1NjFjMDgyYjVlMzY0M2RiNTU2NTQxMDg1MiJ9fX0=
+desert_fisherman_villager_head_name: пустынного крестьянина рыбака
 desert_fisherman_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzQxMTExMTFlNTMyZDY4ZjBlNGY5MTNhNGUzYWVkZDBjOWRmYjI4NDdhOGFhZjFmZmE1MmIzZGFiY2ZmODZlZCJ9fX0=
+jungle_fisherman_villager_head_name: джунглевого крестьянина рыбака
 jungle_fisherman_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDdhOWU4YjFhZmU1ZWU1ZGQ0OTg3MzRjYzIyMWMxN2I3MWYxZGUxYTZkYzhlYWIyZmM4OGMzMzJlZDI0NGM5NyJ9fX0=
+savanna_fisherman_villager_head_name: саваннового крестьянина рыбака
 savanna_fisherman_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmFjYWNlZjVmMDRiZWQ0MmU4YTgwOGNjZWMzOTg4OWU2NjZmYjEyOTllOTlhOWUwOTA2MGY4Y2YyOWU2YmFmNiJ9fX0=
+snow_fisherman_villager_head_name: снежного крестьянина рыбака
 snow_fisherman_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjFkNjQ0NzYxZjcwNmQzMWM5OWE1OTNjOGQ1ZjdjYmJkNDM3MmQ3M2ZiZWU4NDY0ZjQ4MmZhNmMxMzlkOTdkNCJ9fX0=
+swamp_fisherman_villager_head_name: болотного крестьянина рыбака
 swamp_fisherman_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDIyMzY2NDg4NmQ5NjY0M2QzYWZkYzRhMmFjNzJlYmMyYmNkMjI5ZTUxNzUxOWUxNWMzZTdjMTU3MGFkNzQ1ZSJ9fX0=
+taiga_fisherman_villager_head_name: таёжного крестьянина рыбака
 taiga_fisherman_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWM3ZjQ0YjUxMWY3MDYzMTg3ZDBmZTEyYzc0YTBjYjhjOTNmMzRkMGY1ODczMzhiMmE5YzIyZjNmYTJmMjEyIn19fQ==
+
+plains_fletcher_villager_head_name: крестьянина лучника
 plains_fletcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTc1MzJlOTBjNTczYTM5NGM3ODAyYWE0MTU4MzA1ODAyYjU5ZTY3ZjJhMmI3ZTNmZDAzNjNhYTZlYTQyYjg0MSJ9fX0=
+desert_fletcher_villager_head_name: пустынного крестьянина лучника
 desert_fletcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmQ0ZDEzYmFmNjVlZTE5N2RmYzZlYzI4NjU3ZDI1ZDg5ZjQ3MjY2MjIwNGUxM2NiZjc2MWY5NDEyYzg5MTMzNSJ9fX0=
+jungle_fletcher_villager_head_name: джунглевого крестьянина лучника
 jungle_fletcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTllN2MwNTRhOGFiMmQ3ZjY0NDdkZTQzOGQzMzczMjM2MzJlOWMzZmNkYjMwZDM5YWMzMzZiNTIzZjg0ZTNlNiJ9fX0=
+savanna_fletcher_villager_head_name: саваннового крестьянина лучника
 savanna_fletcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFjMjIyZWZjNmFiNGJkMWM3MDM1MWRlMDA3ZTM3YmYzZDAyOGMxZDkzZjA4ZWZlYWVhOGEwN2VjYjYyODY3YiJ9fX0=
+snow_fletcher_villager_head_name: снежного крестьянина лучника
 snow_fletcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWUxMjYxNTgyMjBlOTQ2NTE3YjJjMjBlMTM4MDU5MjhkZjA2ZTE5YzExMDFiZGVhMmJjNWE0ZmM5NWY5YzAxMSJ9fX0=
+swamp_fletcher_villager_head_name: болотного крестьянина лучника
 swamp_fletcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTJlZDkzMWVlNmI3NzUzOWQyZmQ3ZDI3MTYxN2RiNmIxOTM2NWNiMGUzYzUyZWFjMDA1MjcyMzAxZDA3YWM3NCJ9fX0=
+taiga_fletcher_villager_head_name: таёжного крестьянина лучника
 taiga_fletcher_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTljNDVlZDIzOGUwYjBjNjY0ZGRlMDlkZTY0YmE5ZTYwMzhkZDIzMWRkNTg0NjZmYmRjZGNjOTExZTBmZmJkMiJ9fX0=
+
+plains_leatherworker_villager_head_name: крестьянина кожевника
 plains_leatherworker_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTViZjQxYzJkYWFmYzU0YjU2MGEyZTZlM2I5NDc0ZmM5ZmJiMTFhNmM5OWZjZWY4MmY2ZTg2MzhhZDIyNzg5OCJ9fX0=
+desert_leatherworker_villager_head_name: пустынного крестьянина кожевника
 desert_leatherworker_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWU2MWVjYmI4NjQ4N2VkMTZmZWRiMjc1ZGI5MmM5YzUwNDNhODMwZjUyZDk3M2JhNDRiMjhhNzc0MjAwNmI0MyJ9fX0=
+jungle_leatherworker_villager_head_name: джунглевого крестьянина кожевника
 jungle_leatherworker_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjJhMzU0ZGI0YjBhNzMyZGQ4NDdkZmU0YWQwYTA3MjlhYmJjN2I4YzUwMGI5ZTYzODE5NTBjZTg1NmYxZGUzOSJ9fX0=
+savanna_leatherworker_villager_head_name: саваннового крестьянина кожевника
 savanna_leatherworker_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjQ1Yzk5YzgwZDAzNDVjNGJlM2ZjM2EyZjBkMDVhM2UyM2E1YzRiZjdlOTkxNTY4ZWVlNjRhNjgwNmYwNDhjMCJ9fX0=
+snow_leatherworker_villager_head_name: снежного крестьянина кожевника
 snow_leatherworker_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjBlNGFhNmY1NDU1ZTMyMTA1OWUyMDJhYmM5ZDllMjM2NzU2NjMwNzBlOTJhMDc5ZThjYjU0NGY3YmU0Yzc1NSJ9fX0=
+swamp_leatherworker_villager_head_name: болотного крестьянина кожевника
 swamp_leatherworker_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTAwN2M0YTNlM2I4ZDMxYjk0YTk1MTczYmMyYWVhNGI3MThjMTUwZjAxNjZmMGM5NjRjYTllMDRiZTY2NGEyMiJ9fX0=
+taiga_leatherworker_villager_head_name: таёжного крестьянина кожевника
 taiga_leatherworker_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzBjNmMzYTkxM2FmOTI5M2Q2MzcyYjBiZDRjMmRlMmNjNmQzYjZlNDczZTNmYTBmZmYwMzQ3NDFhNjEyODI5ZCJ9fX0=
+
+plains_librarian_villager_head_name: крестьянина библиотекаря
 plains_librarian_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTY2YTUzZmM3MDdjZTFmZjg4YTU3NmVmNDAyMDBjZThkNDlmYWU0YWNhZDFlM2IzNzg5YzdkMWNjMWNjNTQxYSJ9fX0=
+desert_librarian_villager_head_name: пустынного крестьянина библиотекаря
 desert_librarian_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWJmZjU5MDFiOTdlZmVmOTIyNTU1MzI1ZTkxMGE2ZDM1Y2M0Njk2N2ZmOGE3YzJhMGU1NzUzYWYyM2RkY2ZmMiJ9fX0=
+jungle_librarian_villager_head_name: джунглевого крестьянина библиотекаря
 jungle_librarian_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2U1OTk1MTA2ZDA4MGYxMGIyMDUyZGUwOGUzNTVmMzRhMjIxMzkwNGQ5ZDMyZjZkYzJkMWIyN2JlYzc1M2I3NCJ9fX0=
+savanna_librarian_villager_head_name: саваннового крестьянина библиотекаря
 savanna_librarian_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFmNzE0MTMzY2U3OGQxMTgxYzRkNWQzZTUzNzExZWNlMTBjNGM5YTI4MjAxMTg4ZWUxYTZmMzVjYzBmYTNjYSJ9fX0=
+snow_librarian_villager_head_name: снежного крестьянина библиотекаря
 snow_librarian_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTgwNmY5NzY3ZjA4N2UzZTRjMDlhZDAxMmJmZDA2M2QwMTNiYTRjMzE2OWZiYjBlZmQ3NTM4ZTI4ZDdkODNkIn19fQ==
+swamp_librarian_villager_head_name: болотного крестьянина библиотекаря
 swamp_librarian_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTc0NzM1OTZhMWNiNDBjZjFiM2VjNWY0NmYyZjlkNTkwZDVlNzhkMDUwNzY4MGE3YjliYzQzMDQ1ODdkYTBjOSJ9fX0=
+taiga_librarian_villager_head_name: таёжного крестьянина библиотекаря
 taiga_librarian_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzRmMDRlYjIwY2QwYjgyYWFlZjI1MjBhZWQ5ODY3YzNjY2EyNDdhNGNkOTc1YTEyZWE1MGRmMDNhNzE3NjI0MSJ9fX0=
+
+plains_mason_villager_head_name: крестьянина каменщика
 plains_mason_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmMwMmMzZmZkNTcwNWFiNDg4YjMwNWQ1N2ZmMDE2OGUyNmRlNzBmZDNmNzM5ZTgzOTY2MWFiOTQ3ZGZmMzdiMSJ9fX0=
+desert_mason_villager_head_name: пустынного крестьянина каменщика
 desert_mason_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjI0MjBmNGUyMWRlYTc3YWFkMDAxZThjYmIzMDk5MDg3M2I4NTQ1YjIxZTBhYTdjYjIzOTNiMjNkZGZiMDlkMCJ9fX0=
+jungle_mason_villager_head_name: джунглевого крестьянина каменщика
 jungle_mason_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTkxYzRhZTlkYjg1Mjk1MTU2ZWNjYTRmN2Q4MWQwZGQyNDU5MmEyOGY2MGVjOTY5YjZhYzljMjY3ODlkZWQ0ZiJ9fX0=
+savanna_mason_villager_head_name: саваннового крестьянина каменщика
 savanna_mason_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzJkMTFjMzE1YjgyNDk4MDEwZTE5YzRjMTAwNTQ2NDRkY2NkZmY2MjlmZmU2YzNhMDFiYTZhOWE5ZjBjODg1YSJ9fX0=
+snow_mason_villager_head_name: снежного крестьянина каменщика
 snow_mason_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmUwN2U3MTkxMTQ5NDU4NDNkNWNlOWIxYzQ1Y2NlODgyM2MwZjczMzAwNjU1MjQ4NWE2MTFiMTI2YWNlMTQ4NiJ9fX0=
+swamp_mason_villager_head_name: болотного крестьянина каменщика
 swamp_mason_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmU1MjNlNjZjZGIwMDc4ZThkNDJhM2U3NGJhM2Y4N2U5ODdjMzI2M2E0MDYzZDZkMmFhMmRhOGE5ZGRkNWJmNCJ9fX0=
+taiga_mason_villager_head_name: таёжного крестьянина каменщика
 taiga_mason_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjIxZWM2MTJmOGY3ODk4NGEwOGY4MjkwYmQzZjFjMTg5MmI0Zjc4MjdiNTI0ZGJhYjdlYWFjYzlkZDllMjJiMiJ9fX0=
+
+plains_shepherd_villager_head_name: крестьянина пастуха
 plains_shepherd_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTllMDRhNzUyNTk2ZjkzOWY1ODE5MzA0MTQ1NjFiMTc1NDU0ZDQ1YTA1MDY1MDFlN2QyNDg4Mjk1YTVkNWRlIn19fQ==
+desert_shepherd_villager_head_name: пустынного крестьянина пастуха
 desert_shepherd_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2UzNmMzNjZhZWIzMDM4NWNmZjE1MWE4Y2Y5MGJhYzVhODk3OWE1NWJjMmE4MDg4NzVlMjMzZDBmODFiMjRhOSJ9fX0=
+jungle_shepherd_villager_head_name: джунглевого крестьянина пастуха
 jungle_shepherd_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTM4YmMzODFmNzRjZTU4ZTg2ZDlkNDE3ZDUxMjVmYjcyZTc1OGM1OGQ5M2YzNGNhZmM4NmQxZmM1MTQ0N2Q1MyJ9fX0=
+savanna_shepherd_villager_head_name: саваннового крестьянина пастуха
 savanna_shepherd_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDMxYzBmNDYwM2I1MWViNmQ4ODkyZjhlYzBiNTIwOTc5MDQxZDY3MWI4ZDM3OGM4YjI2ZDA5N2I4ZjdlMTMyNyJ9fX0=
+snow_shepherd_villager_head_name: снежного крестьянина пастуха
 snow_shepherd_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDE2NDRhNTUyZGQwNmY3OTc0MTNjMDAyZDQxZGE1MjkwNGE3YmNmZDc0NGM1ZDJjMWZlMzQ4ZDlmNjZjYmJlYiJ9fX0=
+swamp_shepherd_villager_head_name: болотного крестьянина пастуха
 swamp_shepherd_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjljZjE4YjA0NDdmZjFkZmNmYmE5ZTRjNGFjN2Y2ZTI2YTk4NjM1MmRkMTg3OGM2YTFlMDBkMGY1ZGQ2MjExZCJ9fX0=
+taiga_shepherd_villager_head_name: таёжного крестьянина пастуха
 taiga_shepherd_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDU3NzFiNzM4MzQ5ZDFkZTBlMDFlODk0YWU0MDE2ODZmNTk4Y2ExOWEyMDg4YjA5NTE0OWZkZTliNzZhNDM3NyJ9fX0=
+
+plains_toolsmith_villager_head_name: крестьянина инструментальщика
 plains_toolsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2RmYTA3ZmQxMjQ0ZWI4OTQ1ZjRlZGVkZDAwNDI2NzUwYjc3ZWY1ZGZiYWYwM2VkNzc1NjMzNDU5ZWNlNDE1YSJ9fX0=
+desert_toolsmith_villager_head_name: пустынного крестьянина инструментальщика
 desert_toolsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjlkOTA0ZmRhZTY4ZmIxMjBlOWFlMGYzNTM3NDYwZjJhN2MxZGU5MTU5YWIzZjJiNDRjODQ0MDQ4ZmViYWJlYiJ9fX0=
+jungle_toolsmith_villager_head_name: джунглевого крестьянина инструментальщика
 jungle_toolsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTZlYzYxMDk3ZTExYmZlNmYxMGFhYTEyZTVjMGE1NGM4MjliZGJkOWQ5ZDdhMzJmYzYyN2U2YjVhOTMxZTc3In19fQ==
+savanna_toolsmith_villager_head_name: саваннового крестьянина инструментальщика
 savanna_toolsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2Q1ODZmNTViZTQyOWRiNjg5YzA3MGM0N2FhOWIxMjg0Y2Q1MWRhNDkzNzY4NTU5ZDcxMzJkZjhjODkxNmFlZCJ9fX0=
+snow_toolsmith_villager_head_name: снежного крестьянина инструментальщика
 snow_toolsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU3ZGIzYTVjYjVkZDY4MTFmYTg3ZTJkMTEzYWE2MDU3YzY2OTA3OGRkNjJmZjI4YjM3N2YxNjgyNzdkOTVjZSJ9fX0=
+swamp_toolsmith_villager_head_name: болотного крестьянина инструментальщика
 swamp_toolsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWQwNzRiMjZiMDljNjdmZWVmZWE0ZTAyNDVmNjMzMDZlNDVjYjkzNWU5OGRiZmFhMzAyMGViNDBjNzA2OTcxOSJ9fX0=
+taiga_toolsmith_villager_head_name: таёжного крестьянина инструментальщика
 taiga_toolsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWE4NTEyNTg0OTEzNDFjMDAxNDlhOWM5MmRlMWFjZGU2NjViMTMxYzhhNzRjOWZmZTBjYjFlM2E1YWQ5NzQ5In19fQ==
+
+plains_weaponsmith_villager_head_name: крестьянина оружейника
 plains_weaponsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWU0MDliOTU4YmM0ZmUwNDVlOTVkMzI1ZTZlOTdhNTMzMTM3ZTMzZmVjNzA0MmFjMDI3YjMwYmI2OTNhOWQ0MiJ9fX0=
+desert_weaponsmith_villager_head_name: пустынного крестьянина оружейника
 desert_weaponsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWJiYTY5ZjZlZTNlMTI4YmMyZmVlYzc4YzI0N2IyYTJmMDBjM2FlYTExZDg5MDZjNzI4ZGU5MmM2MGE1NDJlZCJ9fX0=
+jungle_weaponsmith_villager_head_name: джунглевого крестьянина оружейника
 jungle_weaponsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjVmYWZhMmJlNTViZDE1YWVhNmUyOTI1ZjVkMjRmODA2OGUwZjRhMjYxNmYzYjkyYjM4MGQ5NDkxMmYwZWM1ZiJ9fX0=
+savanna_weaponsmith_villager_head_name: саваннового крестьянина оружейника
 savanna_weaponsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzFiZWFhMDk5YzgyMzMzMmU3NzgwYTMyMTEwZjViMGJmYzI1NDZlNTNmZGU4ZTIwNjgxNzMyNTg5NDAxOGYzIn19fQ==
+snow_weaponsmith_villager_head_name: снежного крестьянина оружейника
 snow_weaponsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjg0NGUzZmZjYzE3ZDRhYjBkMGVlYmI2YmZkYjk2MDNlMmY3YTA5NWQ3MDAwMjhjOWRiMjc1YWUxYTk1ZTdmMiJ9fX0=
+swamp_weaponsmith_villager_head_name: болотного крестьянина оружейника
 swamp_weaponsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDYyNWM2NGJlZGVkMTg3NWI4Y2Q5ZmRmODEwZjE2NDMwZTc0MTk3MzcxNTcyMDI0YjczMDdmMjY2Mzc1NzNmNiJ9fX0=
+taiga_weaponsmith_villager_head_name: таёжного крестьянина оружейника
 taiga_weaponsmith_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGUwMmZlYmI0YzUyZGIxZmI5ZTFlNWM4NTJhNGU3MmQ4ZGZlNmM0YzA1NWE0NjQ5YWJmM2QzNTdkMjMzZmMxYiJ9fX0=
 
-# Крестьянин-зомби -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+# Всполох
+blaze_head_name: всполоха
+blaze_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzEyYWQ2MTQ0M2M4NWM4N2ViOWU4ZDg3NGQ4Zjg3MWU5OWE3MzA5OWJiOTlhMjcxNjI1ODhkNGM1Mjg3MzEwZSJ9fX0=
 
+# Магмовый куб
+magma_cube_head_name: магмового куба
+magma_cube_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGY3ODBiMmZiZmMyNjZiNmQ5N2E4MDIwYjI4MzczNTFkNGM5ZWVkYmJhYmFkMmE4MDQ1MjcyYzMzYzY5MDE1OSJ9fX0=
+
+# v1.2.1
+
+# Кошки - 11 (cat)
+tabby_cat_head_name: полосатой кошки
+tabby_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGUyOGQzMGRiM2Y4YzNmZTUwY2E0ZjI2ZjMwNzVlMzZmMDAzYWU4MDI4MTM1YThjZDY5MmYyNGM5YTk4YWUxYiJ9fX0=
+black_cat_head_name: чёрно-белой кошки
+black_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGZkMTBjOGU3NWY2NzM5OGM0NzU4N2QyNWZjMTQ2ZjMxMWMwNTNjYzVkMGFlYWI4NzkwYmNlMzZlZTg4ZjVmOCJ9fX0=
+red_cat_head_name: рыжей кошки
+red_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjExM2RiZDNjNmEwNzhhMTdiNGVkYjc4Y2UwN2Q4MzZjMzhkYWNlNTAyN2Q0YjBhODNmZDYwZTdjYTdhMGZjYiJ9fX0=
+siamese_cat_head_name: сиамской кошки
+siamese_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDViM2Y4Y2E0YjNhNTU1Y2NiM2QxOTQ0NDk4MDhiNGM5ZDc4MzMyNzE5NzgwMGQ0ZDY1OTc0Y2M2ODVhZjJlYSJ9fX0=
+british_shorthair_cat_head_name: британской короткошёрстной кошки
+british_shorthair_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTM4OWUwZDVkM2U4MWY4NGI1NzBlMjk3ODI0NGIzYTczZTVhMjJiY2RiNjg3NGI0NGVmNWQwZjY2Y2EyNGVlYyJ9fX0=
+calico_cat_head_name: ситцевой кошки
+calico_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzQwMDk3MjcxYmI2ODBmZTk4MWU4NTllOGJhOTNmZWEyOGI4MTNiMTA0MmJkMjc3ZWEzMzI5YmVjNDkzZWVmMyJ9fX0=
+persian_cat_head_name: персидской кошки
+persian_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmY0MGM3NDYyNjBlZjkxYzk2YjI3MTU5Nzk1ZTg3MTkxYWU3Y2UzZDVmNzY3YmY4Yzc0ZmFhZDk2ODlhZjI1ZCJ9fX0=
+ragdoll_cat_head_name: кошки рэгдолл
+ragdoll_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGM3YTQ1ZDI1ODg5ZTNmZGY3Nzk3Y2IyNThlMjZkNGU5NGY1YmMxM2VlZjAwNzk1ZGFmZWYyZTgzZTBhYjUxMSJ9fX0=
+white_cat_head_name: белой кошки
+white_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjFkMTVhYzk1NThlOThiODlhY2E4OWQzODE5NTAzZjFjNTI1NmMyMTk3ZGQzYzM0ZGY1YWFjNGQ3MmU3ZmJlZCJ9fX0=
+jellie_cat_head_name: кошки джелли
+jellie_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTBkYjQxMzc2Y2E1N2RmMTBmY2IxNTM5ZTg2NjU0ZWVjZmQzNmQzZmU3NWU4MTc2ODg1ZTkzMTg1ZGYyODBhNSJ9fX0=
+all_black_cat_head_name: чёрной кошки
+all_black_cat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjJjMWU4MWZmMDNlODJhM2U3MWUwY2Q1ZmJlYzYwN2UxMTM2MTA4OWFhNDdmMjkwZDQ2YzhhMmMwNzQ2MGQ5MiJ9fX0=
+
+# Оцелот
+ocelot_head_name: оцелота
+ocelot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTY1N2NkNWMyOTg5ZmY5NzU3MGZlYzRkZGNkYzY5MjZhNjhhMzM5MzI1MGMxYmUxZjBiMTE0YTFkYjEifX19
+
+# Железный голем
+iron_golem_head_name: железного голема
+iron_golem_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODkwOTFkNzllYTBmNTllZjdlZjk0ZDdiYmE2ZTVmMTdmMmY3ZDQ1NzJjNDRmOTBmNzZjNDgxOWE3MTQifX19
+
+# v1.4.2
+
+# Летучая мышь
+bat_head_name: летучей мыши
+bat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmRlNzVhMmNjMWM5NTBlODJmNjJhYmUyMGQ0Mjc1NDM3OWRmYWQ2ZjVmZjU0NmU1OGYxYzA5MDYxODYyYmI5MiJ9fX0=
+
+# Ведьма
+witch_head_name: ведьмы
+witch_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDIwOGVlZWRmNDVkZTZhNDYyMzMxN2RmNzQyN2E5YjVmYWYxM2EyMzIzMDhlM2M5M2VkYWYzMGJjNTAwODBkNSJ9fX0=
+
+# Визер-скелет — имя для уведомления
+wither_skeleton_head_name: визер-скелета
+# Череп выпадает в самой игре. Параметр текстуры не нужен.
+
+# Крестьяне-зомби - 105 (zombie_villager)
+plains_none_zombie_villager_head_name: крестьянина-зомби
 plains_none_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzM1MmY1ZDVhZTM4ZjE3ZGYxOTE3ZmU1ZmQ5N2RhOTFmNGMzYjY2YTFkZDBhNGI1MTEyNzMwMmI0ZWY3NmYzMyJ9fX0=
+desert_none_zombie_villager_head_name: пустынного крестьянина-зомби
 desert_none_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhYmRlN2JhOTllNWNmZGFhZWFjNTE0YzZhYTFkNGI0YWVhMGQxZTNjNTY5MWQ1NjA4MjhkNjYxZjQzM2RkMiJ9fX0=
+jungle_none_zombie_villager_head_name: джунглевого крестьянина-зомби
 jungle_none_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjQ5YTQ2Mjc1ZGVjMGMyNDdkZjk4NmRmYjRiMzUxZDI4OWYwMjQyYjVmY2Q2MjBkYWFlMTEzNzI1NzIwYzdjOSJ9fX0=
+savanna_none_zombie_villager_head_name: саваннового крестьянина-зомби
 savanna_none_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWIyNGVjMzk5ODI1MGY5NTA4MzYxMDM5MTgyMjY2Njg3MTAzYjg5NGVjOGI5NDg4M2ZlYWNkM2MzNTFkYjUwNiJ9fX0=
+snow_none_zombie_villager_head_name: снежного крестьянина-зомби
 snow_none_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWYxMmI3YjUzMDAxZWY4NTE3MTlmZGY4YzA4OGRlMDNiMTFkNGFlNDNmNmZmNTNhYzVhMjY3ZDI0ZGYxZGM2MCJ9fX0=
+swamp_none_zombie_villager_head_name: болотного крестьянина-зомби
 swamp_none_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjJjY2EyZDlmMGFlZjQyY2MzMDg2NDE1ZTE0MTk1NjBmMzQzMzRiMTY3YmViZmVmZWNjNDM0OTJjYjE0MTc4OSJ9fX0=
+taiga_none_zombie_villager_head_name: таёжного крестьянина-зомби
 taiga_none_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjc5ODYyMTI0ZmNmOTVhZWNlNzA4NjI0ZDQwYTRmZTQ2NTgzNTExMTNlNDM2NTI0ZWI1ZjIwZjhmZTVlNjZiNiJ9fX0=
+
+plains_nitwit_zombie_villager_head_name: нищего крестьянина-зомби
 plains_nitwit_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWI5NDBlNzlmOTEzYWE1ZTFlZmY4ZmE5NTA1NWM5ODM0OWNiYjk0MzAzYTRkYjYwYTc5Yzg4NmExN2FhYmU1MiJ9fX0=
+desert_nitwit_zombie_villager_head_name: пустынного нищего крестьянина-зомби
 desert_nitwit_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODViMWYxN2ZlMDQxNWYyYzBjMGQzNzYzOGQzYjkyMTUzNjZkZTYzNjIwMDQzNTZjNGM1ZGZjOTJlYjA4YmNlMSJ9fX0=
+jungle_nitwit_zombie_villager_head_name: джунглевого нищего крестьянина-зомби
 jungle_nitwit_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjBiMjZjYTIyYzc2M2QzNTJmMzBiYmMzZWVlODc0NzcxMjU3NzNjZTE2ZTY2NGYxZmIwZjljOTZjOWE4ZGI4MCJ9fX0=
+savanna_nitwit_zombie_villager_head_name: саваннового нищего крестьянина-зомби
 savanna_nitwit_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTEzMjg3ZjE1ZTIxZDgwMmZhNGFlOGJhMDdmYTdkM2RiMGEzZDgwYTUxZjUyMzAzNGQ1NzVmZWFiYzU2NGQ1In19fQ==
+snow_nitwit_zombie_villager_head_name: снежного нищего крестьянина-зомби
 snow_nitwit_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjBlYTQ4OWE4ZWQyOTkxZjk3ZGE0NzYwYjkzNzlkMDA5MjVlN2M3OTFmZjRkZjRmNThiM2VlNmM3YzlmMGU5YiJ9fX0=
+swamp_nitwit_zombie_villager_head_name: болотного нищего крестьянина-зомби
 swamp_nitwit_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2YwYzIxYjBkOGRjN2FjMTU4NWU4MWExZWU2OGJmY2M5MjkyYTkwZWEzODU4ODU4NmY3M2E2ZDZhZTIzYmQ1NiJ9fX0=
+taiga_nitwit_zombie_villager_head_name: таёжного нищего крестьянина-зомби
 taiga_nitwit_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjJjNGQ2ZmQ2MTc3YzU0OGMwNzhkZmY1MjRhNzA3OWI4YzgxOWQwNDA5NGQ4NTZlYzQ4MDg3ZTEwNzJmMzhhYiJ9fX0=
+
+plains_armorer_zombie_villager_head_name: крестьянина-зомби бронника
 plains_armorer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTg4N2U5YzczODUxZmM0ZjVhOTYzNjE5MjhjZTBmZjQ3YWFkMjdjNzYyYTY4MDVhZjgzNzJlNzBlOGRiNGQ4YSJ9fX0=
+desert_armorer_zombie_villager_head_name: пустынного крестьянина-зомби бронника
 desert_armorer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjViODA5NDNhMTYzMzljOGI3ZTM2NzIxMmM5NjZjNjczNTM5ZmY4OWQyZDFiZTAwN2FkOGJmMTJmZTgzMzUxZiJ9fX0=
+jungle_armorer_zombie_villager_head_name: джунглевого крестьянина-зомби бронника
 jungle_armorer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTBmNWJlYzBmNTBjZjM3MDc1OWNjYWQwNmNlMzViOGE0NmYwNDk0MmRiNmFmYWUxMGZmMDRmMGZkNjc3YTlhMCJ9fX0=
+savanna_armorer_zombie_villager_head_name: саваннового крестьянина-зомби бронника
 savanna_armorer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWU4Y2I5ODJiM2Q2NjRhZGVmNDI5YjljYzViZmM0NzNlZTcwNWVjNGY0YjczODVjNmM0MTYxMDU0NTgyMWE1NCJ9fX0=
+snow_armorer_zombie_villager_head_name: снежного крестьянина-зомби бронника
 snow_armorer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzRmNzY3NDQ4MmZlODRiYzk1MWMzNjFlNTA1NDg1ZGZiMjRkNzNkYzE1MTgzN2ExYTVhMmU3OTU2OWE4YmIxNiJ9fX0=
+swamp_armorer_zombie_villager_head_name: болотного крестьянина-зомби бронника
 swamp_armorer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWFjMDNhNmY3ODIwY2VhMjlhODI4YmM0ZmE5YThkZjM2NWNjNWM3MDg3OWQ0YmZmMzJkMzY2YWNhZTc1ZmMxZCJ9fX0=
+taiga_armorer_zombie_villager_head_name: таёжного крестьянина-зомби бронника
 taiga_armorer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmFiODBmNGQ4OTQ5YWE4OTYwMzBiZTg5NzExZmRmZmQxODk3Nzg5YzMzMzUyYmY4MDJlOTcxYmM4NWI5ZWUwIn19fQ==
+
+plains_butcher_zombie_villager_head_name: крестьянина-зомби мясника
 plains_butcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjkxZjczZjA3YmZkMzg1NzI0NmU4MTRjNjkxZDVkZmZkZGI1OGNmNTVhYTYzYzBhYmM3M2FkZGM1YWFlNmUzOCJ9fX0=
+desert_butcher_zombie_villager_head_name: пустынного крестьянина-зомби мясника
 desert_butcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmQ5YmYwYjU0YzhmMzk4YjIxYmE2YWE4NDkwYTQzMDg2OTY2OWU3ZjdlMmI1NDdlZWJiZWVmNmU1ZTViZTE5ZiJ9fX0=
+jungle_butcher_zombie_villager_head_name: джунглевого крестьянина-зомби мясника
 jungle_butcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzJkNzkwZGNkMTMzZDI4ZDk1NGQ2MjIzMjNjZjQ3MzE1MWI1ODc3OTM2MTJmZWViNTA5NDljNTIwZGZlOTc1NyJ9fX0=
+savanna_butcher_zombie_villager_head_name: саваннового крестьянина-зомби мясника
 savanna_butcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGIwZTk4M2RhMjEwNzE2YzgwMDMyNjUzNDU4ZjBiMTJhYjM3YjczNWEzZWRhNDMyOTI5YmVmOWU3NzE5NmIwNiJ9fX0=
+snow_butcher_zombie_villager_head_name: снежного крестьянина-зомби мясника
 snow_butcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2Q2YmY5YzdiZWQ1NDQ3YjhiNGMyNmQ4MzMwMzU3OTBkZDZmMTNiMTA0NDM3MjgxMDAwYzBmM2IxMDQ1ZjIxZCJ9fX0=
+swamp_butcher_zombie_villager_head_name: болотного крестьянина-зомби мясника
 swamp_butcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzQ3N2Q0NzdiYjczZDMzOWRhNTAyY2FkNmJhMzg4OTA0ZTM1NTNlZjI4NWQyOTk0ZGZkODg0Mjc2ZDA1MjY5ZiJ9fX0=
+taiga_butcher_zombie_villager_head_name: таёжного крестьянина-зомби мясника
 taiga_butcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmU3OTAwZTI0ZmFjNWVhYzQxOWYwMTdiNjY4NTMwY2Y1OTZjN2Q4NWFmODIxZmJkMjFlYmRiY2QyYWIyMGMzNSJ9fX0=
+
+plains_cartographer_zombie_villager_head_name: крестьянина-зомби картографа
 plains_cartographer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmFkN2EwZjIwN2RkZTM0YjEzZmE1YTM0ODJiMGJjN2Q4ODAxZjdjYmUyZjI5NmJkNjVhZjIxZjBlZTJkYzc4MyJ9fX0=
+desert_cartographer_zombie_villager_head_name: пустынного крестьянина-зомби картографа
 desert_cartographer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2E3NjE1YTdhNWFlNDVkNmYwNThhMTdhZDY5M2ZjNDljNzdjZjQyOTJmMDAyZTM4MzYwNGJiMmRhMGJmODRlNiJ9fX0=
+jungle_cartographer_zombie_villager_head_name: джунглевого крестьянина-зомби картографа
 jungle_cartographer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjhiMzFlODRiYjA0NGEyYjBmZDEwOTc0ZWQ5MTI2ZTE2ZGNlNTdjZGY2NzViN2QxZjA1MjUwNzczMDA0MGI1MiJ9fX0=
+savanna_cartographer_zombie_villager_head_name: саваннового крестьянина-зомби картографа
 savanna_cartographer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDM0NTRmNmQ2NDY2MDNmYzcxMDU3OGM5NWI2NzcwMzAyYWNlM2E5NmJlMTQ4M2VhODBmNjE0Mzk2Yzg3YjIxMiJ9fX0=
+snow_cartographer_zombie_villager_head_name: снежного крестьянина-зомби картографа
 snow_cartographer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjY3MjkxZjFmY2U4ZmY4ZjBmZDFhMzJjYzAxODE4ZDYxNjNiODFmYWYzZDJmNzFhZTRkYWM0MjRjNWRmYjk2YSJ9fX0=
+swamp_cartographer_zombie_villager_head_name: болотного крестьянина-зомби картографа
 swamp_cartographer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmY5MTBlODgxYWU5NjdjM2U5YWVjYzU1YzMyZmY1YTEyMGZiM2JjZDU2ZmNkNjhiNWQxOGNhMDgzYzdlZTFmMCJ9fX0=
+taiga_cartographer_zombie_villager_head_name: таёжного крестьянина-зомби картографа
 taiga_cartographer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjJhMDY0YzNlOGU2YjIxOWQ3OTcxYTI0ZTcwNDQ4MTlkMTE2YTg0NmU4MzNiOTZhZTU3YmFlODUwNWRhZTViYSJ9fX0=
+
+plains_cleric_zombie_villager_head_name: крестьянина-зомби священника
 plains_cleric_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTg0MmE1M2YyMzUxOGNhNjViOTRjYWI1MDg5MDIxYmE2NGU1MzkzYWQ4ZGUwZmE2MDViNmZkZDk3ZTFjZTc2YyJ9fX0=
+desert_cleric_zombie_villager_head_name: пустынного крестьянина-зомби священника
 desert_cleric_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjdlYTRkZmVlYzIzYTU4YWMwYjllYTUzNWI1ZDllZTNmYjU0OTg1OTk3MWI4NzA3N2ViZDZhODUxMWE5MjQyYyJ9fX0=
+jungle_cleric_zombie_villager_head_name: джунглевого крестьянина-зомби священника
 jungle_cleric_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTdhNjgwYWVlMmE4N2ExYzBiMjBmYWI5ZjM1YTIyMjczODM0MjQ0Y2M3NmQ5MDljMTcwMzFlYmUwYjBjNWI2NCJ9fX0=
+savanna_cleric_zombie_villager_head_name: саваннового крестьянина-зомби священника
 savanna_cleric_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjQzMWNiNTE0OTYyMTkyZWQyNWIyM2FhZmM2NTkxMjU3ZjkxYmQxMDA0MjlhMDgxMzM4MDY0OGVjMjM3MGNjNiJ9fX0=
+snow_cleric_zombie_villager_head_name: снежного крестьянина-зомби священника
 snow_cleric_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmMwNzMyYzgxMTE0Y2UwMWE3YmVmMGUwMTc5Y2Q2YmNmMGYyNTA1NjRiMzk0Nzk2ZDQ0OGQ1ZjMzNzk3MjhmYSJ9fX0=
+swamp_cleric_zombie_villager_head_name: болотного крестьянина-зомби священника
 swamp_cleric_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTZhNTc3MDViNDI1YzI1MGM1MDZkOTVlZmQ0ZDdiZTEyZGE0N2ZjMzgxODM2YTNkMmVlZDhjNmU0NDk4YWNiNiJ9fX0=
+taiga_cleric_zombie_villager_head_name: таёжного крестьянина-зомби священника
 taiga_cleric_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjk1YjcyOTQ3ZDIxZjRjOTJmNjQ4MmFmZWU1OGRhOTRlMzNhZmNkNDljN2Q0NjAyMTExNDlkZjRlMjVmNjhiNiJ9fX0=
+
+plains_farmer_zombie_villager_head_name: крестьянина-зомби фермера
 plains_farmer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDU1OTYyNjViOTA1ZjQ1NmQ4OWE1MWZiZTM2M2YwZmI4NzdkMTNmZDY3OGNhM2E0MmM0YjFjZTBmMDE4NmNmYSJ9fX0=
+desert_farmer_zombie_villager_head_name: пустынного крестьянина-зомби фермера
 desert_farmer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWE4M2JhYmU2NmZkOWI0Nzk2YWQ3ODE5ODZiZDI3OTI0NTE1NzE3NTA4OTgyZGZhMzY3ODdlNDZmZWQ2YWMwNiJ9fX0=
+jungle_farmer_zombie_villager_head_name: джунглевого крестьянина-зомби фермера
 jungle_farmer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDFjYjQ4YmI2MmI2YTAxNTMyMTI5MGE0NDU5YzZlOGNiMzYxZTY0NDNhN2ViZjMyMmIwMzk1MmFiYTU4ZTY2YyJ9fX0=
+savanna_farmer_zombie_villager_head_name: саваннового крестьянина-зомби фермера
 savanna_farmer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjM0OWRiYmYwZWEzM2RlM2I0NjdmYWJlZjJhMGYwMjg4NDRjOThmODBlYWIxMTkyMjgxOWRlYjdiOTYzMTg0ZiJ9fX0=
+snow_farmer_zombie_villager_head_name: снежного крестьянина-зомби фермера
 snow_farmer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzZkMDgyYTlkNmQ3ZjY4ZWZjMTNiNTBhYTBiMDcxMTdmMDNkMDU5ZjRmZDYxMDUxNzljZWVkYzk5Y2FjNDhkYSJ9fX0=
+swamp_farmer_zombie_villager_head_name: болотного крестьянина-зомби фермера
 swamp_farmer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWU2MGMyNzE5YThkOGJlYjhlMDYwZjFlNzhkMGQ3MjU3Y2M3NDJhYzk1MjYxMjU2OThkNWVlNjZiMDJiMDRmZiJ9fX0=
+taiga_farmer_zombie_villager_head_name: таёжного крестьянина-зомби фермера
 taiga_farmer_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjIzNDUyMTU0NzVhZDcyYjkzMDhlYTJiNjg2NmVmNDMxM2FkMWVmYzdkMjVjMmNjODFkMTY5OGMwNTY0N2I4In19fQ==
+
+plains_fisherman_zombie_villager_head_name: крестьянина-зомби рыбака
 plains_fisherman_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExNjM3N2NmNDI1NWQ0ZGU3MGNjNDAwNDNlMTU2N2VmZGNhZDdlZmE4OTdkOTc1NzdjMTg0M2VmMmZjYjRhNSJ9fX0=
+desert_fisherman_zombie_villager_head_name: пустынного крестьянина-зомби рыбака
 desert_fisherman_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ0NGE3OWVjNDdhZTQ1NzAyNmFmMzY0ZTBiY2FkOWQ0NTRhNTJjZGE4NjQ4YWE0ODU4MzgzMjY2OGY4OTdmMCJ9fX0=
+jungle_fisherman_zombie_villager_head_name: джунглевого крестьянина-зомби рыбака
 jungle_fisherman_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTFmODljYzc1YjI1NTEwNzc5Njc1MTEzZDg5MTNlNmNkODQ0NGEyOTAzNzdjZmJlYjA4ZTBhYTg5OWJlZjE0NSJ9fX0=
+savanna_fisherman_zombie_villager_head_name: саваннового крестьянина-зомби рыбака
 savanna_fisherman_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTZmMzMyZDQzNDM1ZGMwYjI3NDQ3ZTZjMjllMTc1ZDUwYjE5ODVmZmEyYjFiNGVmYTMwNjJiNDI4ZTE4YzRmYSJ9fX0=
+snow_fisherman_zombie_villager_head_name: снежного крестьянина-зомби рыбака
 snow_fisherman_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjc4OTRkMjBiOTBlNjQwY2ZiMjI5ZTdmNjY2YTM4NWJjNWRlZmIxNGFmM2YyNTdhNjdhNjZiOWNiMjczNDQyZSJ9fX0=
+swamp_fisherman_zombie_villager_head_name: болотного крестьянина-зомби рыбака
 swamp_fisherman_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDAxYWYwMjM3ZDExZmM0YTgzOWE5ZTdjMDk2MmI5ZGZkMzYzMDVlZjJjZGIyOTk4MjdkMGY4MjIxMjAyOWM5MSJ9fX0=
+taiga_fisherman_zombie_villager_head_name: таёжного крестьянина-зомби рыбака
 taiga_fisherman_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGFjZWVlZmVmZTBiNzg3MTVjM2RlZWI0Yjc3YmFkOTM4MjNkMzE4ZGNlYzY0N2ZkMDJmMmJjNmNmN2JiZTcyMSJ9fX0=
+
+plains_fletcher_zombie_villager_head_name: крестьянина-зомби лучника
 plains_fletcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGY2YzRiOGNiYzFhYjkwZGE2MmUxMmJiMTljOGM0NmQzNzg5MzFhMmY2NjkxNGUzZmI2OTk5YWE4NzNkMGU1ZSJ9fX0=
+desert_fletcher_zombie_villager_head_name: пустынного крестьянина-зомби лучника
 desert_fletcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2M5NmI5NDhiZWI5NDI2ZjIyN2ZiMmUyODVkMzY0ZDM3YjM2OTVlZjA0ZTE4YWFiMGQxNjMwMjRjZGM1MTcyMCJ9fX0=
+jungle_fletcher_zombie_villager_head_name: джунглевого крестьянина-зомби лучника
 jungle_fletcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTQ0MDVmMTRlOGNiMDhiNDc0MGUwNDBiOGIwYjZmMDI1ZTU2MzY5OTJlNDFjMWI4Y2JmODFiNGFlODgxNmY2YyJ9fX0=
+savanna_fletcher_zombie_villager_head_name: саваннового крестьянина-зомби лучника
 savanna_fletcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGZjNDU2ZTM5NGQ1Y2YwMGMzZjUzYWVhMWEyNTg1MDg3OTgxN2IyODY4ZTI4YmU0MmYyMjA4ODRjOGNlOTNhMSJ9fX0=
+snow_fletcher_zombie_villager_head_name: снежного крестьянина-зомби лучника
 snow_fletcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzY4NDE1Y2NkN2YwYTM3YTZjZGE1YTE0YWY3NWNjNzIyZTNmNzY2NzlmZGZkYjM3M2IzYjkxM2EzZDYxMjQ2MSJ9fX0=
+swamp_fletcher_zombie_villager_head_name: болотного крестьянина-зомби лучника
 swamp_fletcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGJiYjdiNzFmYzE2MjM4MDRhY2U3NjlmZjQ2ZDFmYzJhODFmNDEzZDEwNWIzOWI0ZTQ0NDdmOTRkNzU2NGYxMiJ9fX0=
+taiga_fletcher_zombie_villager_head_name: таёжного крестьянина-зомби лучника
 taiga_fletcher_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDYzZmIyMzNiZDNlZWVjZjViODllMzg0MmZjY2EwYmZjNDMxZjVmZTgxNjJmM2M4OTczZGVkZTEwYzYyZWU3YSJ9fX0=
+
+plains_leatherworker_zombie_villager_head_name: крестьянина-зомби кожевника
 plains_leatherworker_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDFmZTMwMGZkZTQwMDg4NWUwODhiMzY5Nzk1OGQ5ZGI4NjE2MTgyODkzMDdhNTYzMTY4OTM3MmY5OWNlZmI4NiJ9fX0=
+desert_leatherworker_zombie_villager_head_name: пустынного крестьянина-зомби кожевника
 desert_leatherworker_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGViMmVkOTdjODZhZDAwZTI3NTJmNWU2NmRiNjRiNWIyZjBjNmM4ZGE1MzQ0Yjg2MDg3NDdmNzI0YzRjN2E0ZSJ9fX0=
+jungle_leatherworker_zombie_villager_head_name: джунглевого крестьянина-зомби кожевника
 jungle_leatherworker_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTU0ZGExM2E1NjAwNTI0N2IwZDhiNzhlYTVkMTRmYTI0OGQ5NmU1N2MwYmY0MzMzNTljYTAyYmM5YjVjN2E5MiJ9fX0=
+savanna_leatherworker_zombie_villager_head_name: саваннового крестьянина-зомби кожевника
 savanna_leatherworker_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzIxNjg5ZTM5M2YxODgzNDhmZmU1YmM4ZDE5OTY4NjEwZTRjYjcxMWNjODU1N2E5MTY4ZDRkZjgyYmNiZDk0YyJ9fX0=
+snow_leatherworker_zombie_villager_head_name: снежного крестьянина-зомби кожевника
 snow_leatherworker_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmI3YmY3MWQ1Yzg0MjdmNzEzMGYyNTM0Njg3N2VhNDk3MGFlNDBiNWI0MTg5YWI4YTYyZWI0ZmFhYTQ2YTU1YiJ9fX0=
+swamp_leatherworker_zombie_villager_head_name: болотного крестьянина-зомби кожевника
 swamp_leatherworker_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDYzZjRjMjViZTQ0MDE0MTk4YjEyM2I3NmQ2Y2ZhMTA5ZGZiYWNiOWY3YWIxYzcwYzYwOGM2NmE2ZGZkN2QzMiJ9fX0=
+taiga_leatherworker_zombie_villager_head_name: таёжного крестьянина-зомби кожевника
 taiga_leatherworker_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjNjNjk4YTYwZTdiOTNiNWQ1NjFhZDg5ZjQ4OTlmYjExOTYwNjRkNjk0NWQ3OTZkN2M3MzRjYThkYmNmMmQyMiJ9fX0=
+
+plains_librarian_zombie_villager_head_name: крестьянина-зомби библиотекаря
 plains_librarian_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjczYWYwM2M1ODZmYTgyZjhhYWM3MmVkMjkxMmZlNjM5NWVlYWEwN2VhYTUwYmQ0ZjJiOTg0MGI0NDQ4MzBmMiJ9fX0=
+desert_librarian_zombie_villager_head_name: пустынного крестьянина-зомби библиотекаря
 desert_librarian_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTllMWNmOTI1YjczYmQ1ZTE0YTk5N2I4NWU0ZGI2ZmM3NmE2MTljMGRiN2JiNjM2ZTM0YTVhY2UyODViZDBhZSJ9fX0=
+jungle_librarian_zombie_villager_head_name: джунглевого крестьянина-зомби библиотекаря
 jungle_librarian_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzA2NTNmZDgzYjU3MzM2MzU2ZmEzNDgxZDEzMWFkMDUxMmViZWM1YjZkNTI4ZDE2NmM1ZDM5MGQzNGYzNzBiMSJ9fX0=
+savanna_librarian_zombie_villager_head_name: саваннового крестьянина-зомби библиотекаря
 savanna_librarian_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTEzYjllZjkxNDMwYjUwNmM0ODNhOWEzOWVkMjQyMDA4NDQ3Y2UxMDJkZjc2NTZjNjJlNmRkZTg0MzNmNzI2MSJ9fX0=
+snow_librarian_zombie_villager_head_name: снежного крестьянина-зомби библиотекаря
 snow_librarian_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODU4NTk3NWY5ZDA3YmYzMjY1NDY3MDg5MDU0ZmY2Mzc0ZDU3OWIxNmFhYzQxMTE0MTdhMWU5MWY2YzA2YWYwZiJ9fX0=
+swamp_librarian_zombie_villager_head_name: болотного крестьянина-зомби библиотекаря
 swamp_librarian_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzJmZDE0NjcwMTJkMDY4YmJmZDc4MjVhODg2MTFjYzM0MWYwOGZjMWExYmRmYzY4NTgxN2I4ZGU0Y2RhOTc2ZCJ9fX0=
+taiga_librarian_zombie_villager_head_name: таёжного крестьянина-зомби библиотекаря
 taiga_librarian_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTEwZDc4MTA1NDVhYzIyNjVhZTkyOGJjMjlhYmJlOWRmNjgyMTAwOTVhNmEyNzUwZTAzODliNzViOWQwMTAwZCJ9fX0=
+
+plains_mason_zombie_villager_head_name: крестьянина-зомби каменщика
 plains_mason_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTQ2ZDRmNTE5OGIxMjkyODg3NDM2ZjJjNmYzYWI1NTgzMzEzZTQxZTE2NDdhZjBmMmYzNDEyMTk2YzczOTVmNSJ9fX0=
+desert_mason_zombie_villager_head_name: пустынного крестьянина-зомби каменщика
 desert_mason_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTBmMTBhOTQ1ZDUyMTViYmJkODBiZDA3YjliZTFmMDQ1M2FhOGU4YmE1NjQwMzU2NDc0MzM0MGVkNzAyM2E5ZSJ9fX0=
+jungle_mason_zombie_villager_head_name: джунглевого крестьянина-зомби каменщика
 jungle_mason_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzRkOGNkYTBlMjY4YmIxOTgyZjk2NWQ3ZDVmZjJiNTkwNmQ2YzIzOTg4ZjQ5NDMyNDE4NDNjODIxZjdhZGYwNSJ9fX0=
+savanna_mason_zombie_villager_head_name: саваннового крестьянина-зомби каменщика
 savanna_mason_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjU3YTJlMzRjMGE5ZjI2MTc1NGFjMzkzOWQ5NGZlMGI2OTIzM2QzOWJkOTgwNzNhYzAwYmUwYTYyMTBhZGQ0NSJ9fX0=
+snow_mason_zombie_villager_head_name: снежного крестьянина-зомби каменщика
 snow_mason_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2Y4NWMyNWVkYWRjYzMwYmZkZWMxYmI5NTM2MmMxMGRmNDA3NGU5YTZkZjg5OGU5ZGQwYmYxYzM2MDhhYTZlMCJ9fX0=
+swamp_mason_zombie_villager_head_name: болотного крестьянина-зомби каменщика
 swamp_mason_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODhkMzRmY2M1MTM0ODliY2IxYmFmYzM4YzJjMDM2YjhmZjdiZjJjYTFiNGEyYmI0NWQ4YmJlODI4NjhkMmJjNSJ9fX0=
+taiga_mason_zombie_villager_head_name: таёжного крестьянина-зомби каменщика
 taiga_mason_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFhMTNmNzYxMzRjMTUxMjc2YTgyOTIxMDEyZDFmMGI0OWI5NTEwZmNjN2FmN2VjYTliODE0NDJkYWU0NGQ1YSJ9fX0=
+
+plains_shepherd_zombie_villager_head_name: крестьянина-зомби пастуха
 plains_shepherd_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjMwOGNjYTNkNjk3YTY0ZjYyYjhlMTY5NTE4MmRhZDdjMGUzMGYyM2RkZjgyZjE2ZTFmZWEzZjIxZDZlNzkzMiJ9fX0=
+desert_shepherd_zombie_villager_head_name: пустынного крестьянина-зомби пастуха
 desert_shepherd_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjE1ZDM2NjdkMWNiNWE5MjAyMmYwOWQyMDA4ZmZhODQ4ODU3YzU4NjdiZGUxOTU1MmViMTQ3ZjA3ZDZjMjMxYyJ9fX0=
+jungle_shepherd_zombie_villager_head_name: джунглевого крестьянина-зомби пастуха
 jungle_shepherd_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjY1OWNmZGQxMmY3ODUzMWIyYTI5YzIyYTA5YmNlMDQ0OTE2N2JmMDNjZjYyZThlYmI5MTkxNGQ3Yjg1NzU2NiJ9fX0=
+savanna_shepherd_zombie_villager_head_name: саваннового крестьянина-зомби пастуха
 savanna_shepherd_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWQ0ZmI4NDNjNGRlMWI3YmY5NzExMTQyNTk5OWJhYjgxODFlMGFmYmE1MmViYzNkMWIzMjA3ZjgxOWEzMjRiZiJ9fX0=
+snow_shepherd_zombie_villager_head_name: снежного крестьянина-зомби пастуха
 snow_shepherd_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODY1MzQwOTI4M2YwYmY0MGZjNDFlN2NiM2UwMzQ5ZTg5MzZhMzJmNTRkYjA0YjhlMjcyZjZjYjQzZjIxNWY5In19fQ==
+swamp_shepherd_zombie_villager_head_name: болотного крестьянина-зомби пастуха
 swamp_shepherd_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGE1MmNhNTBhN2M3MDRlYWQ2ZjQyOGMwMmRlZjRlNzAwMDUwNmJmYTIzNjA0MTQ0YjgyM2M4NzI5MDA2ZjQ4NSJ9fX0=
+taiga_shepherd_zombie_villager_head_name: таёжного крестьянина-зомби пастуха
 taiga_shepherd_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJmOWI0NzVhMGU3NTAwNTYxNGExOTZkNTRiZTdkNjVhNzA2YzZjNjA1ZWI5M2EzODg2NGU1MTE2YzgxYWY5NCJ9fX0=
+
+plains_toolsmith_zombie_villager_head_name: крестьянина-зомби инструментальщика
 plains_toolsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI5NWI0NjJmNmQxYTBkMGZiOTg0ZjcwMTBlZDc0MGUzMjgyZWM2ZmM1OWRjN2VlOTdiOGMxYmRhYTY4MGEyYyJ9fX0=
+desert_toolsmith_zombie_villager_head_name: пустынного крестьянина-зомби инструментальщика
 desert_toolsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMThmNjIwNWFlMzMwYzYzODc0ZTk0ZWI5ZmY1OTI3M2ZhYzEzNWQyZThkMGRlNjIwZTgzYzEyMjFmZTU0YjEwMSJ9fX0=
+jungle_toolsmith_zombie_villager_head_name: джунглевого крестьянина-зомби инструментальщика
 jungle_toolsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTdmMTFjMjg0YTAyODUyYmNlM2YxZDMwYTU2ZGIyZDc0NmM5YzQ4NDY5MzNmNTg0ZTYzOWQ0MTAzMDE3ZmZkNSJ9fX0=
+savanna_toolsmith_zombie_villager_head_name: саваннового крестьянина-зомби инструментальщика
 savanna_toolsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjFmMTFkYTQ0OTU5ZGJlNmZiMzFhNmViMzgxNzEyNDgyNmQyZmJkMGUxMzk5NjVkNWFkMzZjOTA3YzhkZGExYyJ9fX0=
+snow_toolsmith_zombie_villager_head_name: снежного крестьянина-зомби инструментальщика
 snow_toolsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjVkOGU3ZjZkMjVmZmIzY2U3MDM4YTRhMDVjZjQ2YzgzMmFmOTExYjQwZDA1NjMwYzc3MDZhMjQzNDU2OWE5NCJ9fX0=
+swamp_toolsmith_zombie_villager_head_name: болотного крестьянина-зомби инструментальщика
 swamp_toolsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY3YWVmYjdmYWZiYzcwZjhhYjZkOGIwNTdmZWJhZDg3YWE2MzVmNDllNzhiOTY0NWY5ZmM5MjAyNjg2MzkzZCJ9fX0=
+taiga_toolsmith_zombie_villager_head_name: таёжного крестьянина-зомби инструментальщика
 taiga_toolsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWIwYTFhYjZkMGU5ODgwNTlkMTk5Y2FjNjEyNjhlNmQ5YjBmMzQwOTE0YmM0MzY0ZjUzZDA3OGM2MTI5NTIxYyJ9fX0=
+
+plains_weaponsmith_zombie_villager_head_name: крестьянина-зомби оружейника
 plains_weaponsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGY1N2NlODUxNmQ1YzhlYjhkYjg1Mjg4MTU1ODliYjRmODg2Y2YzMDMyOGQyZGYxMzQ5MzJmYjIxMWJlZTNlNyJ9fX0=
+desert_weaponsmith_zombie_villager_head_name: пустынного крестьянина-зомби оружейника
 desert_weaponsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzBiY2ZjYWVjYWNlOTIwYTEwYmNhN2Y5YmJjZmJmZWFiNmIxNTI5MjQzNjI3NmNiY2ExNjJiZWQ1YTIzN2I3NiJ9fX0=
+jungle_weaponsmith_zombie_villager_head_name: джунглевого крестьянина-зомби оружейника
 jungle_weaponsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjk0YTk3ZjBkZWQzNWQxMDllYWJhMGIyNjU1NTYxMTE1MjVjOTdhOGEyNDI1NTMzODM3ZGYyMDc0OGYwZGY1OCJ9fX0=
+savanna_weaponsmith_zombie_villager_head_name: саваннового крестьянина-зомби оружейника
 savanna_weaponsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWQ4MjViYzQxZTQ2NDFjMzQyYjVjYTFiMzQ3YTk3MTEzMmIxZGJhM2NhMWMyMWJhZTI3MzI3NjA1YmIwZTdmYSJ9fX0=
+snow_weaponsmith_zombie_villager_head_name: снежного крестьянина-зомби оружейника
 snow_weaponsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzk4OWVlN2YwZWUxNmFjY2NkYzhlM2EwZmU4MWI3ZjUzMmY4ZjY5ODQ0ZjE5M2RjNmUxYWNmYTAyZDJlZmMyNyJ9fX0=
+swamp_weaponsmith_zombie_villager_head_name: болотного крестьянина-зомби оружейника
 swamp_weaponsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTk3M2YyN2QyYmJkNjhjYjg0OGU4Y2UxNjI1ZTRkNDg0NzQzYTMyNTVjZjI3YTFhYjFmNmNjOTExOGYzODkwNSJ9fX0=
+taiga_weaponsmith_zombie_villager_head_name: таёжного крестьянина-зомби оружейника
 taiga_weaponsmith_zombie_villager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2YxMmQ2ZTczNzBiMTNkYWVjMjcwNTBlNzBjMjMyNjJkZWY3YzBiM2E2MDYwYjNkOTRlZTQ3ODQ0MmE1NjY5NCJ9fX0=
+
+# v1.6.1
+
+# Осёл
+donkey_head_name: осла
+donkey_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2FjNzkwNzQwZGE2NTE2MmNkM2EwNmNmMWZhODY5NzkwZTcyNDE2MzA2NmQzNDlkYmQyNDM0OWFmYWNmYmNhYiJ9fX0=
+
+# Лошади - 35 (horse)
+white_none_horse_head_name: белой лошади
+white_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
+creamy_none_horse_head_name: буланой лошади
+creamy_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
+chestnut_none_horse_head_name: игреневой лошади
+chestnut_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
+brown_none_horse_head_name: светло-гнедой лошади
+brown_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
+black_none_horse_head_name: вороной лошади
+black_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
+gray_none_horse_head_name: сивой лошади
+gray_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
+dark_brown_none_horse_head_name: темно-гнедой лошади
+dark_brown_none_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
+
+white_white_horse_head_name: белой лошади с чулками и звездой на морде
+white_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
+creamy_white_horse_head_name: буланой лошади с чулками и звездой на морде
+creamy_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
+chestnut_white_horse_head_name: игреневой лошади с чулками и звездой на морде
+chestnut_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
+brown_white_horse_head_name: светло-гнедой лошади с чулками и звездой на морде
+brown_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
+black_white_horse_head_name: вороной лошади с чулками и звездой на морде
+black_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
+gray_white_horse_head_name: сивой лошади с чулками и звездой на морде
+gray_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
+dark_brown_white_horse_head_name: темно-гнедой лошади с чулками и звездой на морде
+dark_brown_white_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
+
+white_whitefield_horse_head_name: белой пегой лошади
+white_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
+creamy_whitefield_horse_head_name: буланой пегой лошади
+creamy_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
+chestnut_whitefield_horse_head_name: игреневой пегой лошади
+chestnut_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
+brown_whitefield_horse_head_name: светло-гнедой пегой лошади
+brown_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
+black_whitefield_horse_head_name: вороной пегой лошади
+black_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
+gray_whitefield_horse_head_name: сивой пегой лошади
+gray_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
+dark_brown_whitefield_horse_head_name: темно-гнедой пегой лошади
+dark_brown_whitefield_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
+
+white_white_dots_horse_head_name: белой лошади с белыми пятнами
+white_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
+creamy_white_dots_horse_head_name: буланой лошади с белыми пятнами
+creamy_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
+chestnut_white_dots_horse_head_name: игреневой лошади с белыми пятнами
+chestnut_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
+brown_white_dots_horse_head_name: светло-гнедой лошади с белыми пятнами
+brown_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
+black_white_dots_horse_head_name: вороной лошади с белыми пятнами
+black_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
+gray_white_dots_horse_head_name: сивой лошади с белыми пятнами
+gray_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
+dark_brown_white_dots_horse_head_name: темно-гнедой лошади с белыми пятнами
+dark_brown_white_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
+
+white_black_dots_horse_head_name: белой лошади с тёмной спиной
+white_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWNkOGMyNGEzZmQ5MGJjYWU2OWZhMWZhZTA4YmExNmMzN2Y0MmNhZGE3MWQ0NGVkZTJjNjRlMDBjOTE1NzZkOSJ9fX0=
+creamy_black_dots_horse_head_name: буланой лошади с тёмной спиной
+creamy_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZiMWQyZjdiMjEzMDk2MzEwNjdlMmVjMjNjMDJlNGYyZDY3Nzc2YzNiNjg3NmZiZDI4YzVhYWM5YmVhNzIyZSJ9fX0=
+chestnut_black_dots_horse_head_name: игреневой лошади с тёмной спиной
+chestnut_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM0OGZkYTYyZWMwZDA4MzVlMTIzZDA4MmI1Yzk2MDRkZGIyZjE4MjI0ZjExNTQ5NDllYzdhYWNhMzQ1Mjc2OCJ9fX0=
+brown_black_dots_horse_head_name: светло-гнедой лошади с тёмной спиной
+brown_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlNWM3ZGE3MTc3ZDExYmUxNDJiZGEzNmZhYTk2MzkyNmQzMDIxNWMwZjBkMjI5NjgwOTNjNGFlMjIxZjE2ZCJ9fX0=
+black_black_dots_horse_head_name: вороной лошади с тёмной спиной
+black_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWZhM2M5ZWViYjhkNjE3ODlkYTU5ZGM2ZjUzZDZlNTM0YjNlNDQzZTc5ZWZmYzYyYWVmNzViMDA3YjMzNTg4OSJ9fX0=
+gray_black_dots_horse_head_name: сивой лошади с тёмной спиной
+gray_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTBlMjE5MTNhZWU4NGFlY2FkZjU0OTcxYzQyY2ZkMzIzNTQzNDI4MzhjOTYyMGUxZTljYTJmZjU5OWFkYTZlYyJ9fX0=
+dark_brown_black_dots_horse_head_name: темно-гнедой лошади с тёмной спиной
+dark_brown_black_dots_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYjJmOGVlMzc5NjRhYjdlZGIzYWQxNjE0MzY1YzU1M2I5NGI2MGRjODMzYWM0NGZmODkxMzE2ODUxMWRkMyJ9fX0=
+
+# Мул
+mule_head_name: мула
+mule_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWFlMDQ1OTA2Y2ZjY2JjNjQ4N2JlZDRjOGQ1ZDg1ZTZkYWIyOWFhZDE0OWFjOTllYjY2ZjcyNDNjZTRmZmU3NiJ9fX0=
+
+# Лошадь-скелет
+skeleton_horse_head_name: лошади-скелета
+skeleton_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDhjODZhYWFiYWQ5NTE1MGYwOTIwNDUzMmRmMjQzYmE2MTRlNjdiNTgyZGMwMzllNzI5NmJhNWY0ZjdlNzU5YyJ9fX0=
+
+# Лошадь-зомби
+zombie_horse_head_name: лошади-зомби
+zombie_horse_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjQ2OTM4ZDRmOTliOGEyMTMzOWU4N2U0M2E0NjFmZDg3NDVlNzY2YjQyNTNhMzU3MTkxYTdkZGI0NjMzNDRiMiJ9fX0=
+
+# v1.8
+
+# Кролики - 6 (rabbit)
+brown_rabbit_head_name: коричневого кролика
+brown_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzFkYjM4ZWYzYzFhMWQ1OWY3NzlhMGNkOWY5ZTYxNmRlMGNjOWFjYzc3MzRiOGZhY2MzNmZjNGVhNDBkMDIzNSJ9fX0=
+white_rabbit_head_name: белого кролика
+white_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTBkY2RkYzIzNjk3MmVkY2Q0OGU4MjViNmIwMDU0YjdiNmUxYTc4MWU2ZjEyYWUwNGMxNGEwNzgyN2NhOGRjYyJ9fX0=
+black_rabbit_head_name: чёрного кролика
+black_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTlhNjc1ZWRiM2NiYTBmMzQzNmFlOTQ3M2NmMDM1OTJiN2E0OWQzODgxMzU3OTA4NGQ2MzdlNzY1OTk5OWI4ZSJ9fX0=
+black_and_white_rabbit_head_name: чёрно-белого кролика
+black_and_white_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzJmMzllMGE2MDMzODZjYTFlZTM2MjM2ZTBiNDkwYTE1NDdlNmUyYTg5OTExNjc0NTA5MDM3ZmI2ZjcxMTgxMCJ9fX0=
+gold_rabbit_head_name: золотистого кролика
+gold_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmE2MzYxZmVhMjRiMTExZWQ3OGMxZmVmYzI5NTIxMmU4YTU5YjBjODhiNjU2MDYyNTI3YjE3YTJkNzQ4OWM4MSJ9fX0=
+salt_and_pepper_rabbit_head_name: бело-коричневого кролика
+salt_and_pepper_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2M0MzQ5ZmU5OTAyZGQ3NmMxMzYxZjhkNmExZjc5YmZmNmY0MzNmM2I3YjE4YTQ3MDU4ZjBhYTE2YjkwNTNmIn19fQ==
+
+# Кролик Toast
+toast_rabbit_head_name: кролика Toast
+toast_rabbit_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDUxMzJmMjg4NjVjZTRkYzA2MDYzNjkzOTQ0NzQ0MGZmMDQzMzk3N2YzYjZjNzNhZGM2NzRkYjJmYjRkYjY5NiJ9fX0=
+
+# Кролик-убийца
+killer_bunny_head_name: кролика-убийцы
+killer_bunny_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWY5ODMzN2I4MjQyMjI5ZDk1ZGEyMzA5MDc1NTc4OTc3OGIxOGJmNWQwN2Q2MWY2MjBjZGJkYmJkMjlmYTYxNSJ9fX0=
+
+# Древний страж
+elder_guardian_head_name: древнего стража
+elder_guardian_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWM3OTc0ODJhMTRiZmNiODc3MjU3Y2IyY2ZmMWI2ZTZhOGI4NDEzMzM2ZmZiNGMyOWE2MTM5Mjc4YjQzNmIifX19
+
+# Эндермит
+endermite_head_name: эндермита
+endermite_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODRhYWZmYTRjMDllMmVhZmI4NWQzNTIyMTIyZGIwYWE0NTg3NGJlYTRlM2Y1ZTc1NjZiNGQxNjZjN2RmOCJ9fX0=
+
+# Страж
+guardian_head_name: стража
+guardian_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGZiNjc1Y2I1YTdlM2ZkMjVlMjlkYTgyNThmMjRmYzAyMGIzZmE5NTAzNjJiOGJjOGViMjUyZTU2ZTc0In19fQ==
+
+# v1.9
+
+# Шалкер
+shulker_head_name: шалкера
+shulker_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjhjOTY1N2QyMzc3NzNjMzU5NmUyYzc0M2M5NGE1YmUzODQ5ZWJjMjhlMWQ0NjY3YjdhY2NkOTNhNDhiMDRhYiJ9fX0=
+
+# v1.10
+
+# Белый медведь
+polar_bear_head_name: белого медведя
+polar_bear_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2Q1ZDYwYTRkNzBlYzEzNmE2NTg1MDdjZTgyZTM0NDNjZGFhMzk1OGQ3ZmNhM2Q5Mzc2NTE3YzdkYjRlNjk1ZCJ9fX0=
+
+# Кадавр
+husk_head_name: кадавра
+husk_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzMzODMxOGJjOTFhMzZjZDVhYjZhYTg4NWM5YTRlZTJiZGFjZGFhNWM2NmIyYTk5ZGZiMGE1NjA5ODNmMjQ4MCJ9fX0=
+
+# Зимогор
+stray_head_name: зимогора
+stray_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ5M2ZiNDM1Yjk0ZTBmYzdjZmQxMDRjNzk2MmE5M2Q3ZWJjMjZkZjA2NGUxNTc4OTc3ZDRhZDI5ZGNkMmNmNCJ9fX0=
+
+# v1.11
+
+# Ламы - 4 (llama)
+white_llama_head_name: белой ламы
+white_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGU3MDNhYjAzMWVkNjY2MjJmMTI5NTdlZjU5YThiNWM4YTI2OWNlYmQxOGY5MzI2MjQ4YjY4YzNiYmUyMDE2MyJ9fX0=
+creamy_llama_head_name: кремовой ламы
+creamy_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFlMjVkZGMyZDI1MzljNTY1ZGZmMmFhNTAwNjAzM2YxNGNjMDYzNzlmZTI4YjA3MzFjN2JkYzY1YmEwZTAxNiJ9fX0=
+brown_llama_head_name: коричневой ламы
+brown_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2Y4MzI0NjZkY2M3ZDVlNzcwMmNkZWU0Y2Q1NTVkYmQzOTYzN2QyMGFkZjkzNjdmYjAzY2ZkNjg4OGJhYWFlNyJ9fX0=
+gray_llama_head_name: серой ламы
+gray_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmQyZmZjZTlhMTc0ZmUxYzA4NGUyZDgyMDUyMTgyZDk0Zjk1ZWQ0MzZiNzVmZjdlYTdhNGU5NGQ5NGM3MmQ4YSJ9fX0=
+
+# Заклинатель
+evoker_head_name: заклинателя
+evoker_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzhhZWNkYTRkNjgyZjJiNjQxNjM1YjU3NmRiN2ViYjZjOGU1YjFhMzMxNzJkMjhmNmE4MWUzMjg3MjkzYzQ3NyJ9fX0=
+
+# Вредина
+vex_head_name: вредины
+vex_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODY5YTdjNmYwYTczNThjNTk0YzI5ZDNkNDJjZjdiNjk2MzhlZjNiNWIzZWMxZjlkMzgxNTBjOGIyYmZmNzgxMyJ9fX0=
+
+# Поборник
+vindicator_head_name: поборника
+vindicator_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTA0YjEwMzUwMWE0NWNiYmZmOWRhMzY4ZWY5ZTFkYjU1OTE2MTU1YTQ0Y2E4ODEyZjg3MWRmZDYxZGI1YWRlIn19fQ==
+
+# v1.12
+
+# Попугаи - 5 (parrot)
+red_parrot_head_name: красного попугая
+red_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWQxYTE2OGJjNzJjYjMxNGY3Yzg2ZmVlZjlkOWJjNzYxMjM2NTI0NGNlNjdmMGExMDRmY2UwNDIwMzQzMGMxZCJ9fX0=
+green_parrot_head_name: салатового попугая
+green_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWZjOWEzYjlkNTg3OWMyMTUwOTg0ZGJmZTU4OGNjMmU2MWZiMWRlMWU2MGZkMmE0NjlmNjlkZDRiNmY2YTk5MyJ9fX0=
+cyan_parrot_head_name: голубого попугая
+cyan_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM2NDcxZjIzNTQ3YjJkYmRmNjAzNDdlYTEyOGY4ZWIyYmFhNmE3OWIwNDAxNzI0ZjIzYmQ0ZTI1NjRhMmI2MSJ9fX0=
+blue_parrot_head_name: тёмно-синего попугая
+blue_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjBlMDNiMTBjMTVlZTU2MDE0MjM4NjdkZmI4YmNiY2JjOTE5Y2E5NmMwZWVhNjMwNzNlYzhlNzk1ZWFiZDA1ZiJ9fX0=
+gray_parrot_head_name: серого попугая
+gray_parrot_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTNjMzQ3MjJhYzY0NDk2YzliODRkMGM1NDAxOWRhYWU2MTg1ZDYwOTQ5OTAxMzNhZDY4MTBlZWEzZDI0MDY3YSJ9fX0=
+
+# v1.13
+
+# Треска
+cod_head_name: трески
+cod_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzg5MmQ3ZGQ2YWFkZjM1Zjg2ZGEyN2ZiNjNkYTRlZGRhMjExZGY5NmQyODI5ZjY5MTQ2MmE0ZmIxY2FiMCJ9fX0=
+
+# Иглобрюх
+pufferfish_head_name: иглобрюха
+pufferfish_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTcxNTI4NzZiYzNhOTZkZDJhMjI5OTI0NWVkYjNiZWVmNjQ3YzhhNTZhYzg4NTNhNjg3YzNlN2I1ZDhiYiJ9fX0=
+
+# Лосось
+salmon_head_name: лосося
+salmon_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGFlYjIxYTI1ZTQ2ODA2Y2U4NTM3ZmJkNjY2ODI4MWNmMTc2Y2VhZmU5NWFmOTBlOTRhNWZkODQ5MjQ4NzgifX19
+
+# Тропическая рыба
+tropical_fish_head_name: тропической рыбы
+tropical_fish_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTc5ZTQ4ZDgxNGFhM2JjOTg0ZThhNmZkNGZiMTcwYmEwYmI0ODkzZjRiYmViZGU1ZmRmM2Y4Zjg3MWNiMjkyZiJ9fX0=
+
+# Черепаха
+turtle_head_name: черепахи
+turtle_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMGE0MDUwZTdhYWNjNDUzOTIwMjY1OGZkYzMzOWRkMTgyZDdlMzIyZjlmYmNjNGQ1Zjk5YjU3MThhIn19fQ==
+
+# Дельфин
+dolphin_head_name: дельфина
+dolphin_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGU5Njg4Yjk1MGQ4ODBiNTViN2FhMmNmY2Q3NmU1YTBmYTk0YWFjNmQxNmY3OGU4MzNmNzQ0M2VhMjlmZWQzIn19fQ==
+
+# Утопленник
+drowned_head_name: утопленника
+drowned_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNmN2NjZjYxZGJjM2Y5ZmU5YTYzMzNjZGUwYzBlMTQzOTllYjJlZWE3MWQzNGNmMjIzYjNhY2UyMjA1MSJ9fX0=
+
+# Фантом
+phantom_head_name: фантома
+phantom_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2U5NTE1M2VjMjMyODRiMjgzZjAwZDE5ZDI5NzU2ZjI0NDMxM2EwNjFiNzBhYzAzYjk3ZDIzNmVlNTdiZDk4MiJ9fX0=
+
+# v1.14
+
+# Лисы - 2 (fox)
+red_fox_head_name: лисицы
+red_fox_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDg5NTRhNDJlNjllMDg4MWFlNmQyNGQ0MjgxNDU5YzE0NGEwZDVhOTY4YWVkMzVkNmQzZDczYTNjNjVkMjZhIn19fQ==
+snow_fox_head_name: песца
+snow_fox_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDE0MzYzNzdlYjRjNGI0ZTM5ZmIwZTFlZDg4OTlmYjYxZWUxODE0YTkxNjliOGQwODcyOWVmMDFkYzg1ZDFiYSJ9fX0=
+
+# Странствующий торговец
+wandering_trader_head_name: странствующего торговца
+wandering_trader_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWYxMzc5YTgyMjkwZDdhYmUxZWZhYWJiYzcwNzEwZmYyZWMwMmRkMzRhZGUzODZiYzAwYzkzMGM0NjFjZjkzMiJ9fX0=
+
+# Ламы странствующего торговца - 4 (trader_llama)
+white_trader_llama_head_name: белой ламы странствующего торговца
+white_trader_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTVhZDZiNjljYzZiNDc2OWQzNTE2YTBjZTk4Yjk5YjJhNWQ0MDZmZWE0OTEyZGVjNTcwZWE0YTRmMmJjYzBmZiJ9fX0=
+creamy_trader_llama_head_name: кремовой ламы странствующего торговца
+creamy_trader_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTYzMDdmNDJmYzg4ZWJjMjExZTA0ZWEyYmI0ZDI0N2I3NDI4YjcxMWRmOWE0ZTBjNmQxYjkyMTU4OWU0NDNhMSJ9fX0=
+brown_trader_llama_head_name: коричневой ламы странствующего торговца
+brown_trader_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWE0ZWVkODU2OTdjNzhmNDYyYzRlYjU2NTNiMDViNzY1NzZjMTE3OGY3MDRmM2M1Njc2ZjUwNWQ4ZjM5ODNiNCJ9fX0=
+gray_trader_llama_head_name: серой ламы странствующего торговца
+gray_trader_llama_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjBmZGZhNjBjNjI0ZmI2NjdjODMxM2IyZmIxZGFiNDBlMGFkMmU2ZTQ2OWI1NjdiZjU5NmFkMjYzOTIzMTljNSJ9fX0=
+
+# Панды - 6 (panda)
+normal_panda_head_name: панды
+normal_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE3OGU4ODBhY2UxYTYzMjJjNDkzMWU1MjY5MzYxM2EyZGViZjI1ZDI4ZDgxOTU4ODY1ZjQ3NDlmYTk0ZmI0MiJ9fX0=
+aggressive_panda_head_name: агрессивной панды
+aggressive_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjUwMjkyMDMxY2JmZWFiYjI1ODRiYjU4YzU0ZmYyY2NhNmVhYjRlZWNhZmI2NmNjZTk3NTA1MzBlZDI4ODIxYiJ9fX0=
+lazy_panda_head_name: ленивой панды
+lazy_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTNlNWQzN2E4NDBkNWJhMWRhZDgzMGFiOGE5OWRiYTFhZjFjZjgwMjNiZjRhMTBjZGEzNzg3NDRiOGUyMzA4OCJ9fX0=
+worried_panda_head_name: беспокойной панды
+worried_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmQ2MmNjYWViNTY0M2UyYmZmOTdiNTNkOTlhMWYzYzQ1MDIwZTc2YjgxMmJlOWUzZmY5MmJhYThkZWY4ZGJmMSJ9fX0=
+playful_panda_head_name: игривой панды
+playful_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTFmZWU1NjEwYTkxZjQxMDYyMTdjMGZmMTQ0YWRjMmI5OTA3ZWMzOWI1NmRkOWM2NmE4YzlmNjY1YTc5YWE5In19fQ==
+weak_panda_head_name: больной панды
+weak_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODMwZDdiOTcxOTJjZDkxOWU0MGJkMjNhMjQxN2E1OWU3OGJhYWUzMWUzMzM2OTdjYzYxZDNmOTU4OTE0OGU1ZCJ9fX0=
+
+# Коричневая панда
+brown_panda_head_name: коричневой панды
+brown_panda_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAyOTM4Y2JjZmNhMjY2ZWE2YTRlMzhhNzQ5NmU5NzAzYTNmMTUwNDI2NjAwNmYzNWFiMzY1MWQxYzFhNTc5MSJ9fX0=
+
+# Разбойник
+pillager_head_name: разбойника
+pillager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmUzOWI0NmY4MWZkNmUxMjYxZTE0ODU4OGNkOWEzOWYxZjA5OWQzMDA1YTExODljN2JmN2IzZjc4MGNkMGU3NyJ9fX0=
+
+# Разоритель
+ravager_head_name: разорителя
+ravager_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2QyMGJmNTJlYzM5MGEwNzk5Mjk5MTg0ZmM2NzhiZjg0Y2Y3MzJiYjFiZDc4ZmQxYzRiNDQxODU4ZjAyMzVhOCJ9fX0=
+
+# v1.15
+
+# Пчёлы - 2
+bee_head_name: пчелы
+bee_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTlhYzE2ZjI5NmI0NjFkMDVlYTA3ODVkNDc3MDMzZTUyNzM1OGI0ZjMwYzI2NmFhMDJmMDIwMTU3ZmZjYTczNiJ9fX0=
+pollinated_bee_head_name: пчелы с пыльцой
+pollinated_bee_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjcyN2QwYWIwM2Y1Y2QwMjJmODcwNWQzZjdmMTMzY2E0OTIwZWFlOGUxZTQ3YjUwNzQ0MzNhMTM3ZTY5MWU0ZSJ9fX0=
+
+# v1.16
+
+# Лавомерка
+strider_head_name: лавомерки
+strider_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDdlNGViMGZiNDg5ZDZmMjUwYzYwN2QyOGQ2NzJmMTI3ZWJhZWRlOGUwMDdmYTZjZDM0ZTJiYmMwYzJmYzMzYSJ9fX0=
+
+# Пиглин и брутальный пиглин — одна голова, два шанса (piglin, piglin_brute)
+piglin_head_name: пиглина
+piglin_head_texture: minecraft:piglin_head
+
+# Зомбифицированный пиглин
+zombified_piglin_head_name: зомбифицированного пиглина
+zombified_piglin_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2VhYmFlY2M1ZmFlNWE4YTQ5Yzg4NjNmZjQ4MzFhYWEyODQxOThmMWEyMzk4ODkwYzc2NWUwYThkZTE4ZGE4YyJ9fX0=
+
+# Хоглин
+hoglin_head_name: хоглина
+hoglin_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWJiOWJjMGYwMWRiZDc2MmEwOGQ5ZTc3YzA4MDY5ZWQ3Yzk1MzY0YWEzMGNhMTA3MjIwODU2MWI3MzBlOGQ3NSJ9fX0=
+
+# Зоглин
+zoglin_head_name: зоглина
+zoglin_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2M4YzdjNWQwNTU2Y2Q2NjI5NzE2ZTM5MTg4YjIxZTdjMDQ3NzQ3OWYyNDI1ODdiZjE5ZTBiYzc2YjMyMjU1MSJ9fX0=
+
+# v1.17
+
+# Аксолотли - 4 (axolotl)
+lucy_axolotl_head_name: аксолотля лейкиста
+lucy_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWMxMzhmNDAxYzY3ZmMyZTFlMzg3ZDljOTBhOTY5MTc3MmVlNDg2ZThkZGJmMmVkMzc1ZmM4MzQ4NzQ2ZjkzNiJ9fX0=
+wild_axolotl_head_name: дикого аксолотля
+wild_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGQ3ZWZlMDIwMTJjZjMxYWUyNzA4ZTdkN2RmMDc5NzI2NTc1YzdlZTg1MDQzMjgxNzVmZTU0NDcwODE4N2RjZSJ9fX0=
+gold_axolotl_head_name: золотого аксолотля
+gold_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2Y4MGNjMTQ5MmU0NDY2OGNjY2RiNDAxNzhjM2E2Njg5ZThkZmMwZDIzNGU5ODU1M2ZiN2RlYmMyNmZjYWVhYyJ9fX0=
+cyan_axolotl_head_name: голубого аксолотля
+cyan_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTFjMmQwYzNiOTZhZDQ1YjQ2NjM4OGUwMjhiMjQ3YWFmZTM2YjI2YjEyYzQxMWVjYjcyZTliNTBlYTIxZTUyYyJ9fX0=
+
+# Синий аксолотль
+blue_axolotl_head_name: синего аксолотля
+blue_axolotl_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTljOTJlNWJmMzk0ZTY0NWVkN2Y4NDEyMmFlZmIyYjc2NzJlMmFjMDU2NzIyY2QxYmFkMjFmMWYxOTk2OWQzOSJ9fX0=
+
+# Светящийся спрут
+glow_squid_head_name: светящегося спрута
+glow_squid_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTczMjdlZTExODEyYjc2NGM3YWRlNzBiMjgyY2NlNGM1OGU2MzViMjAxNTI0NDA4MWQxNDkwNTQzZGE3MjgwZSJ9fX0=
+
+# Козы - 8
+goat_head_name: козы
+goat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY2MjMzNmQ4YWUwOTI0MDdlNThmN2NjODBkMjBmMjBlNzY1MDM1N2E0NTRjZTE2ZTMzMDc2MTlhMDExMDY0OCJ9fX0=
+goat_left_head_name: козы без правого рога
+goat_left_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTYxYjhhYjhkMmRhODFiMzBhMGEwNmRjNDA1M2EwMWM5Y2ZjMTk5MTJhZGQ2MTgzZDkwYWE1ZmMzOGRlZDMyYiJ9fX0=
+goat_right_head_name: козы без левого рога
+goat_right_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWY2MzQ4Mjk5YTU2MDM1MzIxMDIzMGIzMTNlODUzNGU5NWYyOTFkNDZhMjFjNTg1NjJiMTFhMTU4N2EzZjFhZSJ9fX0=
+goat_none_head_name: козы без рогов
+goat_none_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWU3NDFiYzMwMzFiODNjMDc0YTRjN2I1NDQ5ZGI0M2U5YTIyMTkwMjQxYTlhNTc1NjRmODM3M2M2NTMyNjRlMCJ9fX0=
+screaming_goat_head_name: кричащей козы
+screaming_goat_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmZlMDAyOGQzOWM5Y2ViYTNjZTU0NTA0ZWU1MzJhNzg3YTExNTI3NjI1MTk0ZDgxZjgyNDE0NDYxOTc1Zjc0MCJ9fX0=
+screaming_goat_left_head_name: кричащей козы без правого рога
+screaming_goat_left_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNiYTgwOTNkMjI2ODhmM2I5ODE4NjVlMGZkMjk2OTIyYWQ1OTdiOWJmNWE1NWVmMjBhYzk0OTVkZDBmNjJlOCJ9fX0=
+screaming_goat_right_head_name: кричащей козы без левого рога
+screaming_goat_right_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjhkNWUyZjdkNzJjODg2ZWM1Mjg0MjU1ODk4YjlmOWZiNWE5N2Y2YzVlNzQwZWVhNWZiZWQ5ZGUzY2NlN2I2NiJ9fX0=
+screaming_goat_none_head_name: кричащей козы без рогов
+screaming_goat_none_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTQ2MTI1NjYwZmYwNzUwYTU0ODdiNDc0NmE1ZmEyNWQ5MWFhMzhhZjYxNDdjYjYyNWQ4ZDZiNGZmZmUzZmM5NSJ9fX0=
+
+# v1.19
+
+# Тихоня
+allay_head_name: тихони
+allay_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTUwMjk0YTE3NDczMTBmMTA0MTI0YzYzNzNjYzYzOWI3MTJiYWE1N2I3ZDkyNjI5N2I2NDUxODhiN2JiOWFiOSJ9fX0=
+
+# Лягушки - 3 (frog)
+temperate_frog_head_name: лягушки
+temperate_frog_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWYzZTI5ZGQ5NDdhMTc3ODk1ZjYxMjFkMjMzMWI2NWFjM2Y4OTZmZGE0YmRkMTE1MTQ5MWU0MGI4MDQ5NTJhNyJ9fX0=
+warm_frog_head_name: тропической лягушки
+warm_frog_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWU5MzEyYjViMmJhYjlhZDUxZWE0YjZhNDA3ZDZkMzkwYmI1MDQzNDA4NzU3Yjk3NmE3NTU2ODk4YWM0M2RlMCJ9fX0=
+cold_frog_head_name: снежной лягушки
+cold_frog_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjdiY2NjYzEyNWE0MTEwNDM0YTg1YzQwYWRhMDM5ZDA1MGYxNGVmN2RiMzRhMzQ0NDA2NzMxMGY4Y2U2OTYwNiJ9fX0=
+
+# Головастик
+tadpole_head_name: головастика
+tadpole_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjIzZWJmMjZiN2E0NDFlMTBhODZmYjVjMmE1ZjNiNTE5MjU4YTVjNWRkZGQ2YTFhNzU1NDlmNTE3MzMyODE1YiJ9fX0=
+
+# Хранитель
+warden_head_name: хранителя
+warden_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzZmNzQzNjFmYjAwNDkwYTBhOThlZWI4MTQ1NDRlY2RkNzc1Y2I1NTYzM2RiYjExNGU2MGQyNzAwNGNiMTAyMCJ9fX0=
+
+# v1.20
+
+# Верблюд
+camel_head_name: верблюда
+camel_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmE0Yzk1YmZhMGI2MTcyMjI1NTM4OTE0MWI1MDVjZjFhMzhiYWQ5YjBlZjU0M2RlNjE5ZjBjYzkyMjFlZDk3NCJ9fX0=
+
+# Нюхач
+sniffer_head_name: нюхача
+sniffer_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmU1YTgzNDFjNDc4YTEzNDMwMjk4MWU2YTc3NThlYTRlY2ZkOGQ2MmEwZGY0MDY3ODk3ZTc1NTAyZjliMjVkZSJ9fX0=
+
+# v1.20.5
+
+# Броненосец
+armadillo_head_name: броненосца
+armadillo_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDA0ZDkxNjRlOGY3NmRjZGRlNWY4ZDEwZmY2N2RlYjJkNjU4YTYwMDhkMjNjNDRmYjJmODQ0ZTA4NTkxYzAxZCJ9fX0=
+
+# v1.21
+
+# Болотник
+bogged_head_name: болотника
+bogged_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTNiOTAwM2JhMmQwNTU2MmM3NTExOWI4YTYyMTg1YzY3MTMwZTkyODJmN2FjYmFjNGJjMjgyNGMyMWViOTVkOSJ9fX0=
+
+# Вихрь
+breeze_head_name: вихря
+breeze_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI3NTcyOGFmN2U2YTI5Yzg4MTI1YjY3NWEzOWQ4OGFlOTkxOWJiNjFmZGMyMDAzMzdmZWQ2YWIwYzQ5ZDY1YyJ9fX0=
+
+# v1.21.6
+
+# Счастливый гаст
+happy_ghast_head_name: счастливого гаста
+happy_ghast_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTFhMzZjYjkzZDAxNjc1YzQ2MjJkZDVjOGQ4NzIxMTA5MTFlYzEyYzM3MmU4OWFmYThiYTAzODYyODY3ZjZmYiJ9fX0=
+
+# Гастёнок
+ghastling_head_name: гастёнка
+ghastling_head_texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWZmNjAzYjRhZjIxZTMyYjU4NGM1NTgyM2JmNDUxN2ZhZDM4MWE0Nzg0MTdkMTEzYmM2MWFlMmM5ZWNiYTAyMCJ9fX0=

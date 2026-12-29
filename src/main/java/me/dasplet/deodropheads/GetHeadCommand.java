@@ -9,32 +9,34 @@ import org.jetbrains.annotations.NotNull;
 
 final class GetHeadCommand implements CommandExecutor {
 
-    private final HeadManager heads;
+    private final HeadFactory headFactory;
+    private final ConfigManager configManager;
 
-    GetHeadCommand(HeadManager heads) {
-        this.heads = heads;
+    GetHeadCommand(HeadFactory headFactory, ConfigManager configManager) {
+        this.headFactory = headFactory;
+        this.configManager = configManager;
     }
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label,
                              @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(heads.text("message_not_player"));
+            sender.sendMessage(configManager.text("message_not_player"));
         } else if (!player.isOp()) {
-            player.sendMessage(heads.text("message_not_permission"));
+            player.sendMessage(configManager.text("message_not_permission"));
         } else if (args.length == 0) {
-            player.sendMessage(heads.text("message_gethead_usage"));
-        } else if (!heads.hasHead(args[0])) {
-            player.sendMessage(heads.text("message_gethead_missing_head"));
+            player.sendMessage(configManager.text("message_gethead_missing_tag"));
+        } else if (!configManager.hasHead(args[0])) {
+            player.sendMessage(configManager.text("message_gethead_missing_head"));
         } else {
-            giveHead(player, heads.createHeadItem(args[0]));
+            giveHead(player, headFactory.createHeadItem(args[0]));
         }
         return true;
     }
 
     private void giveHead(Player player, ItemStack head) {
-        for (ItemStack leftover : player.getInventory().addItem(head).values()) {
-            player.getWorld().dropItem(player.getLocation(), leftover);
+        if (!player.getInventory().addItem(head).isEmpty()) {
+            player.sendMessage(configManager.text("message_gethead_inventory_full"));
         }
     }
 }

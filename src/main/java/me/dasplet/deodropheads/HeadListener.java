@@ -53,15 +53,17 @@ final class HeadListener implements Listener {
 
     private static final String RARE_WITHER = "rare_wither";
 
-    private final HeadManager heads;
+    private final HeadFactory headFactory;
+    private final ConfigManager configManager;
 
-    HeadListener(HeadManager heads) {
-        this.heads = heads;
+    HeadListener(HeadFactory headFactory, ConfigManager configManager) {
+        this.headFactory = headFactory;
+        this.configManager = configManager;
     }
 
     // У разных вариантов моба может быть общий шанс или общая текстура.
-    private record Drop(String chanceTag, String textureTag) {
-        Drop(String tag) {
+    private record HeadDrop(String chanceTag, String headTag) {
+        HeadDrop(String tag) {
             this(tag, tag);
         }
     }
@@ -74,9 +76,9 @@ final class HeadListener implements Listener {
 
         if (entity instanceof Player player) {
             // На головы игроков «Добыча» не влияет.
-            if (ThreadLocalRandom.current().nextDouble() <= heads.calculateDropChance("player", 0)) {
-                event.getDrops().add(heads.createPlayerHead(player));
-                triumphOfDropHead(killer, player.getName(), false);
+            if (ThreadLocalRandom.current().nextDouble() < configManager.calculateDropChance("player", 0)) {
+                event.getDrops().add(headFactory.createPlayerHead(player));
+                showDropNotification(killer, player.getName(), false);
             }
             return;
         }
@@ -84,84 +86,90 @@ final class HeadListener implements Listener {
         if (entity.getType() == EntityType.WITHER_SKELETON) {
             // За выпадение черепа отвечает сама игра.
             if (event.getDrops().stream().anyMatch(item -> item.getType() == Material.WITHER_SKELETON_SKULL)) {
-                triumphOfDropHead(killer, heads.headName("wither_skeleton"), false);
+                showDropNotification(killer, configManager.headName("wither_skeleton"), false);
             }
             return;
         }
 
-        if (entity instanceof Cat && heads.isCatKillMessageEnabled()) {
-            killer.sendMessage(heads.text("message_cat_kill").replace("{player}", killer.getName()));
+        if (entity instanceof Cat && configManager.isCatKillMessageEnabled()) {
+            String message = configManager.text("message_cat_kill").replace("{player}", killer.getName());
+            killer.getServer().getOnlinePlayers().forEach(player -> player.sendMessage(message));
         }
 
-        Drop drop = selectDrop(entity);
-        if (drop == null || !heads.hasHead(drop.textureTag())) { return; }
+        HeadDrop drop = selectDrop(entity);
+        if (drop == null) { return; }
 
-        int lootLevel = killer.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING);
-        String tag = rollDrop(drop, lootLevel, ThreadLocalRandom.current().nextDouble());
+        int lootingLevel = killer.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING);
+        String tag = rollDrop(drop, lootingLevel, ThreadLocalRandom.current().nextDouble());
         if (tag == null) { return; }
 
-        event.getDrops().add(heads.createHeadItem(tag));
-        triumphOfDropHead(killer, heads.headName(tag), tag.equals(RARE_WITHER));
+        event.getDrops().add(headFactory.createHeadItem(tag));
+        showDropNotification(killer, configManager.headName(tag), tag.equals(RARE_WITHER));
     }
 
-    private String rollDrop(Drop drop, int lootLevel, double roll) {
-        // Редкая голова входит в общий шанс Визера. Обе границы проверяем одним броском.
-        if (drop.chanceTag().equals("wither") && roll <= heads.calculateDropChance(RARE_WITHER, lootLevel)) {
-            return RARE_WITHER;
+    private String rollDrop(HeadDrop drop, int lootingLevel, double roll) {
+        boolean available = configManager.hasHeadOrWarn(drop.headTag());
+        double chance = available ? configManager.calculateDropChance(drop.chanceTag(), lootingLevel) : 0;
+        if (!drop.chanceTag().equals("wither")) {
+            return roll < chance ? drop.headTag() : null;
         }
-        return roll <= heads.calculateDropChance(drop.chanceTag(), lootLevel) ? drop.textureTag() : null;
+
+        // Один бросок, два отдельных диапазона. При сумме выше 100% сохраняем соотношение шансов.
+        double rareChance = configManager.hasHeadOrWarn(RARE_WITHER)
+            ? configManager.calculateDropChance(RARE_WITHER, lootingLevel) : 0;
+        double total = chance + rareChance;
+        double point = roll * Math.max(1, total);
+        if (point < rareChance) { return RARE_WITHER; }
+        return point < total ? drop.headTag() : null;
     }
 
-    private Drop selectDrop(LivingEntity entity) {
+    private HeadDrop selectDrop(LivingEntity entity) {
         EntityType type = entity.getType();
         if (entity instanceof Ageable ageable && !ageable.isAdult()) {
-            return type == EntityType.HAPPY_GHAST ? new Drop("ghastling") : null;
+            return type == EntityType.HAPPY_GHAST ? new HeadDrop("ghastling") : null;
         }
 
         return switch (type) {
-            case PIG -> variant("pig", ((Pig) entity).getVariant(), "temperate");
-            case COW -> variant("cow", ((Cow) entity).getVariant(), "temperate");
-            case CHICKEN -> variant("chicken", ((Chicken) entity).getVariant(), "temperate");
+            case PIG -> variantDrop("pig", ((Pig) entity).getVariant());
+            case COW -> variantDrop("cow", ((Cow) entity).getVariant());
+            case CHICKEN -> variantDrop("chicken", ((Chicken) entity).getVariant());
             case SHEEP -> {
                 Sheep sheep = (Sheep) entity;
-                if (sheep.getName().equals("jeb_")) { yield new Drop("jeb_sheep"); }
-                yield sheep.getColor() == null ? null : variant("sheep", sheep.getColor());
+                if (sheep.getName().equals("jeb_")) { yield new HeadDrop("jeb_sheep"); }
+                yield sheep.getColor() == null ? null : variantDrop("sheep", sheep.getColor());
             }
-            case CREEPER -> new Drop(((Creeper) entity).isPowered() ? "powered_creeper" : "creeper");
-            case SLIME, MAGMA_CUBE -> ((AbstractCubeMob) entity).getSize() == 1 ? new Drop(id(type)) : null;
-            case WOLF -> {
-                String tag = ((Wolf) entity).getVariant().key().value() + "_wolf";
-                yield new Drop(heads.hasHead(tag) ? tag : "pale_wolf");
-            }
-            case MOOSHROOM -> new Drop(id(((MushroomCow) entity).getVariant()) + "_mooshroom");
-            case SNOW_GOLEM -> new Drop(((Snowman) entity).isDerp() ? "snowman" : "snow_golem");
-            case CAT -> variant("cat", ((Cat) entity).getCatType(), null);
+            case CREEPER -> new HeadDrop(((Creeper) entity).isPowered() ? "powered_creeper" : "creeper");
+            case SLIME, MAGMA_CUBE -> ((AbstractCubeMob) entity).getSize() == 1 ? new HeadDrop(enumId(type)) : null;
+            case WOLF -> new HeadDrop(ConfigManager.variantId(((Wolf) entity).getVariant()) + "_wolf");
+            case MOOSHROOM -> new HeadDrop(enumId(((MushroomCow) entity).getVariant()) + "_mooshroom");
+            case SNOW_GOLEM -> new HeadDrop(((Snowman) entity).isDerp() ? "snowman" : "snow_golem");
+            case CAT -> variantDrop("cat", ((Cat) entity).getCatType());
             case HORSE -> {
                 Horse horse = (Horse) entity;
-                yield new Drop("horse", id(horse.getColor()) + "_" + id(horse.getStyle()) + "_horse");
+                yield new HeadDrop("horse", enumId(horse.getColor()) + "_" + enumId(horse.getStyle()) + "_horse");
             }
             case RABBIT -> {
                 Rabbit rabbit = (Rabbit) entity;
-                if (rabbit.getName().equals("Toast")) { yield new Drop("toast_rabbit"); }
+                if (rabbit.getName().equals("Toast")) { yield new HeadDrop("toast_rabbit"); }
                 Rabbit.Type rabbitType = rabbit.getRabbitType();
                 yield rabbitType == Rabbit.Type.THE_KILLER_BUNNY
-                    ? new Drop("killer_bunny") : variant("rabbit", rabbitType);
+                    ? new HeadDrop("killer_bunny") : variantDrop("rabbit", rabbitType);
             }
-            case LLAMA, TRADER_LLAMA -> variant(id(type), ((Llama) entity).getColor());
-            case PARROT -> variant("parrot", ((Parrot) entity).getVariant());
-            case FOX -> variant("fox", ((Fox) entity).getFoxType());
+            case LLAMA, TRADER_LLAMA -> variantDrop(enumId(type), ((Llama) entity).getColor());
+            case PARROT -> variantDrop("parrot", ((Parrot) entity).getVariant());
+            case FOX -> variantDrop("fox", ((Fox) entity).getFoxType());
             case PANDA -> {
                 Panda.Gene gene = ((Panda) entity).getCombinedGene();
-                yield gene == Panda.Gene.BROWN ? new Drop("brown_panda") : variant("panda", gene);
+                yield gene == Panda.Gene.BROWN ? new HeadDrop("brown_panda") : variantDrop("panda", gene);
             }
-            case BEE -> new Drop(((Bee) entity).hasNectar() ? "pollinated_bee" : "bee");
-            case PIGLIN_BRUTE -> new Drop("piglin_brute", "piglin");
+            case BEE -> new HeadDrop(((Bee) entity).hasNectar() ? "pollinated_bee" : "bee");
+            case PIGLIN_BRUTE -> new HeadDrop("piglin_brute", "piglin");
             case AXOLOTL -> {
                 Axolotl.Variant color = ((Axolotl) entity).getVariant();
-                yield color == Axolotl.Variant.BLUE ? new Drop("blue_axolotl") : variant("axolotl", color);
+                yield color == Axolotl.Variant.BLUE ? new HeadDrop("blue_axolotl") : variantDrop("axolotl", color);
             }
-            case GOAT -> new Drop(goatTag((Goat) entity));
-            case FROG -> variant("frog", ((Frog) entity).getVariant(), null);
+            case GOAT -> new HeadDrop(goatTag((Goat) entity));
+            case FROG -> variantDrop("frog", ((Frog) entity).getVariant());
             case VILLAGER -> {
                 Villager villager = (Villager) entity;
                 yield villagerDrop("villager", villager.getVillagerType(), villager.getProfession());
@@ -172,30 +180,30 @@ final class HeadListener implements Listener {
             }
             // У обычных мобов тип сущности совпадает с тегами шанса и текстуры.
             default -> {
-                String tag = id(type);
-                yield heads.hasDrop(tag) ? new Drop(tag) : null;
+                String tag = enumId(type);
+                yield configManager.hasDrop(tag) ? new HeadDrop(tag) : null;
             }
         };
     }
 
-    private static String id(Enum<?> value) {
+    // Если Minecraft или Paper переименует тип или значение enum, сохраните прежний тег головы.
+    // Добавьте явное соответствие с комментарием о версии. Для ключей реестров см. ConfigManager.variantId.
+    private static String enumId(Enum<?> value) {
         return value.name().toLowerCase(Locale.ROOT);
     }
 
-    private Drop variant(String mob, Enum<?> variant) {
-        return new Drop(mob, id(variant) + "_" + mob);
+    private HeadDrop variantDrop(String mob, Enum<?> variant) {
+        return new HeadDrop(mob, enumId(variant) + "_" + mob);
     }
 
-    private Drop variant(String mob, Keyed variant, String fallback) {
-        String tag = variant.key().value() + "_" + mob;
-        if (heads.hasHead(tag)) { return new Drop(mob, tag); }
-        return fallback == null ? null : new Drop(mob, fallback + "_" + mob);
+    private HeadDrop variantDrop(String mob, Keyed variant) {
+        return new HeadDrop(mob, ConfigManager.variantId(variant) + "_" + mob);
     }
 
-    private Drop villagerDrop(String mob, Villager.Type type, Villager.Profession profession) {
+    private HeadDrop villagerDrop(String mob, Villager.Type type, Villager.Profession profession) {
         if (profession == null) { return null; }
-        String tag = type.key().value() + "_" + profession.key().value() + "_" + mob;
-        return heads.hasHead(tag) ? new Drop(mob, tag) : null;
+        String tag = ConfigManager.variantId(type) + "_" + ConfigManager.variantId(profession) + "_" + mob;
+        return new HeadDrop(mob, tag);
     }
 
     private String goatTag(Goat goat) {
@@ -204,21 +212,21 @@ final class HeadListener implements Listener {
         return goat.hasRightHorn() ? tag + "_right" : tag + "_none";
     }
 
-    private void triumphOfDropHead(Player player, String headName, boolean rare) {
-        Sound sound = rare ? Sound.UI_TOAST_CHALLENGE_COMPLETE : Sound.ENTITY_PLAYER_LEVELUP;
-        String prefix = rare ? "message_rare_drop_head_" : "message_drop_head_";
+    private void showDropNotification(Player player, String headName, boolean isRare) {
+        Sound sound = isRare ? Sound.UI_TOAST_CHALLENGE_COMPLETE : Sound.ENTITY_PLAYER_LEVELUP;
+        String prefix = isRare ? "message_rare_drop_head_" : "message_drop_head_";
         LegacyComponentSerializer legacy = LegacyComponentSerializer.legacySection();
 
         player.playSound(player.getLocation(), sound, 0.7f, 1.0f);
         player.showTitle(Title.title(
-            legacy.deserialize(heads.text(prefix + "title_header")),
-            legacy.deserialize(heads.text(prefix + "text_prefix") + " " + headName),
+            legacy.deserialize(configManager.text(prefix + "title_header")),
+            legacy.deserialize(configManager.text(prefix + "text_prefix") + " " + headName),
             Title.Times.times(Ticks.duration(10), Ticks.duration(50), Ticks.duration(20))
         ));
     }
 
     @EventHandler
-    public void onBlockDrop(BlockDropItemEvent event) {
+    public void onBlockDropItem(BlockDropItemEvent event) {
         Material type = event.getBlockState().getType();
         if (type != Material.PLAYER_HEAD && type != Material.PLAYER_WALL_HEAD) { return; }
 
@@ -231,7 +239,7 @@ final class HeadListener implements Listener {
             .filter(property -> property.getName().equals("textures"))
             .map(ProfileProperty::getValue)
             .findFirst()
-            .map(heads::nameByTexture)
+            .map(configManager::findNameByTexture)
             .orElse(null);
         if (name == null) { return; }
 
@@ -239,7 +247,7 @@ final class HeadListener implements Listener {
             ItemStack stack = item.getItemStack();
             if (stack.getType() == Material.PLAYER_HEAD) {
                 SkullMeta meta = (SkullMeta) stack.getItemMeta();
-                meta.itemName(heads.itemName(name));
+                meta.itemName(headFactory.formatHeadName(name));
                 stack.setItemMeta(meta);
             }
         }

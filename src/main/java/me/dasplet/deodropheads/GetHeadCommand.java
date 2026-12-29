@@ -4,6 +4,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 final class GetHeadCommand implements CommandExecutor {
@@ -26,8 +27,14 @@ final class GetHeadCommand implements CommandExecutor {
         } else if (!heads.hasHead(args[0])) {
             player.sendMessage(heads.text("message_gethead_missing_head"));
         } else {
-            player.getInventory().addItem(heads.createHeadItem(args[0]));
+            giveHead(player, heads.createHeadItem(args[0]));
         }
         return true;
+    }
+
+    private void giveHead(Player player, ItemStack head) {
+        for (ItemStack leftover : player.getInventory().addItem(head).values()) {
+            player.getWorld().dropItem(player.getLocation(), leftover);
+        }
     }
 }

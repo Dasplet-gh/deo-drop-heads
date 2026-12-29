@@ -123,7 +123,7 @@ final class HeadListener implements Listener {
     private HeadDrop selectDrop(LivingEntity entity) {
         EntityType type = entity.getType();
         if (entity instanceof Ageable ageable && !ageable.isAdult()) {
-            return type == EntityType.HAPPY_GHAST ? new HeadDrop("ghastling") : null;
+            return type == EntityType.HAPPY_GHAST ? variantDrop("happy_ghast", "ghastling") : null;
         }
 
         return switch (type) {
@@ -132,40 +132,34 @@ final class HeadListener implements Listener {
             case CHICKEN -> variantDrop("chicken", ((Chicken) entity).getVariant());
             case SHEEP -> {
                 Sheep sheep = (Sheep) entity;
-                if (sheep.getName().equals("jeb_")) { yield new HeadDrop("jeb_sheep"); }
+                if (sheep.getName().equals("jeb_")) { yield variantDrop("sheep", "jeb_sheep"); }
                 yield sheep.getColor() == null ? null : variantDrop("sheep", sheep.getColor());
             }
-            case CREEPER -> new HeadDrop(((Creeper) entity).isPowered() ? "powered_creeper" : "creeper");
+            case CREEPER -> variantDrop("creeper", ((Creeper) entity).isPowered() ? "powered_creeper" : "creeper");
             case SLIME, MAGMA_CUBE -> ((AbstractCubeMob) entity).getSize() == 1 ? new HeadDrop(enumId(type)) : null;
-            case WOLF -> new HeadDrop(ConfigManager.variantId(((Wolf) entity).getVariant()) + "_wolf");
-            case MOOSHROOM -> new HeadDrop(enumId(((MushroomCow) entity).getVariant()) + "_mooshroom");
-            case SNOW_GOLEM -> new HeadDrop(((Snowman) entity).isDerp() ? "snowman" : "snow_golem");
+            case WOLF -> variantDrop("wolf", ((Wolf) entity).getVariant());
+            case MOOSHROOM -> variantDrop("mooshroom", ((MushroomCow) entity).getVariant());
+            case SNOW_GOLEM -> variantDrop("snow_golem", ((Snowman) entity).isDerp() ? "snowman" : "snow_golem");
             case CAT -> variantDrop("cat", ((Cat) entity).getCatType());
             case HORSE -> {
                 Horse horse = (Horse) entity;
-                yield new HeadDrop("horse", enumId(horse.getColor()) + "_" + enumId(horse.getStyle()) + "_horse");
+                yield variantDrop("horse", enumId(horse.getColor()) + "_" + enumId(horse.getStyle()) + "_horse");
             }
             case RABBIT -> {
                 Rabbit rabbit = (Rabbit) entity;
-                if (rabbit.getName().equals("Toast")) { yield new HeadDrop("toast_rabbit"); }
+                if (rabbit.getName().equals("Toast")) { yield variantDrop("rabbit", "toast_rabbit"); }
                 Rabbit.Type rabbitType = rabbit.getRabbitType();
                 yield rabbitType == Rabbit.Type.THE_KILLER_BUNNY
-                    ? new HeadDrop("killer_bunny") : variantDrop("rabbit", rabbitType);
+                    ? variantDrop("rabbit", "killer_bunny") : variantDrop("rabbit", rabbitType);
             }
             case LLAMA, TRADER_LLAMA -> variantDrop(enumId(type), ((Llama) entity).getColor());
             case PARROT -> variantDrop("parrot", ((Parrot) entity).getVariant());
             case FOX -> variantDrop("fox", ((Fox) entity).getFoxType());
-            case PANDA -> {
-                Panda.Gene gene = ((Panda) entity).getCombinedGene();
-                yield gene == Panda.Gene.BROWN ? new HeadDrop("brown_panda") : variantDrop("panda", gene);
-            }
-            case BEE -> new HeadDrop(((Bee) entity).hasNectar() ? "pollinated_bee" : "bee");
+            case PANDA -> variantDrop("panda", ((Panda) entity).getCombinedGene());
+            case BEE -> variantDrop("bee", ((Bee) entity).hasNectar() ? "pollinated_bee" : "bee");
             case PIGLIN_BRUTE -> new HeadDrop("piglin_brute", "piglin");
-            case AXOLOTL -> {
-                Axolotl.Variant color = ((Axolotl) entity).getVariant();
-                yield color == Axolotl.Variant.BLUE ? new HeadDrop("blue_axolotl") : variantDrop("axolotl", color);
-            }
-            case GOAT -> new HeadDrop(goatTag((Goat) entity));
+            case AXOLOTL -> variantDrop("axolotl", ((Axolotl) entity).getVariant());
+            case GOAT -> variantDrop("goat", goatTag((Goat) entity));
             case FROG -> variantDrop("frog", ((Frog) entity).getVariant());
             case VILLAGER -> {
                 Villager villager = (Villager) entity;
@@ -189,18 +183,22 @@ final class HeadListener implements Listener {
         return value.name().toLowerCase(Locale.ROOT);
     }
 
+    private HeadDrop variantDrop(String mob, String tag) {
+        return new HeadDrop(configManager.chanceTag(mob, tag), tag);
+    }
+
     private HeadDrop variantDrop(String mob, Enum<?> variant) {
-        return new HeadDrop(mob, enumId(variant) + "_" + mob);
+        return variantDrop(mob, enumId(variant) + "_" + mob);
     }
 
     private HeadDrop variantDrop(String mob, Keyed variant) {
-        return new HeadDrop(mob, ConfigManager.variantId(variant) + "_" + mob);
+        return variantDrop(mob, ConfigManager.variantId(variant) + "_" + mob);
     }
 
     private HeadDrop villagerDrop(String mob, Villager.Type type, Villager.Profession profession) {
         if (profession == null) { return null; }
         String tag = ConfigManager.variantId(type) + "_" + ConfigManager.variantId(profession) + "_" + mob;
-        return new HeadDrop(mob, tag);
+        return variantDrop(mob, tag);
     }
 
     private String goatTag(Goat goat) {

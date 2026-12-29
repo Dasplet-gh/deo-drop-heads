@@ -25,6 +25,7 @@ import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.error.YAMLException;
 import org.yaml.snakeyaml.nodes.MappingNode;
 import org.yaml.snakeyaml.nodes.ScalarNode;
+import org.yaml.snakeyaml.nodes.Tag;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -42,6 +43,8 @@ final class ConfigManager {
     private static final String TAG_SUFFIX_HEAD_DROP_CHANCE = "_head_drop_chance";
     private static final String TAG_SUFFIX_HEAD_NAME = "_head_name";
     private static final String TAG_SUFFIX_HEAD_TEXTURE = "_head_texture";
+    // В стандартном конфиге этим мобам заданы только индивидуальные шансы.
+    private static final Set<String> OPTIONAL_GROUPS = Set.of("wolf", "mooshroom");
     private static final Gson GSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
     private static final Pattern SKIN_URL =
         Pattern.compile("https?://textures\\.minecraft\\.net/texture/[a-fA-F0-9]{1,64}");
@@ -53,12 +56,16 @@ final class ConfigManager {
         "В config.yml не удалось прочитать ни одного параметра. Используются настройки из JAR.";
     private static final String DUPLICATE_KEY =
         "Повтор %s в config.yml на строке %d. Paper учитывает последнее значение.";
-    private static final String DUPLICATE_CHECK_FAILED = "Не удалось проверить повторы ключей в config.yml.";
+    private static final String EMPTY_CHANCE =
+        "У %s на строке %d нет значения. Paper считает параметр отсутствующим. Для отключения выпадения укажите 0.";
+    private static final String KEY_CHECK_FAILED = "Не удалось проверить ключи в config.yml.";
     private static final String MISSING_KEY = "В config.yml отсутствует параметр %s.";
     private static final String UNKNOWN_KEY = "Неизвестный параметр %s в config.yml.";
     private static final String INVALID_TAG = "Недопустимый тег в %s. Используйте строчные латинские буквы, цифры и _.";
     private static final String ORPHAN_CHANCE = "Для %s нет соответствующей текстуры.";
-    private static final String UNUSED_CHANCE = "Для %s нет соответствующего типа сущности.";
+    private static final String UNUSED_CHANCE = "Для %s нет соответствующего моба или разновидности.";
+    private static final String NO_CHANCE = "Нет шанса для %s и общего шанса для %s. Выпадение пропущено.";
+    private static final String DISABLED_DROP = "Выпадение отключено.";
     private static final String INVALID_NUMBER =
         "Недопустимое значение %s. Шанс — число от 0 до 1, множитель — число от 0 и выше.";
     private static final String INVALID_BOOLEAN = "В %s ожидается true или false.";
@@ -79,6 +86,7 @@ final class ConfigManager {
     private final Map<UUID, String> headNamesByProfileId = new HashMap<>();
     private final Consumer<String> logWarning;
     private final Set<String> disabledTags = new LinkedHashSet<>();
+    private final Set<String> missingChances = new LinkedHashSet<>();
     private int warningCount;
 
     ConfigManager(FileConfiguration source, Consumer<String> logWarning) {
@@ -106,8 +114,10 @@ final class ConfigManager {
         for (String key : keys) {
             if (!key.endsWith(TAG_SUFFIX_HEAD_TEXTURE)) { continue; }
             String tag = key.substring(0, key.length() - TAG_SUFFIX_HEAD_TEXTURE.length());
-            if (hasHead(tag) && !itemTypes.containsKey(tag)) {
-                headNamesByProfileId.put(headProfileId(tag), headName(tag));
+            if (!hasHead(tag)) { continue; }
+            if (!itemTypes.containsKey(tag)) { headNamesByProfileId.put(headProfileId(tag), headName(tag)); }
+            for (String mob : OPTIONAL_GROUPS) {
+                if (tag.endsWith("_" + mob)) { chanceTag(mob, tag); }
             }
         }
     }
@@ -115,7 +125,10 @@ final class ConfigManager {
     private void loadSetting(String key, Object value, Object fallback, Set<String> keys) {
         String suffix = findHeadSuffix(key);
         String tag = suffix == null ? null : key.substring(0, key.length() - suffix.length());
-        boolean isHeadSetting = tag != null && !TAG_SUFFIX_HEAD_DROP_CHANCE.equals(suffix);
+        boolean isChance = TAG_SUFFIX_HEAD_DROP_CHANCE.equals(suffix);
+        boolean isHeadSetting = tag != null && !isChance;
+        // Удалённый шанс разновидности наследует общий. У редкой головы визера свой обязательный шанс.
+        if (isChance && value == null && !tag.equals("rare_wither") && !isEntityTag(tag)) { return; }
         if (fallback == null) {
             if (tag == null) {
                 warn(UNKNOWN_KEY, key, IGNORED);
@@ -134,10 +147,10 @@ final class ConfigManager {
                     warn(MISSING_KEY, pairedKey, DISABLED_HEAD);
                     return;
                 }
-            } else if (!keys.contains(tag + TAG_SUFFIX_HEAD_TEXTURE)) {
+            } else if (!OPTIONAL_GROUPS.contains(tag) && !keys.contains(tag + TAG_SUFFIX_HEAD_TEXTURE)) {
                 warn(ORPHAN_CHANCE, key, IGNORED);
                 return;
-            } else if (!isEntityTag(tag)) {
+            } else if (!isEntityTag(tag) && !isVariantTag(tag, keys)) {
                 warn(UNUSED_CHANCE, key, IGNORED);
                 return;
             }
@@ -149,6 +162,10 @@ final class ConfigManager {
         } else if (fallback != null && validateSetting(key, fallback) == null) {
             warn(error, key, USING_DEFAULT);
             config.set(key, fallback);
+        } else if (isChance) {
+            // Ошибка в явно заданном шансе не должна незаметно включить общий.
+            warn(error, key, DISABLED_DROP);
+            config.set(key, 0);
         } else {
             if (isHeadSetting) { disabledTags.add(tag); }
             warn(error, key, isHeadSetting ? DISABLED_HEAD : IGNORED);
@@ -163,13 +180,16 @@ final class ConfigManager {
         return key.namespace().equals(Key.MINECRAFT_NAMESPACE) ? key.value() : key.asString();
     }
 
-    private boolean isEntityTag(String tag) {
-        if (tag.endsWith("_wolf")) {
-            var wolves = RegistryAccess.registryAccess().getRegistry(RegistryKey.WOLF_VARIANT);
-            for (var wolf : wolves) {
-                if (tag.equals(variantId(wolf) + "_wolf")) { return true; }
-            }
+    private boolean isVariantTag(String tag, Set<String> keys) {
+        // Проверяем новые параметры, в том числе составные теги вроде plains_farmer_zombie_villager.
+        for (int i = tag.indexOf('_'); i >= 0; i = tag.indexOf('_', i + 1)) {
+            String mob = tag.substring(i + 1);
+            if (OPTIONAL_GROUPS.contains(mob) || keys.contains(mob + TAG_SUFFIX_HEAD_DROP_CHANCE)) { return true; }
         }
+        return false;
+    }
+
+    private boolean isEntityTag(String tag) {
         try {
             EntityType.valueOf(tag.toUpperCase(Locale.ROOT));
             return true;
@@ -240,20 +260,27 @@ final class ConfigManager {
         logWarning.accept(reason.formatted(key) + " " + action);
     }
 
-    // Paper оставляет только последнее значение повторённого ключа. В исходном YAML видны оба.
-    void checkDuplicateKeys(Path file) {
+    // В исходном YAML видны повторы и пустые шансы, которые Paper не отличает от удалённых.
+    void checkYamlKeys(Path file) {
         try (var reader = Files.newBufferedReader(file)) {
             if (!(new Yaml().compose(reader) instanceof MappingNode root)) { return; }
             Set<String> seen = new LinkedHashSet<>();
             for (var entry : root.getValue()) {
-                if (entry.getKeyNode() instanceof ScalarNode key && !seen.add(key.getValue())) {
+                if (!(entry.getKeyNode() instanceof ScalarNode key)) { continue; }
+                String name = key.getValue();
+                int line = key.getStartMark().getLine() + 1;
+                if (!seen.add(name)) {
                     warningCount++;
-                    logWarning.accept(DUPLICATE_KEY.formatted(key.getValue(), key.getStartMark().getLine() + 1));
+                    logWarning.accept(DUPLICATE_KEY.formatted(name, line));
+                }
+                if (name.endsWith(TAG_SUFFIX_HEAD_DROP_CHANCE) && Tag.NULL.equals(entry.getValueNode().getTag())) {
+                    warningCount++;
+                    logWarning.accept(EMPTY_CHANCE.formatted(name, line));
                 }
             }
         } catch (IOException | YAMLException exception) {
             warningCount++;
-            logWarning.accept(DUPLICATE_CHECK_FAILED + " " + exception.getMessage());
+            logWarning.accept(KEY_CHECK_FAILED + " " + exception.getMessage());
         }
     }
 
@@ -313,6 +340,15 @@ final class ConfigManager {
 
     boolean hasDrop(String tag) {
         return hasHead(tag) && config.contains(tag + TAG_SUFFIX_HEAD_DROP_CHANCE);
+    }
+
+    String chanceTag(String mob, String variant) {
+        if (config.contains(variant + TAG_SUFFIX_HEAD_DROP_CHANCE)) { return variant; }
+        if (!config.contains(mob + TAG_SUFFIX_HEAD_DROP_CHANCE) && missingChances.add(variant)) {
+            warningCount++;
+            logWarning.accept(NO_CHANCE.formatted(variant, mob));
+        }
+        return mob;
     }
 
     double calculateDropChance(String tag, int lootingLevel) {

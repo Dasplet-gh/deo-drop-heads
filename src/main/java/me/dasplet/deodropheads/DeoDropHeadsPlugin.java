@@ -11,7 +11,7 @@ public final class DeoDropHeadsPlugin extends JavaPlugin {
         saveDefaultConfig();
 
         ConfigManager configManager = new ConfigManager(getConfig(), getLogger()::warning);
-        configManager.checkDuplicateKeys(getDataFolder().toPath().resolve("config.yml"));
+        configManager.checkYamlKeys(getDataFolder().toPath().resolve("config.yml"));
         HeadFactory headFactory = new HeadFactory(configManager);
         HeadListener headListener = new HeadListener(headFactory, configManager);
         GetHeadCommand getHeadCommand = new GetHeadCommand(headFactory, configManager);

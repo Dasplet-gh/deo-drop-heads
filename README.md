@@ -1,11 +1,11 @@
 <h1>
-  <a name="dropheads-icon"><img src="https://raw.githubusercontent.com/Dasplet-gh/drop-heads-plugin/2a1904418f7559524e19461b512a616ea0faeaa8/assets/skeleton-skull.png"
+  <a name="deodropheads-icon"><img src="https://raw.githubusercontent.com/Dasplet-gh/deo-drop-heads/2a1904418f7559524e19461b512a616ea0faeaa8/assets/skeleton-skull.png"
        width="32"
        alt=""></a>
-  DropHeads
+  DeoDropHeads
 </h1>
 
-Плагин для Minecraft: Java Edition 1.21.7, добавляющий выпадение голов с мобов и игроков при их убийстве игроком.
+Плагин для Minecraft: Java Edition 26.4.1, добавляющий выпадение голов с мобов и игроков при их убийстве игроком.
 
 ## Основные функции
 
@@ -20,19 +20,21 @@
 
 | Версия плагина | Целевой сервер | Java |
 | --- | --- | --- |
-| 1.2.11 | Paper для Minecraft 1.21.7 | 21 |
+| 1.3.0 | Paper для Minecraft 26.4.1 | 25 |
 
 ## Установка
 
-1. Скачайте JAR-файл плагина из [последнего релиза](https://github.com/Dasplet-gh/drop-heads-plugin/releases/latest).
+1. Скачайте JAR-файл DeoDropHeads из [последнего релиза](https://github.com/Dasplet-gh/deo-drop-heads/releases/latest).
 2. Скопируйте скачанный JAR-файл в папку `plugins` вашего сервера.
-3. Перезапустите сервер. При первом запуске плагин создаст файл `plugins/DropHeads/config.yml`.
+3. Перезапустите сервер. При первом запуске плагин создаст файл `plugins/DeoDropHeads/config.yml`.
 
-Для самостоятельной сборки установите JDK 21 и Maven, затем выполните `mvn clean package` в папке проекта. Готовый JAR появится в папке `target`.
+При переходе с DropHeads 1.2.11 остановите сервер, сохраните резервную копию папки `plugins/DropHeads` и уберите старый JAR. После первого запуска перенесите свои настройки в новый `plugins/DeoDropHeads/config.yml` и перезапустите сервер.
+
+Для самостоятельной сборки установите JDK 25 и Maven, затем выполните `mvn clean package` в папке проекта. Готовый JAR появится в папке `target`.
 
 ## Настройка
 
-В файле `plugins/DropHeads/config.yml` можно изменить шансы выпадения, множитель зачарования «Добыча», текстуры и названия голов, а также сообщения.
+В файле `plugins/DeoDropHeads/config.yml` можно изменить шансы выпадения, множитель зачарования «Добыча», текстуры и названия голов, а также сообщения.
 
 Шансы задаются долями единицы: `0.05` означает **5%**. После изменения настроек перезапустите сервер.
 

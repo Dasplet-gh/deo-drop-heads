@@ -1,6 +1,6 @@
-name: DropHeads
+name: DeoDropHeads
 version: '${project.version}'
-main: me.matejpacan.dropheads.DropHeadsPlugin
+main: me.dasplet.deodropheads.DeoDropHeadsPlugin
 api-version: '26.4.1'
 
 author: Dasplet

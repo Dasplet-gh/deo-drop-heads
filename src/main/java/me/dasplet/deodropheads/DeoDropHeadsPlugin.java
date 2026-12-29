@@ -1,4 +1,4 @@
-package me.matejpacan.dropheads;
+package me.dasplet.deodropheads;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -58,7 +58,7 @@ import com.destroystokyo.paper.profile.ProfileProperty;
 
 import net.kyori.adventure.text.Component;
 
-public final class DropHeadsPlugin extends JavaPlugin implements CommandExecutor {
+public final class DeoDropHeadsPlugin extends JavaPlugin implements CommandExecutor {
     
     static FileConfiguration config;
 
@@ -103,8 +103,8 @@ public final class DropHeadsPlugin extends JavaPlugin implements CommandExecutor
             }
             // Выдача головы
             player.getInventory().addItem(MobDeathListener.createHeadItem(Objects.requireNonNull(
-                            DropHeadsPlugin.config.getString(args[0] + MobDeathListener.TAG_SUFFIX_HEAD_TEXTURE)),
-                    DropHeadsPlugin.config.getString(args[0] + MobDeathListener.TAG_SUFFIX_HEAD_NAME)));
+                            DeoDropHeadsPlugin.config.getString(args[0] + MobDeathListener.TAG_SUFFIX_HEAD_TEXTURE)),
+                    DeoDropHeadsPlugin.config.getString(args[0] + MobDeathListener.TAG_SUFFIX_HEAD_NAME)));
 
             return true;
         }
@@ -163,7 +163,7 @@ class MobDeathListener implements Listener {
         profile.setProperty(new ProfileProperty("textures", textureCode));
         // Запись текстуры и названия головы в мета данные
         meta.setPlayerProfile(profile);
-        meta.itemName(Component.text(DropHeadsPlugin.config.getString("head_name_starts") + " " + headName));
+        meta.itemName(Component.text(DeoDropHeadsPlugin.config.getString("head_name_starts") + " " + headName));
         // Установка мета данных голове
         head.setItemMeta(meta);
         // Возврат головы
@@ -174,9 +174,9 @@ class MobDeathListener implements Listener {
         // Получение уровня добычи у оружия убийцы
         int lootLevel = killer.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING);
         // Шанс выпадения головы
-        double originalDropChance = DropHeadsPlugin.config.getDouble(dropChanceTag + TAG_SUFFIX_HEAD_DROP_CHANCE);
+        double originalDropChance = DeoDropHeadsPlugin.config.getDouble(dropChanceTag + TAG_SUFFIX_HEAD_DROP_CHANCE);
         double dropChance = originalDropChance +
-                (DropHeadsPlugin.config.getDouble("looting_multiplier") * lootLevel * originalDropChance);
+                (DeoDropHeadsPlugin.config.getDouble("looting_multiplier") * lootLevel * originalDropChance);
         // Возвращаем посчитанный шанс
         return dropChance;
     }
@@ -196,8 +196,8 @@ class MobDeathListener implements Listener {
     public static void triumphOfDropHead(Player player, String headName) {
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.0f);
         player.sendTitle(
-            DropHeadsPlugin.config.getString("message_drop_head_title_header"),
-            DropHeadsPlugin.config.getString("message_drop_head_text_prefix") + " " + headName,
+            DeoDropHeadsPlugin.config.getString("message_drop_head_title_header"),
+            DeoDropHeadsPlugin.config.getString("message_drop_head_text_prefix") + " " + headName,
             10, 50, 20
         );
     }
@@ -205,8 +205,8 @@ class MobDeathListener implements Listener {
     public static void rareTriumphOfDropHead(Player player, String headName) {
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.7f, 1.0f);
         player.sendTitle(
-            DropHeadsPlugin.config.getString("message_rare_drop_head_title_header"),
-            DropHeadsPlugin.config.getString("message_rare_drop_head_text_prefix") + " " + headName,
+            DeoDropHeadsPlugin.config.getString("message_rare_drop_head_title_header"),
+            DeoDropHeadsPlugin.config.getString("message_rare_drop_head_text_prefix") + " " + headName,
             10, 50, 20
         );
     }
@@ -218,10 +218,10 @@ class MobDeathListener implements Listener {
         if (killer == null || !isMobHeadDrop(event, killer, dropChanceTag)) { return; }
         // Добавление головы в дроп
         event.getDrops().add(createHeadItem(Objects.requireNonNull(
-            DropHeadsPlugin.config.getString(textureTag + TAG_SUFFIX_HEAD_TEXTURE)), 
-            DropHeadsPlugin.config.getString(textureTag + TAG_SUFFIX_HEAD_NAME)));
+            DeoDropHeadsPlugin.config.getString(textureTag + TAG_SUFFIX_HEAD_TEXTURE)),
+            DeoDropHeadsPlugin.config.getString(textureTag + TAG_SUFFIX_HEAD_NAME)));
         // Воспроизведение торжества в связи с выпадением головы
-        triumphOfDropHead(killer, DropHeadsPlugin.config.getString(textureTag + TAG_SUFFIX_HEAD_NAME));
+        triumphOfDropHead(killer, DeoDropHeadsPlugin.config.getString(textureTag + TAG_SUFFIX_HEAD_NAME));
     }
 
     public static void dropMobHeadWithRareVariant(EntityDeathEvent event, String dropChanceTag, String textureTag) {
@@ -239,16 +239,16 @@ class MobDeathListener implements Listener {
         if (random <= rareDropChance) { // Проверка на выпадение редкой головы
             finalTextureTag = TAG_PREFIX_HEAD_RARE + textureTag;
             // Воспроизведение редкого торжества в связи с выпадением головы
-            rareTriumphOfDropHead(killer, DropHeadsPlugin.config.getString(finalTextureTag + TAG_SUFFIX_HEAD_NAME));
+            rareTriumphOfDropHead(killer, DeoDropHeadsPlugin.config.getString(finalTextureTag + TAG_SUFFIX_HEAD_NAME));
         } else if (random <= normalDropChance) { // Проверка на выпадение обычной головы
             finalTextureTag = textureTag;
             // Воспроизведение редкого торжества в связи с выпадением головы
-            triumphOfDropHead(killer, DropHeadsPlugin.config.getString(finalTextureTag + TAG_SUFFIX_HEAD_NAME));
+            triumphOfDropHead(killer, DeoDropHeadsPlugin.config.getString(finalTextureTag + TAG_SUFFIX_HEAD_NAME));
         } else { return; } // Ничего не выпало
         // Добавление головы в дроп
         event.getDrops().add(createHeadItem(Objects.requireNonNull(
-            DropHeadsPlugin.config.getString(finalTextureTag + TAG_SUFFIX_HEAD_TEXTURE)), 
-            DropHeadsPlugin.config.getString(finalTextureTag + TAG_SUFFIX_HEAD_NAME)));
+            DeoDropHeadsPlugin.config.getString(finalTextureTag + TAG_SUFFIX_HEAD_TEXTURE)),
+            DeoDropHeadsPlugin.config.getString(finalTextureTag + TAG_SUFFIX_HEAD_NAME)));
     }
 
     // =================================================================================================================
@@ -261,7 +261,7 @@ class MobDeathListener implements Listener {
             // Получение убитого и убийцы
             Player killer = killedPlayer.getKiller();
             // Если убийцы нет или не выпал шанс, то голова не выпадает
-            if (killer == null || new Random().nextDouble() > DropHeadsPlugin.config.getDouble(
+            if (killer == null || new Random().nextDouble() > DeoDropHeadsPlugin.config.getDouble(
                         "player" + TAG_SUFFIX_HEAD_DROP_CHANCE)) { return; }
             // Объект голова и мета данные головы
             ItemStack head = new ItemStack(Material.PLAYER_HEAD);
@@ -510,7 +510,7 @@ class MobDeathListener implements Listener {
                 
                 if (event.getDrops().stream().anyMatch(item -> item.getType() == Material.WITHER_SKELETON_SKULL)) {
                     triumphOfDropHead(
-                        killer, DropHeadsPlugin.config.getString("wither_skeleton" + TAG_SUFFIX_HEAD_NAME));
+                        killer, DeoDropHeadsPlugin.config.getString("wither_skeleton" + TAG_SUFFIX_HEAD_NAME));
                 }
             }
 
@@ -960,7 +960,7 @@ class HeadBlockListener implements Listener {
                 if (texturesProperty == null) { return; }
                 // Получаем значение base64-кода и получаем название головы из карты используя код как ключ
                 String texture = texturesProperty.getValue();
-                String headName = DropHeadsPlugin.textureToName.get(texture);
+                String headName = DeoDropHeadsPlugin.textureToName.get(texture);
                 // Проверка, пролучилось ли получить название головы
                 if (headName == null) { return; }
                 // Проходимся по всем выпавшим предметам
@@ -972,7 +972,7 @@ class HeadBlockListener implements Listener {
                         SkullMeta meta = (SkullMeta) stack.getItemMeta();
                         // Запись названия головы в мета данные
                         meta.itemName(
-                            Component.text(DropHeadsPlugin.config.getString("head_name_starts") + " " + headName));
+                            Component.text(DeoDropHeadsPlugin.config.getString("head_name_starts") + " " + headName));
                         // Установка мета данных голове
                         stack.setItemMeta(meta);
                     }

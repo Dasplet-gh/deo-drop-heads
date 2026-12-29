@@ -6,7 +6,7 @@ message_not_player: "§cТолько игрок может использова�
 message_not_permission: "§cУ вас нет прав на использование этой команды!"
 
 message_gethead_usage: "§6Используйте: /gethead <head_tag>"
-message_gethead_missing_head: "§6Вы указали не сущещствующий head_tag!\nИспользуйте: /gethead <head_tag>"
+message_gethead_missing_head: "§6Вы указали несуществующий head_tag!\nИспользуйте: /gethead <head_tag>"
 
 message_drop_head_title_header: "§6Добыт Трофей"
 message_drop_head_text_prefix: "§l§8Голова"
@@ -173,7 +173,7 @@ temperate_pig_head_name: свиньи
 cold_pig_head_name: снежной свиньи
 warm_pig_head_name: тропической свиньи
 # ----------
-# Овцы - 11
+# Овцы - 17
 jeb_sheep_head_name: овцы jeb_
 white_sheep_head_name: белой овцы
 orange_sheep_head_name: оранжевой овцы
@@ -290,7 +290,7 @@ mule_head_name: мула
 enderman_head_name: эндермена
 endermite_head_name: эндермита
 # Кролики - 8
-toast_rabbit_head_name: кролика toast
+toast_rabbit_head_name: кролика Toast
 brown_rabbit_head_name: коричневого кролика
 white_rabbit_head_name: белого кролика
 black_rabbit_head_name: чёрного кролика
@@ -371,7 +371,7 @@ goat_head_name: козы
 goat_left_head_name: козы без правого рога
 goat_right_head_name: козы без левого рога
 goat_none_head_name: козы без рогов
-screaming_goat_head_name: кричащей козы без рогов
+screaming_goat_head_name: кричащей козы
 screaming_goat_left_head_name: кричащей козы без правого рога
 screaming_goat_right_head_name: кричащей козы без левого рога
 screaming_goat_none_head_name: кричащей козы без рогов

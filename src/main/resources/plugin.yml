@@ -1,10 +1,10 @@
 name: DropHeads
 version: '${project.version}'
 main: me.matejpacan.dropheads.DropHeadsPlugin
-api-version: '1.21.7'
+api-version: '26.4.1'
 
 author: Dasplet
-description: Добавляет редкий шанс выпадения голов с мобов
+description: Добавляет редкий шанс выпадения голов с мобов и игроков
 
 commands:
     gethead:

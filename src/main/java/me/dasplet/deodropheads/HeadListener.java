@@ -6,7 +6,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.block.Skull;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.AbstractCubeMob;
 import org.bukkit.entity.Ageable;
@@ -40,10 +39,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.SkullMeta;
 
-import com.destroystokyo.paper.profile.ProfileProperty;
-
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.title.Title;
@@ -225,31 +222,24 @@ final class HeadListener implements Listener {
         ));
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onBlockDropItem(BlockDropItemEvent event) {
-        Material type = event.getBlockState().getType();
-        if (type != Material.PLAYER_HEAD && type != Material.PLAYER_WALL_HEAD) { return; }
-
-        Skull skull = (Skull) event.getBlockState();
-        ResolvableProfile profile = skull.getProfile();
-        if (profile == null) { return; }
-
-        // Старые головы распознаём по исходной строке текстуры, без запроса скина по сети.
-        String name = profile.properties().stream()
-            .filter(property -> property.getName().equals("textures"))
-            .map(ProfileProperty::getValue)
-            .findFirst()
-            .map(configManager::findNameByTexture)
-            .orElse(null);
-        if (name == null) { return; }
-
+        // При разрушении опоры могут выпасть разные головы. У каждой свой профиль.
         for (Item item : event.getItems()) {
             ItemStack stack = item.getItemStack();
-            if (stack.getType() == Material.PLAYER_HEAD) {
-                SkullMeta meta = (SkullMeta) stack.getItemMeta();
-                meta.itemName(headFactory.formatHeadName(name));
-                stack.setItemMeta(meta);
+            if (stack.getType() != Material.PLAYER_HEAD || stack.isDataOverridden(DataComponentTypes.ITEM_NAME)) {
+                continue;
             }
+
+            ResolvableProfile profile = stack.getData(DataComponentTypes.PROFILE);
+            if (profile == null || profile.uuid() == null) { continue; }
+
+            String name = configManager.findNameByProfileId(profile.uuid());
+            if (name == null) { continue; }
+
+            // Ваниль переносит имя с наковальни, но пропускает базовое название предмета.
+            stack.setData(DataComponentTypes.ITEM_NAME, headFactory.formatHeadName(name));
+            item.setItemStack(stack);
         }
     }
 }

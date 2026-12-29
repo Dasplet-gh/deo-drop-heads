@@ -12,6 +12,7 @@ import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
@@ -37,6 +38,7 @@ import net.kyori.adventure.key.Key;
 
 final class ConfigManager {
 
+    private static final String HEAD_UUID_HASH_PREFIX = "drop_heads_";
     private static final String TAG_SUFFIX_HEAD_DROP_CHANCE = "_head_drop_chance";
     private static final String TAG_SUFFIX_HEAD_NAME = "_head_name";
     private static final String TAG_SUFFIX_HEAD_TEXTURE = "_head_texture";
@@ -74,7 +76,7 @@ final class ConfigManager {
 
     private final MemoryConfiguration config = new MemoryConfiguration();
     private final Map<String, ItemType> itemTypes = new HashMap<>();
-    private final Map<String, String> textureToName = new HashMap<>();
+    private final Map<UUID, String> headNamesByProfileId = new HashMap<>();
     private final Consumer<String> logWarning;
     private final Set<String> disabledTags = new LinkedHashSet<>();
     private int warningCount;
@@ -101,11 +103,12 @@ final class ConfigManager {
             loadSetting(key, isEmpty ? fallback : source.get(key, null), fallback, keys);
         }
 
-        // При одинаковых текстурах сохраняем прежний порядок поиска имён.
         for (String key : keys) {
             if (!key.endsWith(TAG_SUFFIX_HEAD_TEXTURE)) { continue; }
             String tag = key.substring(0, key.length() - TAG_SUFFIX_HEAD_TEXTURE.length());
-            if (hasHead(tag) && !itemTypes.containsKey(tag)) { textureToName.put(text(key), headName(tag)); }
+            if (hasHead(tag) && !itemTypes.containsKey(tag)) {
+                headNamesByProfileId.put(headProfileId(tag), headName(tag));
+            }
         }
     }
 
@@ -325,7 +328,12 @@ final class ConfigManager {
         return text(tag + TAG_SUFFIX_HEAD_TEXTURE);
     }
 
-    String findNameByTexture(String texture) {
-        return textureToName.get(texture);
+    // Префикс и тег определяют UUID уже выданных голов. Имя и текстура могут меняться.
+    static UUID headProfileId(String tag) {
+        return UUID.nameUUIDFromBytes((HEAD_UUID_HASH_PREFIX + tag).getBytes(StandardCharsets.UTF_8));
+    }
+
+    String findNameByProfileId(UUID profileId) {
+        return headNamesByProfileId.get(profileId);
     }
 }

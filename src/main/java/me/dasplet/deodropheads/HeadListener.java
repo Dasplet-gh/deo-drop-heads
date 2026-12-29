@@ -89,7 +89,7 @@ final class HeadListener implements Listener {
             return;
         }
 
-        if (entity instanceof Cat) {
+        if (entity instanceof Cat && heads.isCatKillMessageEnabled()) {
             killer.sendMessage("§5* " + killer.getName() + " §5зверски убивает кошку и понижает свою репутацию");
         }
 

@@ -46,8 +46,9 @@ final class HeadManager {
         Set<String> keys = new LinkedHashSet<>(config.getKeys(false));
 
         // Paper подставляет значения из JAR для пропущенных ключей старого конфига.
-        if (config.getDefaults() != null) {
-            for (String key : config.getDefaults().getKeys(false)) {
+        var defaults = config.getDefaults();
+        if (defaults != null) {
+            for (String key : defaults.getKeys(false)) {
                 if (!config.isSet(key)) {
                     logger.warning("В config.yml отсутствует " + key + ". Используется значение по умолчанию.");
                 }
@@ -127,6 +128,10 @@ final class HeadManager {
 
     String headName(String tag) {
         return text(tag + TAG_SUFFIX_HEAD_NAME);
+    }
+
+    boolean isCatKillMessageEnabled() {
+        return config.getBoolean("cat_kill_message_enabled", true);
     }
 
     boolean hasHead(String tag) {

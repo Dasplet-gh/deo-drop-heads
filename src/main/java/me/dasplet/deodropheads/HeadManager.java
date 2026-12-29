@@ -50,7 +50,7 @@ final class HeadManager {
         if (defaults != null) {
             for (String key : defaults.getKeys(false)) {
                 if (!config.isSet(key)) {
-                    logger.warning("В config.yml отсутствует " + key + ". Используется значение по умолчанию.");
+                    logger.warning(() -> diagnostic("message_missing_key", key));
                 }
                 keys.add(key);
             }
@@ -61,7 +61,7 @@ final class HeadManager {
                 Object raw = config.get(key);
                 double value = raw instanceof Number number ? number.doubleValue() : Double.NaN;
                 if (!Double.isFinite(value) || value < 0 || (value > 1 && key.endsWith(TAG_SUFFIX_HEAD_DROP_CHANCE))) {
-                    throw new IllegalArgumentException("Недопустимое значение " + key + " в config.yml");
+                    throw new IllegalArgumentException(diagnostic("message_invalid_number", key));
                 }
             } else if (key.endsWith(TAG_SUFFIX_HEAD_TEXTURE)) {
                 String tag = key.substring(0, key.length() - TAG_SUFFIX_HEAD_TEXTURE.length());
@@ -75,7 +75,7 @@ final class HeadManager {
     private void validateTexture(String key, String texture) {
         if (texture.startsWith(ITEM_CODE_PREFIX)) {
             if (vanillaMaterial(texture) == null) {
-                throw new IllegalArgumentException("Неизвестный предмет в config.yml: " + key);
+                throw new IllegalArgumentException(diagnostic("message_unknown_material", key));
             }
             return;
         }
@@ -83,7 +83,7 @@ final class HeadManager {
         try {
             Base64.getDecoder().decode(texture);
         } catch (IllegalArgumentException exception) {
-            throw new IllegalArgumentException("Ошибка Base64 в config.yml: " + key, exception);
+            throw new IllegalArgumentException(diagnostic("message_invalid_base64", key), exception);
         }
     }
 
@@ -114,14 +114,21 @@ final class HeadManager {
 
     private void checkHead(Logger logger, String tag) {
         if (!hasHead(tag)) {
-            logger.warning("Не найден вариант головы в config.yml: " + tag);
+            logger.warning(() -> text("message_missing_variant").replace("{tag}", tag));
         }
+    }
+
+    private String diagnostic(String message, String key) {
+        // Читаем напрямую, чтобы ошибка в самом сообщении не вызвала повторный вызов text().
+        String template = config.getString(message);
+        if (template == null || template.isBlank()) { return message + ": " + key; }
+        return template.replace("{key}", key);
     }
 
     String text(String key) {
         String value = config.getString(key);
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("Отсутствует значение в config.yml: " + key);
+            throw new IllegalArgumentException(diagnostic("message_missing_value", key));
         }
         return value;
     }

@@ -90,7 +90,7 @@ final class HeadListener implements Listener {
         }
 
         if (entity instanceof Cat && heads.isCatKillMessageEnabled()) {
-            killer.sendMessage("§5* " + killer.getName() + " §5зверски убивает кошку и понижает свою репутацию");
+            killer.sendMessage(heads.text("message_cat_kill").replace("{player}", killer.getName()));
         }
 
         Drop drop = selectDrop(entity);

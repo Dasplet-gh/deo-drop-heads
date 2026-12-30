@@ -203,8 +203,8 @@ final class HeadListener implements Listener {
 
     private String goatTag(Goat goat) {
         String tag = goat.isScreaming() ? "screaming_goat" : "goat";
-        if (goat.hasLeftHorn()) { return goat.hasRightHorn() ? tag : tag + "_left"; }
-        return goat.hasRightHorn() ? tag + "_right" : tag + "_none";
+        if (goat.hasLeftHorn()) { return goat.hasRightHorn() ? tag : "left_" + tag; }
+        return goat.hasRightHorn() ? "right_" + tag : "none_" + tag;
     }
 
     private void showDropNotification(Player player, String headName, boolean isRare) {

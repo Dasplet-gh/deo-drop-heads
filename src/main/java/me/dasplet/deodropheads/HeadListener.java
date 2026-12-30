@@ -123,7 +123,7 @@ final class HeadListener implements Listener {
     private HeadDrop selectDrop(LivingEntity entity) {
         EntityType type = entity.getType();
         if (entity instanceof Ageable ageable && !ageable.isAdult()) {
-            return type == EntityType.HAPPY_GHAST ? variantDrop("happy_ghast", "ghastling") : null;
+            return type == EntityType.HAPPY_GHAST ? variantDrop("happy_ghast", "baby_happy_ghast") : null;
         }
 
         return switch (type) {
@@ -139,18 +139,16 @@ final class HeadListener implements Listener {
             case SLIME, MAGMA_CUBE -> ((AbstractCubeMob) entity).getSize() == 1 ? new HeadDrop(enumId(type)) : null;
             case WOLF -> variantDrop("wolf", ((Wolf) entity).getVariant());
             case MOOSHROOM -> variantDrop("mooshroom", ((MushroomCow) entity).getVariant());
-            case SNOW_GOLEM -> variantDrop("snow_golem", ((Snowman) entity).isDerp() ? "snowman" : "snow_golem");
+            case SNOW_GOLEM -> variantDrop("snow_golem", ((Snowman) entity).isDerp() ? "derp_snow_golem" : "snow_golem");
             case CAT -> variantDrop("cat", ((Cat) entity).getCatType());
             case HORSE -> {
                 Horse horse = (Horse) entity;
-                yield variantDrop("horse", enumId(horse.getColor()) + "_" + enumId(horse.getStyle()) + "_horse");
+                yield variantDrop("horse", enumId(horse.getStyle()) + "_" + enumId(horse.getColor()) + "_horse");
             }
             case RABBIT -> {
                 Rabbit rabbit = (Rabbit) entity;
                 if (rabbit.getName().equals("Toast")) { yield variantDrop("rabbit", "toast_rabbit"); }
-                Rabbit.Type rabbitType = rabbit.getRabbitType();
-                yield rabbitType == Rabbit.Type.THE_KILLER_BUNNY
-                    ? variantDrop("rabbit", "killer_bunny") : variantDrop("rabbit", rabbitType);
+                yield variantDrop("rabbit", rabbit.getRabbitType());
             }
             case LLAMA, TRADER_LLAMA -> variantDrop(enumId(type), ((Llama) entity).getColor());
             case PARROT -> variantDrop("parrot", ((Parrot) entity).getVariant());
@@ -197,7 +195,7 @@ final class HeadListener implements Listener {
 
     private HeadDrop villagerDrop(String mob, Villager.Type type, Villager.Profession profession) {
         if (profession == null) { return null; }
-        String tag = ConfigManager.variantId(type) + "_" + ConfigManager.variantId(profession) + "_" + mob;
+        String tag = ConfigManager.variantId(profession) + "_" + ConfigManager.variantId(type) + "_" + mob;
         return variantDrop(mob, tag);
     }
 

@@ -181,7 +181,7 @@ final class ConfigManager {
     }
 
     private boolean isVariantTag(String tag, Set<String> keys) {
-        // Проверяем новые параметры, в том числе составные теги вроде plains_farmer_zombie_villager.
+        // Проверяем новые параметры, в том числе составные теги вроде farmer_plains_zombie_villager.
         for (int i = tag.indexOf('_'); i >= 0; i = tag.indexOf('_', i + 1)) {
             String mob = tag.substring(i + 1);
             if (OPTIONAL_GROUPS.contains(mob) || keys.contains(mob + TAG_SUFFIX_HEAD_DROP_CHANCE)) { return true; }
@@ -300,7 +300,7 @@ final class ConfigManager {
 
         for (var type : registries.getRegistry(RegistryKey.VILLAGER_TYPE)) {
             for (var profession : registries.getRegistry(RegistryKey.VILLAGER_PROFESSION)) {
-                String prefix = variantId(type) + "_" + variantId(profession) + "_";
+                String prefix = variantId(profession) + "_" + variantId(type) + "_";
                 hasHeadOrWarn(prefix + "villager");
                 hasHeadOrWarn(prefix + "zombie_villager");
             }
